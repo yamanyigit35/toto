@@ -1,0 +1,2937 @@
+ 2339:                 &warp.clamp,
+ 2340:                 &warp.list,
+ 2341:                 (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2342:                 budget_gpu,
+ 2343:                 (&src_buf, 0),
+ 2344:                 None,
+ 2345:                 (KIND_MESH, STRIDE, RECORDS),
+ 2346:                 ahead,
+ 2347:             ));
+ 2348:             // SAFETY: an open list; the scratch buffer, which the clamp left
+ 2349:             // readable as arguments, is copied for the check.
+ 2350:             unsafe {
+ 2351:                 warp.list.ResourceBarrier(&[transition(
+ 2352:                     &dst_buf,
+ 2353:                     D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+
+--- Lines 2337-2354 ---
+ 2337:             }
+ 2338:             assert!(record_clamp_as(
+ 2339:                 &warp.clamp,
+ 2340:                 &warp.list,
+ 2341:                 (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2342:                 budget_gpu,
+ 2343:                 (&src_buf, 0),
+ 2344:                 None,
+ 2345:                 (KIND_MESH, STRIDE, RECORDS),
+ 2346:                 ahead,
+ 2347:             ));
+ 2348:             // SAFETY: an open list; the scratch buffer, which the clamp left
+ 2349:             // readable as arguments, is copied for the check.
+ 2350:             unsafe {
+ 2351:                 warp.list.ResourceBarrier(&[transition(
+ 2352:                     &dst_buf,
+ 2353:                     D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2354:                     D3D12_RESOURCE_STATE_COPY_SOURCE,
+
+--- Lines 2346-2363 ---
+ 2346:                 ahead,
+ 2347:             ));
+ 2348:             // SAFETY: an open list; the scratch buffer, which the clamp left
+ 2349:             // readable as arguments, is copied for the check.
+ 2350:             unsafe {
+ 2351:                 warp.list.ResourceBarrier(&[transition(
+ 2352:                     &dst_buf,
+ 2353:                     D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2354:                     D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2355:                 )]);
+ 2356:                 warp.list.CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total as u64);
+ 2357:             }
+ 2358:             warp.submit_and_wait();
+ 2359:             // SAFETY: the work is done; mapped buffers.
+ 2360:             let (spent, largest, out) = unsafe {
+ 2361:                 (
+ 2362:                     (budget_ptr as *const u32).read_volatile(),
+ 2363:                     (budget_ptr as *const u32).add(1).read_volatile(),
+
+--- Lines 2348-2365 ---
+ 2348:             // SAFETY: an open list; the scratch buffer, which the clamp left
+ 2349:             // readable as arguments, is copied for the check.
+ 2350:             unsafe {
+ 2351:                 warp.list.ResourceBarrier(&[transition(
+ 2352:                     &dst_buf,
+ 2353:                     D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2354:                     D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2355:                 )]);
+ 2356:                 warp.list.CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total as u64);
+ 2357:             }
+ 2358:             warp.submit_and_wait();
+ 2359:             // SAFETY: the work is done; mapped buffers.
+ 2360:             let (spent, largest, out) = unsafe {
+ 2361:                 (
+ 2362:                     (budget_ptr as *const u32).read_volatile(),
+ 2363:                     (budget_ptr as *const u32).add(1).read_volatile(),
+ 2364:                     std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4).to_vec(),
+ 2365:                 )
+
+--- Lines 2349-2366 ---
+ 2349:             // readable as arguments, is copied for the check.
+ 2350:             unsafe {
+ 2351:                 warp.list.ResourceBarrier(&[transition(
+ 2352:                     &dst_buf,
+ 2353:                     D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2354:                     D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2355:                 )]);
+ 2356:                 warp.list.CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total as u64);
+ 2357:             }
+ 2358:             warp.submit_and_wait();
+ 2359:             // SAFETY: the work is done; mapped buffers.
+ 2360:             let (spent, largest, out) = unsafe {
+ 2361:                 (
+ 2362:                     (budget_ptr as *const u32).read_volatile(),
+ 2363:                     (budget_ptr as *const u32).add(1).read_volatile(),
+ 2364:                     std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4).to_vec(),
+ 2365:                 )
+ 2366:             };
+
+--- Lines 2357-2374 ---
+ 2357:             }
+ 2358:             warp.submit_and_wait();
+ 2359:             // SAFETY: the work is done; mapped buffers.
+ 2360:             let (spent, largest, out) = unsafe {
+ 2361:                 (
+ 2362:                     (budget_ptr as *const u32).read_volatile(),
+ 2363:                     (budget_ptr as *const u32).add(1).read_volatile(),
+ 2364:                     std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4).to_vec(),
+ 2365:                 )
+ 2366:             };
+ 2367:             for (i, groups) in filled.into_iter().enumerate() {
+ 2368:                 let rec = &out[i * 8..i * 8 + 4];
+ 2369:                 assert_eq!(rec, [groups, u32::from(groups > 0).max(1).min(1), 1, 0xAB00 + i as u32], "filled record {i}, ahead {ahead}");
+ 2370:             }
+ 2371:             let charged_filled = (5 + 519) * 128;
+ 2372:             // As one window ahead of its draws and one by one alike.
+ 2373:             for i in filled.len()..RECORDS as usize {
+ 2374:                 assert_eq!(out[i * 8..i * 8 + 3], [0, 0, 0], "unfilled slot {i} must come out empty");
+
+--- Lines 2358-2375 ---
+ 2358:             warp.submit_and_wait();
+ 2359:             // SAFETY: the work is done; mapped buffers.
+ 2360:             let (spent, largest, out) = unsafe {
+ 2361:                 (
+ 2362:                     (budget_ptr as *const u32).read_volatile(),
+ 2363:                     (budget_ptr as *const u32).add(1).read_volatile(),
+ 2364:                     std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4).to_vec(),
+ 2365:                 )
+ 2366:             };
+ 2367:             for (i, groups) in filled.into_iter().enumerate() {
+ 2368:                 let rec = &out[i * 8..i * 8 + 4];
+ 2369:                 assert_eq!(rec, [groups, u32::from(groups > 0).max(1).min(1), 1, 0xAB00 + i as u32], "filled record {i}, ahead {ahead}");
+ 2370:             }
+ 2371:             let charged_filled = (5 + 519) * 128;
+ 2372:             // As one window ahead of its draws and one by one alike.
+ 2373:             for i in filled.len()..RECORDS as usize {
+ 2374:                 assert_eq!(out[i * 8..i * 8 + 3], [0, 0, 0], "unfilled slot {i} must come out empty");
+ 2375:                 assert_eq!(out[i * 8 + 3], u32::MAX, "the words after the record are copied as they are");
+
+--- Lines 2378-2395 ---
+ 2378:             assert_eq!(largest, 519, "and are not counted as asked for");
+ 2379:         }
+ 2380:     }
+ 2381:
+ 2382:     #[test]
+ 2383:     fn warp_budget_saturates_without_wraparound_and_preserves_draw_fields() {
+ 2384:         let Some(mut warp) = WarpHarness::new() else {
+ 2385:             return;
+ 2386:         };
+ 2387:         const KIND_INDEXED: u32 = 1;
+ 2388:         const STRIDE: u32 = 24; // 5 indexed-draw words + 1 trailing custom word
+ 2389:         const RECORDS: u32 = 128; // 2 waves of 64: old InterlockedAdd wrapped 2^32 at 64!
+ 2390:         const BUDGET_CAP: u32 = 1 << 27;
+ 2391:
+ 2392:         let total_bytes = (STRIDE * RECORDS) as usize;
+ 2393:         let (src_buf, src_ptr, _) = warp.shared_buffer(total_bytes as u64);
+ 2394:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2395:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total_bytes as u64);
+
+--- Lines 2385-2402 ---
+ 2385:             return;
+ 2386:         };
+ 2387:         const KIND_INDEXED: u32 = 1;
+ 2388:         const STRIDE: u32 = 24; // 5 indexed-draw words + 1 trailing custom word
+ 2389:         const RECORDS: u32 = 128; // 2 waves of 64: old InterlockedAdd wrapped 2^32 at 64!
+ 2390:         const BUDGET_CAP: u32 = 1 << 27;
+ 2391:
+ 2392:         let total_bytes = (STRIDE * RECORDS) as usize;
+ 2393:         let (src_buf, src_ptr, _) = warp.shared_buffer(total_bytes as u64);
+ 2394:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2395:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total_bytes as u64);
+ 2396:         let dst_buf = warp.default_uav(total_bytes as u64);
+ 2397:
+ 2398:         let mut initial_src = vec![0u8; total_bytes];
+ 2399:         for i in 0..RECORDS as usize {
+ 2400:             let words: [u32; 6] = [
+ 2401:                 // The last is no draw: empty, and free.
+ 2402:                 if i + 1 < RECORDS as usize { 1 << 22 } else { 1 << 23 }, // IndexCount
+
+--- Lines 2389-2406 ---
+ 2389:         const RECORDS: u32 = 128; // 2 waves of 64: old InterlockedAdd wrapped 2^32 at 64!
+ 2390:         const BUDGET_CAP: u32 = 1 << 27;
+ 2391:
+ 2392:         let total_bytes = (STRIDE * RECORDS) as usize;
+ 2393:         let (src_buf, src_ptr, _) = warp.shared_buffer(total_bytes as u64);
+ 2394:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2395:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total_bytes as u64);
+ 2396:         let dst_buf = warp.default_uav(total_bytes as u64);
+ 2397:
+ 2398:         let mut initial_src = vec![0u8; total_bytes];
+ 2399:         for i in 0..RECORDS as usize {
+ 2400:             let words: [u32; 6] = [
+ 2401:                 // The last is no draw: empty, and free.
+ 2402:                 if i + 1 < RECORDS as usize { 1 << 22 } else { 1 << 23 }, // IndexCount
+ 2403:                 u32::MAX,                    // InstanceCount -> clamps to 16 (cost = 1 << 26)
+ 2404:                 1000 + i as u32,             // StartIndexLocation
+ 2405:                 (-200i32 + i as i32) as u32, // BaseVertexLocation
+ 2406:                 5000 + i as u32,             // StartInstanceLocation
+
+--- Lines 2413-2430 ---
+ 2413:         }
+ 2414:
+ 2415:         // SAFETY: mapped buffers have sufficient capacity.
+ 2416:         unsafe {
+ 2417:             std::ptr::copy_nonoverlapping(initial_src.as_ptr(), src_ptr, total_bytes);
+ 2418:             (budget_ptr as *mut u32).write_volatile(0);
+ 2419:             std::ptr::write_bytes(readback_ptr, 0, total_bytes);
+ 2420:         }
+ 2421:
+ 2422:         assert!(record_clamp_as(
+ 2423:             &warp.clamp,
+ 2424:             &warp.list,
+ 2425:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2426:             budget_gpu,
+ 2427:             (&src_buf, 0),
+ 2428:             None,
+ 2429:             (KIND_INDEXED, STRIDE, RECORDS),
+ 2430:             false,
+
+--- Lines 2420-2437 ---
+ 2420:         }
+ 2421:
+ 2422:         assert!(record_clamp_as(
+ 2423:             &warp.clamp,
+ 2424:             &warp.list,
+ 2425:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2426:             budget_gpu,
+ 2427:             (&src_buf, 0),
+ 2428:             None,
+ 2429:             (KIND_INDEXED, STRIDE, RECORDS),
+ 2430:             false,
+ 2431:         ));
+ 2432:
+ 2433:         // SAFETY: open command list; copy clamped scratch buffer (left
+ 2434:         // readable as arguments) for verification.
+ 2435:         unsafe {
+ 2436:             warp.list.ResourceBarrier(&[transition(
+ 2437:                 &dst_buf,
+
+--- Lines 2421-2438 ---
+ 2421:
+ 2422:         assert!(record_clamp_as(
+ 2423:             &warp.clamp,
+ 2424:             &warp.list,
+ 2425:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2426:             budget_gpu,
+ 2427:             (&src_buf, 0),
+ 2428:             None,
+ 2429:             (KIND_INDEXED, STRIDE, RECORDS),
+ 2430:             false,
+ 2431:         ));
+ 2432:
+ 2433:         // SAFETY: open command list; copy clamped scratch buffer (left
+ 2434:         // readable as arguments) for verification.
+ 2435:         unsafe {
+ 2436:             warp.list.ResourceBarrier(&[transition(
+ 2437:                 &dst_buf,
+ 2438:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+
+--- Lines 2431-2448 ---
+ 2431:         ));
+ 2432:
+ 2433:         // SAFETY: open command list; copy clamped scratch buffer (left
+ 2434:         // readable as arguments) for verification.
+ 2435:         unsafe {
+ 2436:             warp.list.ResourceBarrier(&[transition(
+ 2437:                 &dst_buf,
+ 2438:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2439:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2440:             )]);
+ 2441:             warp.list
+ 2442:                 .CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total_bytes as u64);
+ 2443:         }
+ 2444:         warp.submit_and_wait();
+ 2445:
+ 2446:         // SAFETY: GPU work completed.
+ 2447:         let (spent, after_src, out_words) = unsafe {
+ 2448:             let spent = (budget_ptr as *const u32).read_volatile();
+
+--- Lines 2433-2450 ---
+ 2433:         // SAFETY: open command list; copy clamped scratch buffer (left
+ 2434:         // readable as arguments) for verification.
+ 2435:         unsafe {
+ 2436:             warp.list.ResourceBarrier(&[transition(
+ 2437:                 &dst_buf,
+ 2438:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2439:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2440:             )]);
+ 2441:             warp.list
+ 2442:                 .CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total_bytes as u64);
+ 2443:         }
+ 2444:         warp.submit_and_wait();
+ 2445:
+ 2446:         // SAFETY: GPU work completed.
+ 2447:         let (spent, after_src, out_words) = unsafe {
+ 2448:             let spent = (budget_ptr as *const u32).read_volatile();
+ 2449:             let after_src = std::slice::from_raw_parts(src_ptr.cast_const(), total_bytes).to_vec();
+ 2450:             let out_words = std::slice::from_raw_parts(
+
+--- Lines 2434-2451 ---
+ 2434:         // readable as arguments) for verification.
+ 2435:         unsafe {
+ 2436:             warp.list.ResourceBarrier(&[transition(
+ 2437:                 &dst_buf,
+ 2438:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2439:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2440:             )]);
+ 2441:             warp.list
+ 2442:                 .CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total_bytes as u64);
+ 2443:         }
+ 2444:         warp.submit_and_wait();
+ 2445:
+ 2446:         // SAFETY: GPU work completed.
+ 2447:         let (spent, after_src, out_words) = unsafe {
+ 2448:             let spent = (budget_ptr as *const u32).read_volatile();
+ 2449:             let after_src = std::slice::from_raw_parts(src_ptr.cast_const(), total_bytes).to_vec();
+ 2450:             let out_words = std::slice::from_raw_parts(
+ 2451:                 readback_ptr.cast::<u32>().cast_const(),
+
+--- Lines 2443-2460 ---
+ 2443:         }
+ 2444:         warp.submit_and_wait();
+ 2445:
+ 2446:         // SAFETY: GPU work completed.
+ 2447:         let (spent, after_src, out_words) = unsafe {
+ 2448:             let spent = (budget_ptr as *const u32).read_volatile();
+ 2449:             let after_src = std::slice::from_raw_parts(src_ptr.cast_const(), total_bytes).to_vec();
+ 2450:             let out_words = std::slice::from_raw_parts(
+ 2451:                 readback_ptr.cast::<u32>().cast_const(),
+ 2452:                 total_bytes / 4,
+ 2453:             )
+ 2454:             .to_vec();
+ 2455:             (spent, after_src, out_words)
+ 2456:         };
+ 2457:
+ 2458:         assert_eq!(
+ 2459:             spent, BUDGET_CAP,
+ 2460:             "budget must saturate at BUDGET without wrapping"
+
+--- Lines 2454-2471 ---
+ 2454:             .to_vec();
+ 2455:             (spent, after_src, out_words)
+ 2456:         };
+ 2457:
+ 2458:         assert_eq!(
+ 2459:             spent, BUDGET_CAP,
+ 2460:             "budget must saturate at BUDGET without wrapping"
+ 2461:         );
+ 2462:         assert_eq!(after_src, initial_src, "src_args must remain untouched");
+ 2463:
+ 2464:         let mut kept = 0usize;
+ 2465:         let mut zeroed = 0usize;
+ 2466:         for i in 0..RECORDS as usize {
+ 2467:             let rec = &out_words[i * 6..(i + 1) * 6];
+ 2468:             if rec[0] == (1 << 22) && rec[1] == 16 {
+ 2469:                 kept += 1;
+ 2470:             } else {
+ 2471:                 assert_eq!((rec[0], rec[1]), (0, 0), "excess draw must be zeroed");
+
+--- Lines 2455-2472 ---
+ 2455:             (spent, after_src, out_words)
+ 2456:         };
+ 2457:
+ 2458:         assert_eq!(
+ 2459:             spent, BUDGET_CAP,
+ 2460:             "budget must saturate at BUDGET without wrapping"
+ 2461:         );
+ 2462:         assert_eq!(after_src, initial_src, "src_args must remain untouched");
+ 2463:
+ 2464:         let mut kept = 0usize;
+ 2465:         let mut zeroed = 0usize;
+ 2466:         for i in 0..RECORDS as usize {
+ 2467:             let rec = &out_words[i * 6..(i + 1) * 6];
+ 2468:             if rec[0] == (1 << 22) && rec[1] == 16 {
+ 2469:                 kept += 1;
+ 2470:             } else {
+ 2471:                 assert_eq!((rec[0], rec[1]), (0, 0), "excess draw must be zeroed");
+ 2472:                 zeroed += 1;
+
+--- Lines 2502-2519 ---
+ 2502:         unsafe {
+ 2503:             std::ptr::write_bytes(src_ptr, 0x7F, 256 << 10);
+ 2504:             (count_ptr as *mut u32).write_volatile(2);
+ 2505:         }
+ 2506:
+ 2507:         let args = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 2508:         // First two calls fit inside the initial 64 KiB scratch buffer and
+ 2509:         // must reuse the exact same `ID3D12Resource`, which stays readable
+ 2510:         // as arguments between them.
+ 2511:         let b1 = bound(&list, (&src_buf, 0), Some((&count_buf, 0)), (0, 16, 64)).unwrap();
+ 2512:         assert_eq!(
+ 2513:             list.indirect_state(&b1),
+ 2514:             args,
+ 2515:             "a clamp leaves the scratch readable as arguments"
+ 2516:         );
+ 2517:         let b2 = bound(&list, (&src_buf, 64), Some((&count_buf, 0)), (1, 20, 128)).unwrap();
+ 2518:         assert_eq!(
+ 2519:             b1.as_raw(),
+
+--- Lines 2504-2521 ---
+ 2504:             (count_ptr as *mut u32).write_volatile(2);
+ 2505:         }
+ 2506:
+ 2507:         let args = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 2508:         // First two calls fit inside the initial 64 KiB scratch buffer and
+ 2509:         // must reuse the exact same `ID3D12Resource`, which stays readable
+ 2510:         // as arguments between them.
+ 2511:         let b1 = bound(&list, (&src_buf, 0), Some((&count_buf, 0)), (0, 16, 64)).unwrap();
+ 2512:         assert_eq!(
+ 2513:             list.indirect_state(&b1),
+ 2514:             args,
+ 2515:             "a clamp leaves the scratch readable as arguments"
+ 2516:         );
+ 2517:         let b2 = bound(&list, (&src_buf, 64), Some((&count_buf, 0)), (1, 20, 128)).unwrap();
+ 2518:         assert_eq!(
+ 2519:             b1.as_raw(),
+ 2520:             b2.as_raw(),
+ 2521:             "scratch buffer within capacity must be reused"
+
+--- Lines 2525-2542 ---
+ 2525:         // A call needing >64 KiB grows the scratch buffer mid-list while keeping
+ 2526:         // `b1` alive until reset. The new buffer starts out common.
+ 2527:         let grown = list.indirect_scratch(5000 * 20).unwrap();
+ 2528:         assert_eq!(
+ 2529:             list.indirect_state(&grown),
+ 2530:             D3D12_RESOURCE_STATE_COMMON,
+ 2531:             "a new scratch buffer is common"
+ 2532:         );
+ 2533:         let b3 = bound(&list, (&src_buf, 0), Some((&count_buf, 0)), (1, 20, 5000)).unwrap();
+ 2534:         assert_eq!(b3.as_raw(), grown.as_raw());
+ 2535:         assert_ne!(
+ 2536:             b3.as_raw(),
+ 2537:             b1.as_raw(),
+ 2538:             "larger request must grow scratch buffer"
+ 2539:         );
+ 2540:         assert_eq!(list.indirect_state(&b3), args);
+ 2541:         assert_eq!(
+ 2542:             list.indirect_state(&b1),
+
+--- Lines 2538-2555 ---
+ 2538:             "larger request must grow scratch buffer"
+ 2539:         );
+ 2540:         assert_eq!(list.indirect_state(&b3), args);
+ 2541:         assert_eq!(
+ 2542:             list.indirect_state(&b1),
+ 2543:             D3D12_RESOURCE_STATE_COMMON,
+ 2544:             "the replaced buffer went back to common"
+ 2545:         );
+ 2546:
+ 2547:         list.close();
+ 2548:         // With the debug layer on (`VICTORY_D3D12_DEBUG=1`, diagnostics):
+ 2549:         // every barrier recorded named the state the buffer was in. Read
+ 2550:         // before the submission, which moves the messages to the log.
+ 2551:         assert_eq!(host.log_messages(), None, "the debug layer found an error");
+ 2552:         host.execute(&[&list]);
+ 2553:         list.reset();
+ 2554:
+ 2555:         // After reset, requests up to the grown high-water mark reuse `b3` with
+
+--- Lines 2555-2572 ---
+ 2555:         // After reset, requests up to the grown high-water mark reuse `b3` with
+ 2556:         // zero new allocations; the buffer decayed to common when the
+ 2557:         // submission ran.
+ 2558:         assert_eq!(
+ 2559:             list.indirect_state(&b3),
+ 2560:             D3D12_RESOURCE_STATE_COMMON,
+ 2561:             "a reset list starts with a common scratch buffer"
+ 2562:         );
+ 2563:         let b4 = bound(&list, (&src_buf, 0), Some((&count_buf, 0)), (1, 20, 4096)).unwrap();
+ 2564:         assert_eq!(
+ 2565:             b4.as_raw(),
+ 2566:             b3.as_raw(),
+ 2567:             "grown scratch buffer must persist across reset"
+ 2568:         );
+ 2569:         assert_eq!(list.indirect_state(&b4), args);
+ 2570:         list.close();
+ 2571:         assert_eq!(host.log_messages(), None, "the debug layer found an error");
+ 2572:         host.execute(&[&list]);
+
+--- Lines 2572-2589 ---
+ 2572:         host.execute(&[&list]);
+ 2573:         list.reset();
+ 2574:     }
+ 2575:
+ 2576:     /// A group charges its records in lane order: with 300 left of the
+ 2577:     /// budget, the first draw (100) fits, the second (250) does not and
+ 2578:     /// takes the rest, and the ones after it run empty. (Racing for the
+ 2579:     /// word record by record, which of them fitted was up to the GPU.)
+ 2580:     #[test]
+ 2581:     fn warp_a_group_charges_its_records_in_lane_order() {
+ 2582:         let Some((left, out)) = four_records_of_a_group(true) else {
+ 2583:             return;
+ 2584:         };
+ 2585:         assert_eq!(out[0..4], [100, 1, 7, 9], "the first record fits");
+ 2586:         for i in 1..4 {
+ 2587:             assert_eq!(out[i * 4..i * 4 + 4], [0, 0, 7, 9], "record {i} runs empty");
+ 2588:         }
+ 2589:         assert_eq!(left, 0, "the record that did not fit took the rest");
+
+--- Lines 2600-2617 ---
+ 2600:             assert_eq!(out[i * 4..i * 4 + 4], [count, count.min(1), 7, 9], "record {i}");
+ 2601:         }
+ 2602:         assert_eq!(left, 50);
+ 2603:     }
+ 2604:
+ 2605:     /// Draws of 100, 250, 50 and 100 with 300 left of the budget: what is
+ 2606:     /// left then, and the records as clamped.
+ 2607:     fn four_records_of_a_group(rest: bool) -> Option<(u32, Vec<u32>)> {
+ 2608:         let mut warp = WarpHarness::new()?;
+ 2609:         let source = SOURCE.replace("REST ?", if rest { "true ?" } else { "false ?" });
+ 2610:         let clamp = make_from(&warp.device, &source).expect("the clamp must compile on WARP");
+ 2611:         const KIND_DRAW: u32 = 0;
+ 2612:         const STRIDE: u32 = 16;
+ 2613:         const BUDGET_CAP: u32 = 1 << 27;
+ 2614:         let counts = [100u32, 250, 50, 100];
+ 2615:         let total = counts.len() * STRIDE as usize;
+ 2616:         let (src_buf, src_ptr, _) = warp.shared_buffer(total as u64);
+ 2617:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+
+--- Lines 2604-2621 ---
+ 2604:
+ 2605:     /// Draws of 100, 250, 50 and 100 with 300 left of the budget: what is
+ 2606:     /// left then, and the records as clamped.
+ 2607:     fn four_records_of_a_group(rest: bool) -> Option<(u32, Vec<u32>)> {
+ 2608:         let mut warp = WarpHarness::new()?;
+ 2609:         let source = SOURCE.replace("REST ?", if rest { "true ?" } else { "false ?" });
+ 2610:         let clamp = make_from(&warp.device, &source).expect("the clamp must compile on WARP");
+ 2611:         const KIND_DRAW: u32 = 0;
+ 2612:         const STRIDE: u32 = 16;
+ 2613:         const BUDGET_CAP: u32 = 1 << 27;
+ 2614:         let counts = [100u32, 250, 50, 100];
+ 2615:         let total = counts.len() * STRIDE as usize;
+ 2616:         let (src_buf, src_ptr, _) = warp.shared_buffer(total as u64);
+ 2617:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2618:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total as u64);
+ 2619:         let dst_buf = warp.default_uav(total as u64);
+ 2620:         // SAFETY: mapped buffers of these sizes.
+ 2621:         unsafe {
+
+--- Lines 2605-2622 ---
+ 2605:     /// Draws of 100, 250, 50 and 100 with 300 left of the budget: what is
+ 2606:     /// left then, and the records as clamped.
+ 2607:     fn four_records_of_a_group(rest: bool) -> Option<(u32, Vec<u32>)> {
+ 2608:         let mut warp = WarpHarness::new()?;
+ 2609:         let source = SOURCE.replace("REST ?", if rest { "true ?" } else { "false ?" });
+ 2610:         let clamp = make_from(&warp.device, &source).expect("the clamp must compile on WARP");
+ 2611:         const KIND_DRAW: u32 = 0;
+ 2612:         const STRIDE: u32 = 16;
+ 2613:         const BUDGET_CAP: u32 = 1 << 27;
+ 2614:         let counts = [100u32, 250, 50, 100];
+ 2615:         let total = counts.len() * STRIDE as usize;
+ 2616:         let (src_buf, src_ptr, _) = warp.shared_buffer(total as u64);
+ 2617:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2618:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total as u64);
+ 2619:         let dst_buf = warp.default_uav(total as u64);
+ 2620:         // SAFETY: mapped buffers of these sizes.
+ 2621:         unsafe {
+ 2622:             for (i, &count) in counts.iter().enumerate() {
+
+--- Lines 2608-2625 ---
+ 2608:         let mut warp = WarpHarness::new()?;
+ 2609:         let source = SOURCE.replace("REST ?", if rest { "true ?" } else { "false ?" });
+ 2610:         let clamp = make_from(&warp.device, &source).expect("the clamp must compile on WARP");
+ 2611:         const KIND_DRAW: u32 = 0;
+ 2612:         const STRIDE: u32 = 16;
+ 2613:         const BUDGET_CAP: u32 = 1 << 27;
+ 2614:         let counts = [100u32, 250, 50, 100];
+ 2615:         let total = counts.len() * STRIDE as usize;
+ 2616:         let (src_buf, src_ptr, _) = warp.shared_buffer(total as u64);
+ 2617:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2618:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total as u64);
+ 2619:         let dst_buf = warp.default_uav(total as u64);
+ 2620:         // SAFETY: mapped buffers of these sizes.
+ 2621:         unsafe {
+ 2622:             for (i, &count) in counts.iter().enumerate() {
+ 2623:                 let words = [count, 1, 7, 9];
+ 2624:                 std::ptr::copy_nonoverlapping(
+ 2625:                     words.as_ptr().cast::<u8>(),
+
+--- Lines 2612-2629 ---
+ 2612:         const STRIDE: u32 = 16;
+ 2613:         const BUDGET_CAP: u32 = 1 << 27;
+ 2614:         let counts = [100u32, 250, 50, 100];
+ 2615:         let total = counts.len() * STRIDE as usize;
+ 2616:         let (src_buf, src_ptr, _) = warp.shared_buffer(total as u64);
+ 2617:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2618:         let (readback_buf, readback_ptr, _) = warp.shared_buffer(total as u64);
+ 2619:         let dst_buf = warp.default_uav(total as u64);
+ 2620:         // SAFETY: mapped buffers of these sizes.
+ 2621:         unsafe {
+ 2622:             for (i, &count) in counts.iter().enumerate() {
+ 2623:                 let words = [count, 1, 7, 9];
+ 2624:                 std::ptr::copy_nonoverlapping(
+ 2625:                     words.as_ptr().cast::<u8>(),
+ 2626:                     src_ptr.add(i * STRIDE as usize),
+ 2627:                     16,
+ 2628:                 );
+ 2629:             }
+
+--- Lines 2625-2642 ---
+ 2625:                     words.as_ptr().cast::<u8>(),
+ 2626:                     src_ptr.add(i * STRIDE as usize),
+ 2627:                     16,
+ 2628:                 );
+ 2629:             }
+ 2630:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2631:             (budget_ptr as *mut u32).write_volatile(BUDGET_CAP - 300);
+ 2632:         }
+ 2633:         assert!(record_clamp_as(
+ 2634:             &clamp,
+ 2635:             &warp.list,
+ 2636:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2637:             budget_gpu,
+ 2638:             (&src_buf, 0),
+ 2639:             None,
+ 2640:             (KIND_DRAW, STRIDE, counts.len() as u32),
+ 2641:             false,
+ 2642:         ));
+
+--- Lines 2626-2643 ---
+ 2626:                     src_ptr.add(i * STRIDE as usize),
+ 2627:                     16,
+ 2628:                 );
+ 2629:             }
+ 2630:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2631:             (budget_ptr as *mut u32).write_volatile(BUDGET_CAP - 300);
+ 2632:         }
+ 2633:         assert!(record_clamp_as(
+ 2634:             &clamp,
+ 2635:             &warp.list,
+ 2636:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2637:             budget_gpu,
+ 2638:             (&src_buf, 0),
+ 2639:             None,
+ 2640:             (KIND_DRAW, STRIDE, counts.len() as u32),
+ 2641:             false,
+ 2642:         ));
+ 2643:         // SAFETY: an open list; the clamped records are copied for the check.
+
+--- Lines 2631-2648 ---
+ 2631:             (budget_ptr as *mut u32).write_volatile(BUDGET_CAP - 300);
+ 2632:         }
+ 2633:         assert!(record_clamp_as(
+ 2634:             &clamp,
+ 2635:             &warp.list,
+ 2636:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2637:             budget_gpu,
+ 2638:             (&src_buf, 0),
+ 2639:             None,
+ 2640:             (KIND_DRAW, STRIDE, counts.len() as u32),
+ 2641:             false,
+ 2642:         ));
+ 2643:         // SAFETY: an open list; the clamped records are copied for the check.
+ 2644:         unsafe {
+ 2645:             warp.list.ResourceBarrier(&[transition(
+ 2646:                 &dst_buf,
+ 2647:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2648:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+
+--- Lines 2632-2649 ---
+ 2632:         }
+ 2633:         assert!(record_clamp_as(
+ 2634:             &clamp,
+ 2635:             &warp.list,
+ 2636:             (&dst_buf, D3D12_RESOURCE_STATE_COMMON),
+ 2637:             budget_gpu,
+ 2638:             (&src_buf, 0),
+ 2639:             None,
+ 2640:             (KIND_DRAW, STRIDE, counts.len() as u32),
+ 2641:             false,
+ 2642:         ));
+ 2643:         // SAFETY: an open list; the clamped records are copied for the check.
+ 2644:         unsafe {
+ 2645:             warp.list.ResourceBarrier(&[transition(
+ 2646:                 &dst_buf,
+ 2647:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2648:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2649:             )]);
+
+--- Lines 2640-2657 ---
+ 2640:             (KIND_DRAW, STRIDE, counts.len() as u32),
+ 2641:             false,
+ 2642:         ));
+ 2643:         // SAFETY: an open list; the clamped records are copied for the check.
+ 2644:         unsafe {
+ 2645:             warp.list.ResourceBarrier(&[transition(
+ 2646:                 &dst_buf,
+ 2647:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2648:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2649:             )]);
+ 2650:             warp.list.CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total as u64);
+ 2651:         }
+ 2652:         warp.submit_and_wait();
+ 2653:         // SAFETY: the work is done; mapped buffers.
+ 2654:         let (spent, out) = unsafe {
+ 2655:             (
+ 2656:                 (budget_ptr as *const u32).read_volatile(),
+ 2657:                 std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4)
+
+--- Lines 2642-2659 ---
+ 2642:         ));
+ 2643:         // SAFETY: an open list; the clamped records are copied for the check.
+ 2644:         unsafe {
+ 2645:             warp.list.ResourceBarrier(&[transition(
+ 2646:                 &dst_buf,
+ 2647:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2648:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2649:             )]);
+ 2650:             warp.list.CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total as u64);
+ 2651:         }
+ 2652:         warp.submit_and_wait();
+ 2653:         // SAFETY: the work is done; mapped buffers.
+ 2654:         let (spent, out) = unsafe {
+ 2655:             (
+ 2656:                 (budget_ptr as *const u32).read_volatile(),
+ 2657:                 std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4)
+ 2658:                     .to_vec(),
+ 2659:             )
+
+--- Lines 2643-2660 ---
+ 2643:         // SAFETY: an open list; the clamped records are copied for the check.
+ 2644:         unsafe {
+ 2645:             warp.list.ResourceBarrier(&[transition(
+ 2646:                 &dst_buf,
+ 2647:                 D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT,
+ 2648:                 D3D12_RESOURCE_STATE_COPY_SOURCE,
+ 2649:             )]);
+ 2650:             warp.list.CopyBufferRegion(&readback_buf, 0, &dst_buf, 0, total as u64);
+ 2651:         }
+ 2652:         warp.submit_and_wait();
+ 2653:         // SAFETY: the work is done; mapped buffers.
+ 2654:         let (spent, out) = unsafe {
+ 2655:             (
+ 2656:                 (budget_ptr as *const u32).read_volatile(),
+ 2657:                 std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4)
+ 2658:                     .to_vec(),
+ 2659:             )
+ 2660:         };
+
+--- Lines 2651-2668 ---
+ 2651:         }
+ 2652:         warp.submit_and_wait();
+ 2653:         // SAFETY: the work is done; mapped buffers.
+ 2654:         let (spent, out) = unsafe {
+ 2655:             (
+ 2656:                 (budget_ptr as *const u32).read_volatile(),
+ 2657:                 std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4)
+ 2658:                     .to_vec(),
+ 2659:             )
+ 2660:         };
+ 2661:         Some((BUDGET_CAP - spent, out))
+ 2662:     }
+ 2663:
+ 2664:     /// The list's budget starts empty at each submission, wherever it
+ 2665:     /// lives (the card's copy is zeroed in the list): a recording whose
+ 2666:     /// clamps spend all of it is followed, after the reset, by one whose
+ 2667:     /// small record still runs.
+ 2668:     #[test]
+
+--- Lines 2656-2673 ---
+ 2656:                 (budget_ptr as *const u32).read_volatile(),
+ 2657:                 std::slice::from_raw_parts(readback_ptr.cast::<u32>().cast_const(), total / 4)
+ 2658:                     .to_vec(),
+ 2659:             )
+ 2660:         };
+ 2661:         Some((BUDGET_CAP - spent, out))
+ 2662:     }
+ 2663:
+ 2664:     /// The list's budget starts empty at each submission, wherever it
+ 2665:     /// lives (the card's copy is zeroed in the list): a recording whose
+ 2666:     /// clamps spend all of it is followed, after the reset, by one whose
+ 2667:     /// small record still runs.
+ 2668:     #[test]
+ 2669:     fn host_list_budget_starts_empty_at_each_submission() {
+ 2670:         let Some(host) = super::host() else {
+ 2671:             return;
+ 2672:         };
+ 2673:         let Ok(list) = host.new_list() else {
+
+--- Lines 2659-2676 ---
+ 2659:             )
+ 2660:         };
+ 2661:         Some((BUDGET_CAP - spent, out))
+ 2662:     }
+ 2663:
+ 2664:     /// The list's budget starts empty at each submission, wherever it
+ 2665:     /// lives (the card's copy is zeroed in the list): a recording whose
+ 2666:     /// clamps spend all of it is followed, after the reset, by one whose
+ 2667:     /// small record still runs.
+ 2668:     #[test]
+ 2669:     fn host_list_budget_starts_empty_at_each_submission() {
+ 2670:         let Some(host) = super::host() else {
+ 2671:             return;
+ 2672:         };
+ 2673:         let Ok(list) = host.new_list() else {
+ 2674:             return;
+ 2675:         };
+ 2676:         let _ = host.log_messages();
+
+--- Lines 2664-2681 ---
+ 2664:     /// The list's budget starts empty at each submission, wherever it
+ 2665:     /// lives (the card's copy is zeroed in the list): a recording whose
+ 2666:     /// clamps spend all of it is followed, after the reset, by one whose
+ 2667:     /// small record still runs.
+ 2668:     #[test]
+ 2669:     fn host_list_budget_starts_empty_at_each_submission() {
+ 2670:         let Some(host) = super::host() else {
+ 2671:             return;
+ 2672:         };
+ 2673:         let Ok(list) = host.new_list() else {
+ 2674:             return;
+ 2675:         };
+ 2676:         let _ = host.log_messages();
+ 2677:         let worker = compile_cs(&host.device, WORKER_CS).expect("worker shader must compile");
+ 2678:         const KIND_DISPATCH: u32 = 2;
+ 2679:         const STRIDE: u32 = 12;
+ 2680:         let signature = {
+ 2681:             let arg = D3D12_INDIRECT_ARGUMENT_DESC {
+
+--- Lines 2695-2712 ---
+ 2695:                     .CreateCommandSignature(&desc, None::<&ID3D12RootSignature>, &mut sig)
+ 2696:                     .unwrap();
+ 2697:             }
+ 2698:             sig.unwrap()
+ 2699:         };
+ 2700:         // Three records of 65,535 x 16 groups: about half the budget each.
+ 2701:         let Some((big, big_ptr)) = host.shared_buffer(3 * u64::from(STRIDE)) else {
+ 2702:             return;
+ 2703:         };
+ 2704:         let Some((small, small_ptr)) = host.shared_buffer(u64::from(STRIDE)) else {
+ 2705:             return;
+ 2706:         };
+ 2707:         let Some((hits_buf, hits_ptr)) = host.shared_buffer(256) else {
+ 2708:             return;
+ 2709:         };
+ 2710:         // SAFETY: mapped buffers of these sizes; nothing runs yet.
+ 2711:         unsafe {
+ 2712:             for i in 0..3 {
+
+--- Lines 2721-2738 ---
+ 2721:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 2722:         }
+ 2723:         // SAFETY: a live buffer.
+ 2724:         let hits_gpu = unsafe { hits_buf.GetGPUVirtualAddress() };
+ 2725:         for round in 0..2 {
+ 2726:             // Spends the budget (clamped, not executed), then one group.
+ 2727:             bound(&list, (&big, 0), None, (KIND_DISPATCH, STRIDE, 3)).unwrap();
+ 2728:             let scratch = bound(&list, (&small, 0), None, (KIND_DISPATCH, STRIDE, 1)).unwrap();
+ 2729:             // SAFETY: an open list; the worker's root signature and
+ 2730:             // pipeline; buffers the test holds until the list has run.
+ 2731:             unsafe {
+ 2732:                 list.list.SetComputeRootSignature(&worker.root);
+ 2733:                 list.list.SetPipelineState(&worker.pso);
+ 2734:                 list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2735:                 list.list.ExecuteIndirect(&signature, 1, &scratch, 0, None, 0);
+ 2736:             }
+ 2737:             list.close();
+ 2738:             assert_eq!(host.log_messages(), None, "the debug layer found an error");
+
+--- Lines 2738-2755 ---
+ 2738:             assert_eq!(host.log_messages(), None, "the debug layer found an error");
+ 2739:             host.execute(&[&list]);
+ 2740:             list.reset();
+ 2741:             // SAFETY: the list has run; a mapped buffer.
+ 2742:             let hits = unsafe { (hits_ptr as *const u32).read_volatile() };
+ 2743:             // The small record comes after the big ones spent the budget:
+ 2744:             // it runs empty, in every round alike (none carries over).
+ 2745:             assert_eq!(hits, 0, "round {round}: the spent budget empties the record after it");
+ 2746:         }
+ 2747:         // A recording with only the small record: the budget is empty
+ 2748:         // again, so it runs.
+ 2749:         let scratch = bound(&list, (&small, 0), None, (KIND_DISPATCH, STRIDE, 1)).unwrap();
+ 2750:         // SAFETY: as above.
+ 2751:         unsafe {
+ 2752:             list.list.SetComputeRootSignature(&worker.root);
+ 2753:             list.list.SetPipelineState(&worker.pso);
+ 2754:             list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2755:             list.list.ExecuteIndirect(&signature, 1, &scratch, 0, None, 0);
+
+--- Lines 2740-2757 ---
+ 2740:             list.reset();
+ 2741:             // SAFETY: the list has run; a mapped buffer.
+ 2742:             let hits = unsafe { (hits_ptr as *const u32).read_volatile() };
+ 2743:             // The small record comes after the big ones spent the budget:
+ 2744:             // it runs empty, in every round alike (none carries over).
+ 2745:             assert_eq!(hits, 0, "round {round}: the spent budget empties the record after it");
+ 2746:         }
+ 2747:         // A recording with only the small record: the budget is empty
+ 2748:         // again, so it runs.
+ 2749:         let scratch = bound(&list, (&small, 0), None, (KIND_DISPATCH, STRIDE, 1)).unwrap();
+ 2750:         // SAFETY: as above.
+ 2751:         unsafe {
+ 2752:             list.list.SetComputeRootSignature(&worker.root);
+ 2753:             list.list.SetPipelineState(&worker.pso);
+ 2754:             list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2755:             list.list.ExecuteIndirect(&signature, 1, &scratch, 0, None, 0);
+ 2756:         }
+ 2757:         list.close();
+
+--- Lines 2742-2759 ---
+ 2742:             let hits = unsafe { (hits_ptr as *const u32).read_volatile() };
+ 2743:             // The small record comes after the big ones spent the budget:
+ 2744:             // it runs empty, in every round alike (none carries over).
+ 2745:             assert_eq!(hits, 0, "round {round}: the spent budget empties the record after it");
+ 2746:         }
+ 2747:         // A recording with only the small record: the budget is empty
+ 2748:         // again, so it runs.
+ 2749:         let scratch = bound(&list, (&small, 0), None, (KIND_DISPATCH, STRIDE, 1)).unwrap();
+ 2750:         // SAFETY: as above.
+ 2751:         unsafe {
+ 2752:             list.list.SetComputeRootSignature(&worker.root);
+ 2753:             list.list.SetPipelineState(&worker.pso);
+ 2754:             list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2755:             list.list.ExecuteIndirect(&signature, 1, &scratch, 0, None, 0);
+ 2756:         }
+ 2757:         list.close();
+ 2758:         assert_eq!(host.log_messages(), None, "the debug layer found an error");
+ 2759:         host.execute(&[&list]);
+
+--- Lines 2758-2775 ---
+ 2758:         assert_eq!(host.log_messages(), None, "the debug layer found an error");
+ 2759:         host.execute(&[&list]);
+ 2760:         list.reset();
+ 2761:         // SAFETY: the list has run; a mapped buffer.
+ 2762:         let hits = unsafe { (hits_ptr as *const u32).read_volatile() };
+ 2763:         assert_eq!(hits, 1, "the budget starts empty at the next submission");
+ 2764:     }
+ 2765:
+ 2766:     /// Records the dispatch records `groups` (three words each, `step`
+ 2767:     /// bytes apart, the rest of each record ones) into a fresh mapped
+ 2768:     /// buffer of `warp`'s device.
+ 2769:     fn dispatch_records(warp: &WarpHarness, groups: &[u32], step: u32) -> ID3D12Resource {
+ 2770:         let total = groups.len() * step as usize;
+ 2771:         let (buffer, ptr, _) = warp.shared_buffer(total as u64);
+ 2772:         let mut bytes = vec![0xffu8; total];
+ 2773:         for (i, &g) in groups.iter().enumerate() {
+ 2774:             for (w, word) in [g, 1, 1].into_iter().enumerate() {
+ 2775:                 let at = i * step as usize + w * 4;
+
+--- Lines 2764-2781 ---
+ 2764:     }
+ 2765:
+ 2766:     /// Records the dispatch records `groups` (three words each, `step`
+ 2767:     /// bytes apart, the rest of each record ones) into a fresh mapped
+ 2768:     /// buffer of `warp`'s device.
+ 2769:     fn dispatch_records(warp: &WarpHarness, groups: &[u32], step: u32) -> ID3D12Resource {
+ 2770:         let total = groups.len() * step as usize;
+ 2771:         let (buffer, ptr, _) = warp.shared_buffer(total as u64);
+ 2772:         let mut bytes = vec![0xffu8; total];
+ 2773:         for (i, &g) in groups.iter().enumerate() {
+ 2774:             for (w, word) in [g, 1, 1].into_iter().enumerate() {
+ 2775:                 let at = i * step as usize + w * 4;
+ 2776:                 bytes[at..at + 4].copy_from_slice(&word.to_le_bytes());
+ 2777:             }
+ 2778:         }
+ 2779:         // SAFETY: the mapping holds `total` bytes.
+ 2780:         unsafe { std::ptr::copy_nonoverlapping(bytes.as_ptr(), ptr, total) };
+ 2781:         buffer
+
+--- Lines 2794-2811 ---
+ 2794:         const KIND_DISPATCH: u32 = 2;
+ 2795:         // The title names 12 bytes and keeps its records 32 apart.
+ 2796:         const STRIDE: u32 = 12;
+ 2797:         const STEP: u32 = 32;
+ 2798:         let windows: [&[u32]; 2] = [&[1, 2, 3, 4], &[10, 11, 12, 13]];
+ 2799:         let sources: Vec<ID3D12Resource> =
+ 2800:             windows.iter().map(|g| dispatch_records(&warp, g, STEP)).collect();
+ 2801:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2802:         let (_hits_buf, hits_ptr, hits_gpu) = warp.shared_buffer(256);
+ 2803:         let dst_buf = warp.default_uav(u64::from(STEP) * 4);
+ 2804:         let sig = warp.signature(KIND_DISPATCH, STRIDE);
+ 2805:         // SAFETY: mapped buffers of these sizes.
+ 2806:         unsafe {
+ 2807:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2808:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 2809:         }
+ 2810:         let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 2811:         for (groups, src) in windows.iter().zip(&sources) {
+
+--- Lines 2796-2813 ---
+ 2796:         const STRIDE: u32 = 12;
+ 2797:         const STEP: u32 = 32;
+ 2798:         let windows: [&[u32]; 2] = [&[1, 2, 3, 4], &[10, 11, 12, 13]];
+ 2799:         let sources: Vec<ID3D12Resource> =
+ 2800:             windows.iter().map(|g| dispatch_records(&warp, g, STEP)).collect();
+ 2801:         let (_budget_buf, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 2802:         let (_hits_buf, hits_ptr, hits_gpu) = warp.shared_buffer(256);
+ 2803:         let dst_buf = warp.default_uav(u64::from(STEP) * 4);
+ 2804:         let sig = warp.signature(KIND_DISPATCH, STRIDE);
+ 2805:         // SAFETY: mapped buffers of these sizes.
+ 2806:         unsafe {
+ 2807:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2808:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 2809:         }
+ 2810:         let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 2811:         for (groups, src) in windows.iter().zip(&sources) {
+ 2812:             assert!(record_clamp_as(
+ 2813:                 &warp.clamp,
+
+--- Lines 2802-2819 ---
+ 2802:         let (_hits_buf, hits_ptr, hits_gpu) = warp.shared_buffer(256);
+ 2803:         let dst_buf = warp.default_uav(u64::from(STEP) * 4);
+ 2804:         let sig = warp.signature(KIND_DISPATCH, STRIDE);
+ 2805:         // SAFETY: mapped buffers of these sizes.
+ 2806:         unsafe {
+ 2807:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2808:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 2809:         }
+ 2810:         let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 2811:         for (groups, src) in windows.iter().zip(&sources) {
+ 2812:             assert!(record_clamp_as(
+ 2813:                 &warp.clamp,
+ 2814:                 &warp.list,
+ 2815:                 (&dst_buf, state),
+ 2816:                 budget_gpu,
+ 2817:                 (src, 0),
+ 2818:                 None,
+ 2819:                 (KIND_DISPATCH, STEP, groups.len() as u32),
+
+--- Lines 2805-2822 ---
+ 2805:         // SAFETY: mapped buffers of these sizes.
+ 2806:         unsafe {
+ 2807:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2808:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 2809:         }
+ 2810:         let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 2811:         for (groups, src) in windows.iter().zip(&sources) {
+ 2812:             assert!(record_clamp_as(
+ 2813:                 &warp.clamp,
+ 2814:                 &warp.list,
+ 2815:                 (&dst_buf, state),
+ 2816:                 budget_gpu,
+ 2817:                 (src, 0),
+ 2818:                 None,
+ 2819:                 (KIND_DISPATCH, STEP, groups.len() as u32),
+ 2820:                 true,
+ 2821:             ));
+ 2822:             state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+
+--- Lines 2806-2823 ---
+ 2806:         unsafe {
+ 2807:             std::ptr::write_bytes(budget_ptr, 0, 256);
+ 2808:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 2809:         }
+ 2810:         let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 2811:         for (groups, src) in windows.iter().zip(&sources) {
+ 2812:             assert!(record_clamp_as(
+ 2813:                 &warp.clamp,
+ 2814:                 &warp.list,
+ 2815:                 (&dst_buf, state),
+ 2816:                 budget_gpu,
+ 2817:                 (src, 0),
+ 2818:                 None,
+ 2819:                 (KIND_DISPATCH, STEP, groups.len() as u32),
+ 2820:                 true,
+ 2821:             ));
+ 2822:             state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 2823:             // SAFETY: an open list; the worker's root signature and
+
+--- Lines 2811-2828 ---
+ 2811:         for (groups, src) in windows.iter().zip(&sources) {
+ 2812:             assert!(record_clamp_as(
+ 2813:                 &warp.clamp,
+ 2814:                 &warp.list,
+ 2815:                 (&dst_buf, state),
+ 2816:                 budget_gpu,
+ 2817:                 (src, 0),
+ 2818:                 None,
+ 2819:                 (KIND_DISPATCH, STEP, groups.len() as u32),
+ 2820:                 true,
+ 2821:             ));
+ 2822:             state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 2823:             // SAFETY: an open list; the worker's root signature and
+ 2824:             // pipeline; the scratch buffer is readable as arguments.
+ 2825:             unsafe {
+ 2826:                 warp.list.SetComputeRootSignature(&warp.worker.root);
+ 2827:                 warp.list.SetPipelineState(&warp.worker.pso);
+ 2828:                 warp.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+
+--- Lines 2817-2834 ---
+ 2817:                 (src, 0),
+ 2818:                 None,
+ 2819:                 (KIND_DISPATCH, STEP, groups.len() as u32),
+ 2820:                 true,
+ 2821:             ));
+ 2822:             state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 2823:             // SAFETY: an open list; the worker's root signature and
+ 2824:             // pipeline; the scratch buffer is readable as arguments.
+ 2825:             unsafe {
+ 2826:                 warp.list.SetComputeRootSignature(&warp.worker.root);
+ 2827:                 warp.list.SetPipelineState(&warp.worker.pso);
+ 2828:                 warp.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2829:                 for i in 0..groups.len() as u64 {
+ 2830:                     warp.list.ExecuteIndirect(&sig, 1, &dst_buf, i * u64::from(STEP), None, 0);
+ 2831:                 }
+ 2832:             }
+ 2833:         }
+ 2834:         warp.submit_and_wait();
+
+--- Lines 2834-2851 ---
+ 2834:         warp.submit_and_wait();
+ 2835:         // SAFETY: the work is done; mapped buffers.
+ 2836:         let (hits, spent) = unsafe {
+ 2837:             (
+ 2838:                 (hits_ptr as *const u32).read_volatile(),
+ 2839:                 (budget_ptr as *const u32).read_volatile(),
+ 2840:             )
+ 2841:         };
+ 2842:         let expected: u32 = windows.iter().flat_map(|g| g.iter()).sum();
+ 2843:         assert_eq!(hits, expected, "every record of both windows runs once");
+ 2844:         assert_eq!(spent, expected * 64, "and is charged what it asked for");
+ 2845:     }
+ 2846:
+ 2847:     /// The windows of `warp_window_executions_read_their_records_with_no_barrier_between`
+ 2848:     /// through a host list (`bound_ahead`, the list's tracked scratch state,
+ 2849:     /// `Host::execute`), twice: on the first recording the scratch buffer
+ 2850:     /// starts common, on the second (after the reset) it starts common
+ 2851:     /// again. With the debug layer on (`VICTORY_D3D12_DEBUG=1` in a
+
+--- Lines 2883-2900 ---
+ 2883:                     .unwrap();
+ 2884:             }
+ 2885:             sig.unwrap()
+ 2886:         };
+ 2887:         let windows: [&[u32]; 2] = [&[1, 2, 3, 4], &[10, 11, 12, 13]];
+ 2888:         let mut sources = Vec::new();
+ 2889:         for groups in windows {
+ 2890:             let total = groups.len() * STEP as usize;
+ 2891:             let Some((buffer, ptr)) = host.shared_buffer(total as u64) else {
+ 2892:                 return;
+ 2893:             };
+ 2894:             let mut bytes = vec![0xffu8; total];
+ 2895:             for (i, &g) in groups.iter().enumerate() {
+ 2896:                 for (w, word) in [g, 1, 1].into_iter().enumerate() {
+ 2897:                     let at = i * STEP as usize + w * 4;
+ 2898:                     bytes[at..at + 4].copy_from_slice(&word.to_le_bytes());
+ 2899:                 }
+ 2900:             }
+
+--- Lines 2898-2915 ---
+ 2898:                     bytes[at..at + 4].copy_from_slice(&word.to_le_bytes());
+ 2899:                 }
+ 2900:             }
+ 2901:             // SAFETY: the mapping holds `total` bytes.
+ 2902:             unsafe { std::ptr::copy_nonoverlapping(bytes.as_ptr(), ptr, total) };
+ 2903:             sources.push(buffer);
+ 2904:         }
+ 2905:         let Some((hits_buf, hits_ptr)) = host.shared_buffer(256) else {
+ 2906:             return;
+ 2907:         };
+ 2908:         let expected: u32 = windows.iter().flat_map(|g| g.iter()).sum();
+ 2909:         // SAFETY: a live buffer.
+ 2910:         let hits_gpu = unsafe { hits_buf.GetGPUVirtualAddress() };
+ 2911:         for _ in 0..2 {
+ 2912:             // SAFETY: the mapping holds 256 bytes; nothing runs.
+ 2913:             unsafe { std::ptr::write_bytes(hits_ptr, 0, 256) };
+ 2914:             for (groups, src) in windows.iter().zip(&sources) {
+ 2915:                 let spec = (KIND_DISPATCH, STEP, groups.len() as u32);
+
+--- Lines 2909-2926 ---
+ 2909:         // SAFETY: a live buffer.
+ 2910:         let hits_gpu = unsafe { hits_buf.GetGPUVirtualAddress() };
+ 2911:         for _ in 0..2 {
+ 2912:             // SAFETY: the mapping holds 256 bytes; nothing runs.
+ 2913:             unsafe { std::ptr::write_bytes(hits_ptr, 0, 256) };
+ 2914:             for (groups, src) in windows.iter().zip(&sources) {
+ 2915:                 let spec = (KIND_DISPATCH, STEP, groups.len() as u32);
+ 2916:                 let scratch = bound_ahead(&list, (src, 0), spec).unwrap();
+ 2917:                 assert_eq!(list.indirect_state(&scratch), D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT);
+ 2918:                 // SAFETY: an open list; the worker's root signature and
+ 2919:                 // pipeline; buffers the test holds until the list has run.
+ 2920:                 unsafe {
+ 2921:                     list.list.SetComputeRootSignature(&worker.root);
+ 2922:                     list.list.SetPipelineState(&worker.pso);
+ 2923:                     list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2924:                     for i in 0..groups.len() as u64 {
+ 2925:                         let at = i * u64::from(STEP);
+ 2926:                         list.list.ExecuteIndirect(&signature, 1, &scratch, at, None, 0);
+
+--- Lines 2912-2929 ---
+ 2912:             // SAFETY: the mapping holds 256 bytes; nothing runs.
+ 2913:             unsafe { std::ptr::write_bytes(hits_ptr, 0, 256) };
+ 2914:             for (groups, src) in windows.iter().zip(&sources) {
+ 2915:                 let spec = (KIND_DISPATCH, STEP, groups.len() as u32);
+ 2916:                 let scratch = bound_ahead(&list, (src, 0), spec).unwrap();
+ 2917:                 assert_eq!(list.indirect_state(&scratch), D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT);
+ 2918:                 // SAFETY: an open list; the worker's root signature and
+ 2919:                 // pipeline; buffers the test holds until the list has run.
+ 2920:                 unsafe {
+ 2921:                     list.list.SetComputeRootSignature(&worker.root);
+ 2922:                     list.list.SetPipelineState(&worker.pso);
+ 2923:                     list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 2924:                     for i in 0..groups.len() as u64 {
+ 2925:                         let at = i * u64::from(STEP);
+ 2926:                         list.list.ExecuteIndirect(&signature, 1, &scratch, at, None, 0);
+ 2927:                     }
+ 2928:                 }
+ 2929:             }
+
+--- Lines 2982-2999 ---
+ 2982:         };
+ 2983:         if !amd(&gpu.device) || widest(true) == 65_535 {
+ 2984:             return;
+ 2985:         }
+ 2986:         let worker = compile_cs(&gpu.device, CS).expect("the worker must compile");
+ 2987:         let pass = make_from(&gpu.device, batch::SOURCE).expect("the batched clamp must compile");
+ 2988:         let sig = gpu.signature(2, 12);
+ 2989:         for asked in [67_440u32, 115_200, 1 << 20, (1 << 20) + 1] {
+ 2990:             let runs = if asked > 1 << 20 { 65_535 } else { asked };
+ 2991:             for batched in [false, true] {
+ 2992:                 let (src, src_ptr, src_gpu) = gpu.shared_buffer(1024);
+ 2993:                 let (_budget, budget_ptr, budget_gpu) = gpu.shared_buffer(256);
+ 2994:                 let (_table, table_ptr, table_gpu) = gpu.shared_buffer(batch::TABLE);
+ 2995:                 let size = 16 + (4 << 20) + 16;
+ 2996:                 let seen = gpu.default_uav(size);
+ 2997:                 let (back, back_ptr, _) = gpu.shared_buffer(size);
+ 2998:                 let dst = gpu.default_uav(64 << 10);
+ 2999:                 // SAFETY: mapped buffers, which nothing reads yet; an open
+
+--- Lines 2988-3005 ---
+ 2988:         let sig = gpu.signature(2, 12);
+ 2989:         for asked in [67_440u32, 115_200, 1 << 20, (1 << 20) + 1] {
+ 2990:             let runs = if asked > 1 << 20 { 65_535 } else { asked };
+ 2991:             for batched in [false, true] {
+ 2992:                 let (src, src_ptr, src_gpu) = gpu.shared_buffer(1024);
+ 2993:                 let (_budget, budget_ptr, budget_gpu) = gpu.shared_buffer(256);
+ 2994:                 let (_table, table_ptr, table_gpu) = gpu.shared_buffer(batch::TABLE);
+ 2995:                 let size = 16 + (4 << 20) + 16;
+ 2996:                 let seen = gpu.default_uav(size);
+ 2997:                 let (back, back_ptr, _) = gpu.shared_buffer(size);
+ 2998:                 let dst = gpu.default_uav(64 << 10);
+ 2999:                 // SAFETY: mapped buffers, which nothing reads yet; an open
+ 3000:                 // list and live buffers.
+ 3001:                 unsafe {
+ 3002:                     std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3003:                     for (w, word) in [asked, 1, 1].into_iter().enumerate() {
+ 3004:                         src_ptr.cast::<u32>().add(w).write_volatile(word);
+ 3005:                     }
+
+--- Lines 2997-3014 ---
+ 2997:                 let (back, back_ptr, _) = gpu.shared_buffer(size);
+ 2998:                 let dst = gpu.default_uav(64 << 10);
+ 2999:                 // SAFETY: mapped buffers, which nothing reads yet; an open
+ 3000:                 // list and live buffers.
+ 3001:                 unsafe {
+ 3002:                     std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3003:                     for (w, word) in [asked, 1, 1].into_iter().enumerate() {
+ 3004:                         src_ptr.cast::<u32>().add(w).write_volatile(word);
+ 3005:                     }
+ 3006:                     if batched {
+ 3007:                         batch::record(&pass, &gpu.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3008:                         assert_eq!(batch::Table::new(table_ptr, 0, [1, 0, 0, 0]).place(1, 0, 2), Some(0));
+ 3009:                     } else {
+ 3010:                         let to = (&dst, D3D12_RESOURCE_STATE_COMMON);
+ 3011:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, to, budget_gpu, (&src, 0), None, (2, 12, 1), false));
+ 3012:                     }
+ 3013:                     gpu.list.SetComputeRootSignature(&worker.root);
+ 3014:                     gpu.list.SetPipelineState(&worker.pso);
+
+--- Lines 3002-3019 ---
+ 3002:                     std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3003:                     for (w, word) in [asked, 1, 1].into_iter().enumerate() {
+ 3004:                         src_ptr.cast::<u32>().add(w).write_volatile(word);
+ 3005:                     }
+ 3006:                     if batched {
+ 3007:                         batch::record(&pass, &gpu.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3008:                         assert_eq!(batch::Table::new(table_ptr, 0, [1, 0, 0, 0]).place(1, 0, 2), Some(0));
+ 3009:                     } else {
+ 3010:                         let to = (&dst, D3D12_RESOURCE_STATE_COMMON);
+ 3011:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, to, budget_gpu, (&src, 0), None, (2, 12, 1), false));
+ 3012:                     }
+ 3013:                     gpu.list.SetComputeRootSignature(&worker.root);
+ 3014:                     gpu.list.SetPipelineState(&worker.pso);
+ 3015:                     gpu.list.SetComputeRootUnorderedAccessView(0, seen.GetGPUVirtualAddress());
+ 3016:                     gpu.list.ExecuteIndirect(&sig, 1, &dst, 0, None, 0);
+ 3017:                     gpu.list.ResourceBarrier(&[uav_barrier()]);
+ 3018:                     gpu.list.ResourceBarrier(&[transition(&seen, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3019:                     gpu.list.CopyBufferRegion(&back, 0, &seen, 0, size);
+
+--- Lines 3005-3022 ---
+ 3005:                     }
+ 3006:                     if batched {
+ 3007:                         batch::record(&pass, &gpu.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3008:                         assert_eq!(batch::Table::new(table_ptr, 0, [1, 0, 0, 0]).place(1, 0, 2), Some(0));
+ 3009:                     } else {
+ 3010:                         let to = (&dst, D3D12_RESOURCE_STATE_COMMON);
+ 3011:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, to, budget_gpu, (&src, 0), None, (2, 12, 1), false));
+ 3012:                     }
+ 3013:                     gpu.list.SetComputeRootSignature(&worker.root);
+ 3014:                     gpu.list.SetPipelineState(&worker.pso);
+ 3015:                     gpu.list.SetComputeRootUnorderedAccessView(0, seen.GetGPUVirtualAddress());
+ 3016:                     gpu.list.ExecuteIndirect(&sig, 1, &dst, 0, None, 0);
+ 3017:                     gpu.list.ResourceBarrier(&[uav_barrier()]);
+ 3018:                     gpu.list.ResourceBarrier(&[transition(&seen, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3019:                     gpu.list.CopyBufferRegion(&back, 0, &seen, 0, size);
+ 3020:                 }
+ 3021:                 gpu.submit_and_wait();
+ 3022:                 // SAFETY: the list has run; mapped words.
+
+--- Lines 3006-3023 ---
+ 3006:                     if batched {
+ 3007:                         batch::record(&pass, &gpu.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3008:                         assert_eq!(batch::Table::new(table_ptr, 0, [1, 0, 0, 0]).place(1, 0, 2), Some(0));
+ 3009:                     } else {
+ 3010:                         let to = (&dst, D3D12_RESOURCE_STATE_COMMON);
+ 3011:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, to, budget_gpu, (&src, 0), None, (2, 12, 1), false));
+ 3012:                     }
+ 3013:                     gpu.list.SetComputeRootSignature(&worker.root);
+ 3014:                     gpu.list.SetPipelineState(&worker.pso);
+ 3015:                     gpu.list.SetComputeRootUnorderedAccessView(0, seen.GetGPUVirtualAddress());
+ 3016:                     gpu.list.ExecuteIndirect(&sig, 1, &dst, 0, None, 0);
+ 3017:                     gpu.list.ResourceBarrier(&[uav_barrier()]);
+ 3018:                     gpu.list.ResourceBarrier(&[transition(&seen, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3019:                     gpu.list.CopyBufferRegion(&back, 0, &seen, 0, size);
+ 3020:                 }
+ 3021:                 gpu.submit_and_wait();
+ 3022:                 // SAFETY: the list has run; mapped words.
+ 3023:                 let word = |i: usize| unsafe { back_ptr.cast::<u32>().add(i).read_volatile() };
+
+--- Lines 3012-3029 ---
+ 3012:                     }
+ 3013:                     gpu.list.SetComputeRootSignature(&worker.root);
+ 3014:                     gpu.list.SetPipelineState(&worker.pso);
+ 3015:                     gpu.list.SetComputeRootUnorderedAccessView(0, seen.GetGPUVirtualAddress());
+ 3016:                     gpu.list.ExecuteIndirect(&sig, 1, &dst, 0, None, 0);
+ 3017:                     gpu.list.ResourceBarrier(&[uav_barrier()]);
+ 3018:                     gpu.list.ResourceBarrier(&[transition(&seen, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3019:                     gpu.list.CopyBufferRegion(&back, 0, &seen, 0, size);
+ 3020:                 }
+ 3021:                 gpu.submit_and_wait();
+ 3022:                 // SAFETY: the list has run; mapped words.
+ 3023:                 let word = |i: usize| unsafe { back_ptr.cast::<u32>().add(i).read_volatile() };
+ 3024:                 assert_eq!([word(0), word(1), word(2)], [runs, runs - 1, runs - 1], "asked for {asked}, batched {batched}");
+ 3025:                 let wrong = (0..runs as usize).find(|&g| word(4 + g) != 1);
+ 3026:                 assert_eq!((wrong, word(4 + runs as usize)), (None, 0), "every group once, asked for {asked}");
+ 3027:             }
+ 3028:         }
+ 3029:     }
+
+--- Lines 3013-3030 ---
+ 3013:                     gpu.list.SetComputeRootSignature(&worker.root);
+ 3014:                     gpu.list.SetPipelineState(&worker.pso);
+ 3015:                     gpu.list.SetComputeRootUnorderedAccessView(0, seen.GetGPUVirtualAddress());
+ 3016:                     gpu.list.ExecuteIndirect(&sig, 1, &dst, 0, None, 0);
+ 3017:                     gpu.list.ResourceBarrier(&[uav_barrier()]);
+ 3018:                     gpu.list.ResourceBarrier(&[transition(&seen, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3019:                     gpu.list.CopyBufferRegion(&back, 0, &seen, 0, size);
+ 3020:                 }
+ 3021:                 gpu.submit_and_wait();
+ 3022:                 // SAFETY: the list has run; mapped words.
+ 3023:                 let word = |i: usize| unsafe { back_ptr.cast::<u32>().add(i).read_volatile() };
+ 3024:                 assert_eq!([word(0), word(1), word(2)], [runs, runs - 1, runs - 1], "asked for {asked}, batched {batched}");
+ 3025:                 let wrong = (0..runs as usize).find(|&g| word(4 + g) != 1);
+ 3026:                 assert_eq!((wrong, word(4 + runs as usize)), (None, 0), "every group once, asked for {asked}");
+ 3027:             }
+ 3028:         }
+ 3029:     }
+ 3030:
+
+--- Lines 3070-3087 ---
+ 3070:     #[test]
+ 3071:     fn warp_batch_clamps_as_the_clamp_of_one_does() {
+ 3072:         let Some(mut warp) = WarpHarness::new() else {
+ 3073:             return;
+ 3074:         };
+ 3075:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3076:         let kinds = [0u32, 1, 2, 10];
+ 3077:         let values = [0u32, 1, 3, 100, 65_535, 65_536, 1 << 20, (1 << 23) - 1, 1 << 23, 1 << 24, (1 << 26) + 1, u32::MAX];
+ 3078:         // Every kind with many records, in two sources.
+ 3079:         let mut records: Vec<(u32, [u32; 5])> = Vec::new();
+ 3080:         for kind in kinds {
+ 3081:             for (i, a) in values.into_iter().enumerate() {
+ 3082:                 for (k, b) in values.into_iter().enumerate() {
+ 3083:                     records.push((kind, [a, b, values[(i * 3 + k) % 4], 77, 0xABCD]));
+ 3084:                 }
+ 3085:             }
+ 3086:         }
+ 3087:         // In passes of so few that the budget holds whatever one asks for,
+
+--- Lines 3073-3090 ---
+ 3073:             return;
+ 3074:         };
+ 3075:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3076:         let kinds = [0u32, 1, 2, 10];
+ 3077:         let values = [0u32, 1, 3, 100, 65_535, 65_536, 1 << 20, (1 << 23) - 1, 1 << 23, 1 << 24, (1 << 26) + 1, u32::MAX];
+ 3078:         // Every kind with many records, in two sources.
+ 3079:         let mut records: Vec<(u32, [u32; 5])> = Vec::new();
+ 3080:         for kind in kinds {
+ 3081:             for (i, a) in values.into_iter().enumerate() {
+ 3082:                 for (k, b) in values.into_iter().enumerate() {
+ 3083:                     records.push((kind, [a, b, values[(i * 3 + k) % 4], 77, 0xABCD]));
+ 3084:                 }
+ 3085:             }
+ 3086:         }
+ 3087:         // In passes of so few that the budget holds whatever one asks for,
+ 3088:         // and one pass of them all, which it does not.
+ 3089:         let (src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3090:         let (_other, other_ptr, other_gpu) = warp.shared_buffer(64 << 10);
+
+--- Lines 3082-3099 ---
+ 3082:                 for (k, b) in values.into_iter().enumerate() {
+ 3083:                     records.push((kind, [a, b, values[(i * 3 + k) % 4], 77, 0xABCD]));
+ 3084:                 }
+ 3085:             }
+ 3086:         }
+ 3087:         // In passes of so few that the budget holds whatever one asks for,
+ 3088:         // and one pass of them all, which it does not.
+ 3089:         let (src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3090:         let (_other, other_ptr, other_gpu) = warp.shared_buffer(64 << 10);
+ 3091:         for (i, (_, words)) in records.iter().enumerate() {
+ 3092:             for (w, word) in words.iter().enumerate() {
+ 3093:                 // SAFETY: 400 records of 32 bytes in 64 KiB.
+ 3094:                 unsafe {
+ 3095:                     src_ptr.cast::<u32>().add(i * 8 + w).write_volatile(*word);
+ 3096:                     other_ptr.cast::<u32>().add(i * 8 + w).write_volatile(*word);
+ 3097:                 }
+ 3098:             }
+ 3099:         }
+
+--- Lines 3095-3112 ---
+ 3095:                     src_ptr.cast::<u32>().add(i * 8 + w).write_volatile(*word);
+ 3096:                     other_ptr.cast::<u32>().add(i * 8 + w).write_volatile(*word);
+ 3097:                 }
+ 3098:             }
+ 3099:         }
+ 3100:         let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 3101:         let (back, back_ptr, _) = warp.shared_buffer(64 << 10);
+ 3102:         let dst = warp.default_uav(64 << 10);
+ 3103:         let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3104:         for (i, (kind, _)) in records.iter().enumerate().step_by(3) {
+ 3105:             let offset = i as u64 * 32;
+ 3106:             let words = batch::words(*kind).unwrap();
+ 3107:             let stride = words * 4;
+ 3108:             let read = |p: *mut u8| -> Vec<u32> {
+ 3109:                 // SAFETY: the mapping holds more.
+ 3110:                 (0..words as usize).map(|w| unsafe { p.cast::<u32>().add(w).read_volatile() }).collect()
+ 3111:             };
+ 3112:             let mut seen = Vec::new();
+
+--- Lines 3110-3127 ---
+ 3110:                 (0..words as usize).map(|w| unsafe { p.cast::<u32>().add(w).read_volatile() }).collect()
+ 3111:             };
+ 3112:             let mut seen = Vec::new();
+ 3113:             for batched in [false, true] {
+ 3114:                 // SAFETY: mapped buffers; nothing runs.
+ 3115:                 unsafe { std::ptr::write_bytes(budget_ptr, 0, 256) };
+ 3116:                 if batched {
+ 3117:                     batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu, other_gpu, src_gpu, src_gpu], table_gpu);
+ 3118:                     // SAFETY: the mapped table; the list has not run.
+ 3119:                     let mut table = unsafe { batch::Table::new(table_ptr, 0, [1, 2, 0, 0]) };
+ 3120:                     assert_eq!(table.place(1 + i as u64 % 2, offset, *kind), Some(0));
+ 3121:                 } else {
+ 3122:                     assert!(record_clamp_as(
+ 3123:                         &warp.clamp,
+ 3124:                         &warp.list,
+ 3125:                         (&dst, D3D12_RESOURCE_STATE_COMMON),
+ 3126:                         budget_gpu,
+ 3127:                         (&src, offset),
+
+--- Lines 3112-3129 ---
+ 3112:             let mut seen = Vec::new();
+ 3113:             for batched in [false, true] {
+ 3114:                 // SAFETY: mapped buffers; nothing runs.
+ 3115:                 unsafe { std::ptr::write_bytes(budget_ptr, 0, 256) };
+ 3116:                 if batched {
+ 3117:                     batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu, other_gpu, src_gpu, src_gpu], table_gpu);
+ 3118:                     // SAFETY: the mapped table; the list has not run.
+ 3119:                     let mut table = unsafe { batch::Table::new(table_ptr, 0, [1, 2, 0, 0]) };
+ 3120:                     assert_eq!(table.place(1 + i as u64 % 2, offset, *kind), Some(0));
+ 3121:                 } else {
+ 3122:                     assert!(record_clamp_as(
+ 3123:                         &warp.clamp,
+ 3124:                         &warp.list,
+ 3125:                         (&dst, D3D12_RESOURCE_STATE_COMMON),
+ 3126:                         budget_gpu,
+ 3127:                         (&src, offset),
+ 3128:                         None,
+ 3129:                         (*kind, stride, 1),
+
+--- Lines 3120-3137 ---
+ 3120:                     assert_eq!(table.place(1 + i as u64 % 2, offset, *kind), Some(0));
+ 3121:                 } else {
+ 3122:                     assert!(record_clamp_as(
+ 3123:                         &warp.clamp,
+ 3124:                         &warp.list,
+ 3125:                         (&dst, D3D12_RESOURCE_STATE_COMMON),
+ 3126:                         budget_gpu,
+ 3127:                         (&src, offset),
+ 3128:                         None,
+ 3129:                         (*kind, stride, 1),
+ 3130:                         false,
+ 3131:                     ));
+ 3132:                 }
+ 3133:                 // SAFETY: an open list; the records are readable as arguments.
+ 3134:                 unsafe {
+ 3135:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3136:                     warp.list.CopyBufferRegion(&back, 0, &dst, 0, u64::from(stride));
+ 3137:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+
+--- Lines 3121-3138 ---
+ 3121:                 } else {
+ 3122:                     assert!(record_clamp_as(
+ 3123:                         &warp.clamp,
+ 3124:                         &warp.list,
+ 3125:                         (&dst, D3D12_RESOURCE_STATE_COMMON),
+ 3126:                         budget_gpu,
+ 3127:                         (&src, offset),
+ 3128:                         None,
+ 3129:                         (*kind, stride, 1),
+ 3130:                         false,
+ 3131:                     ));
+ 3132:                 }
+ 3133:                 // SAFETY: an open list; the records are readable as arguments.
+ 3134:                 unsafe {
+ 3135:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3136:                     warp.list.CopyBufferRegion(&back, 0, &dst, 0, u64::from(stride));
+ 3137:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+ 3138:                 }
+
+--- Lines 3130-3147 ---
+ 3130:                         false,
+ 3131:                     ));
+ 3132:                 }
+ 3133:                 // SAFETY: an open list; the records are readable as arguments.
+ 3134:                 unsafe {
+ 3135:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3136:                     warp.list.CopyBufferRegion(&back, 0, &dst, 0, u64::from(stride));
+ 3137:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+ 3138:                 }
+ 3139:                 warp.submit_and_wait();
+ 3140:                 // SAFETY: the list has run; mapped words.
+ 3141:                 let budget: Vec<u32> = (0..3).map(|k| unsafe { budget_ptr.cast::<u32>().add(k).read_volatile() }).collect();
+ 3142:                 seen.push((read(back_ptr), budget));
+ 3143:             }
+ 3144:             // (A mesh record that asks for nothing notes nothing.)
+ 3145:             assert_eq!(seen[0], seen[1], "record {i} of kind {kind}: {:?}", records[i].1);
+ 3146:         }
+ 3147:     }
+
+--- Lines 3132-3149 ---
+ 3132:                 }
+ 3133:                 // SAFETY: an open list; the records are readable as arguments.
+ 3134:                 unsafe {
+ 3135:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3136:                     warp.list.CopyBufferRegion(&back, 0, &dst, 0, u64::from(stride));
+ 3137:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+ 3138:                 }
+ 3139:                 warp.submit_and_wait();
+ 3140:                 // SAFETY: the list has run; mapped words.
+ 3141:                 let budget: Vec<u32> = (0..3).map(|k| unsafe { budget_ptr.cast::<u32>().add(k).read_volatile() }).collect();
+ 3142:                 seen.push((read(back_ptr), budget));
+ 3143:             }
+ 3144:             // (A mesh record that asks for nothing notes nothing.)
+ 3145:             assert_eq!(seen[0], seen[1], "record {i} of kind {kind}: {:?}", records[i].1);
+ 3146:         }
+ 3147:     }
+ 3148:
+ 3149:     /// Records past the list's budget come out empty, and one read by many
+
+--- Lines 3136-3153 ---
+ 3136:                     warp.list.CopyBufferRegion(&back, 0, &dst, 0, u64::from(stride));
+ 3137:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+ 3138:                 }
+ 3139:                 warp.submit_and_wait();
+ 3140:                 // SAFETY: the list has run; mapped words.
+ 3141:                 let budget: Vec<u32> = (0..3).map(|k| unsafe { budget_ptr.cast::<u32>().add(k).read_volatile() }).collect();
+ 3142:                 seen.push((read(back_ptr), budget));
+ 3143:             }
+ 3144:             // (A mesh record that asks for nothing notes nothing.)
+ 3145:             assert_eq!(seen[0], seen[1], "record {i} of kind {kind}: {:?}", records[i].1);
+ 3146:         }
+ 3147:     }
+ 3148:
+ 3149:     /// Records past the list's budget come out empty, and one read by many
+ 3150:     /// executions is charged for each.
+ 3151:     #[test]
+ 3152:     fn warp_batch_charges_every_execution() {
+ 3153:         let Some(mut warp) = WarpHarness::new() else {
+
+--- Lines 3137-3154 ---
+ 3137:                     warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+ 3138:                 }
+ 3139:                 warp.submit_and_wait();
+ 3140:                 // SAFETY: the list has run; mapped words.
+ 3141:                 let budget: Vec<u32> = (0..3).map(|k| unsafe { budget_ptr.cast::<u32>().add(k).read_volatile() }).collect();
+ 3142:                 seen.push((read(back_ptr), budget));
+ 3143:             }
+ 3144:             // (A mesh record that asks for nothing notes nothing.)
+ 3145:             assert_eq!(seen[0], seen[1], "record {i} of kind {kind}: {:?}", records[i].1);
+ 3146:         }
+ 3147:     }
+ 3148:
+ 3149:     /// Records past the list's budget come out empty, and one read by many
+ 3150:     /// executions is charged for each.
+ 3151:     #[test]
+ 3152:     fn warp_batch_charges_every_execution() {
+ 3153:         let Some(mut warp) = WarpHarness::new() else {
+ 3154:             return;
+
+--- Lines 3144-3161 ---
+ 3144:             // (A mesh record that asks for nothing notes nothing.)
+ 3145:             assert_eq!(seen[0], seen[1], "record {i} of kind {kind}: {:?}", records[i].1);
+ 3146:         }
+ 3147:     }
+ 3148:
+ 3149:     /// Records past the list's budget come out empty, and one read by many
+ 3150:     /// executions is charged for each.
+ 3151:     #[test]
+ 3152:     fn warp_batch_charges_every_execution() {
+ 3153:         let Some(mut warp) = WarpHarness::new() else {
+ 3154:             return;
+ 3155:         };
+ 3156:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3157:         const BUDGET: u32 = 1 << 27;
+ 3158:         // 2^26 vertices each, as much as a draw is let run: two fill it.
+ 3159:         for (times, records, filled) in [(1u32, 3u64, 2usize), (2, 1, 1), (1, 1, 1), (3, 1, 0)] {
+ 3160:             let (_src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3161:             let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+
+--- Lines 3147-3164 ---
+ 3147:     }
+ 3148:
+ 3149:     /// Records past the list's budget come out empty, and one read by many
+ 3150:     /// executions is charged for each.
+ 3151:     #[test]
+ 3152:     fn warp_batch_charges_every_execution() {
+ 3153:         let Some(mut warp) = WarpHarness::new() else {
+ 3154:             return;
+ 3155:         };
+ 3156:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3157:         const BUDGET: u32 = 1 << 27;
+ 3158:         // 2^26 vertices each, as much as a draw is let run: two fill it.
+ 3159:         for (times, records, filled) in [(1u32, 3u64, 2usize), (2, 1, 1), (1, 1, 1), (3, 1, 0)] {
+ 3160:             let (_src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3161:             let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 3162:             let (back, back_ptr, _) = warp.shared_buffer(1024);
+ 3163:             let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3164:             let dst = warp.default_uav(64 << 10);
+
+--- Lines 3151-3168 ---
+ 3151:     #[test]
+ 3152:     fn warp_batch_charges_every_execution() {
+ 3153:         let Some(mut warp) = WarpHarness::new() else {
+ 3154:             return;
+ 3155:         };
+ 3156:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3157:         const BUDGET: u32 = 1 << 27;
+ 3158:         // 2^26 vertices each, as much as a draw is let run: two fill it.
+ 3159:         for (times, records, filled) in [(1u32, 3u64, 2usize), (2, 1, 1), (1, 1, 1), (3, 1, 0)] {
+ 3160:             let (_src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3161:             let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 3162:             let (back, back_ptr, _) = warp.shared_buffer(1024);
+ 3163:             let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3164:             let dst = warp.default_uav(64 << 10);
+ 3165:             batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3166:             // SAFETY: mapped buffers, which the list has not read yet.
+ 3167:             let mut table = unsafe {
+ 3168:                 std::ptr::write_bytes(budget_ptr, 0, 256);
+
+--- Lines 3152-3169 ---
+ 3152:     fn warp_batch_charges_every_execution() {
+ 3153:         let Some(mut warp) = WarpHarness::new() else {
+ 3154:             return;
+ 3155:         };
+ 3156:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3157:         const BUDGET: u32 = 1 << 27;
+ 3158:         // 2^26 vertices each, as much as a draw is let run: two fill it.
+ 3159:         for (times, records, filled) in [(1u32, 3u64, 2usize), (2, 1, 1), (1, 1, 1), (3, 1, 0)] {
+ 3160:             let (_src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3161:             let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 3162:             let (back, back_ptr, _) = warp.shared_buffer(1024);
+ 3163:             let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3164:             let dst = warp.default_uav(64 << 10);
+ 3165:             batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3166:             // SAFETY: mapped buffers, which the list has not read yet.
+ 3167:             let mut table = unsafe {
+ 3168:                 std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3169:                 for r in 0..records {
+
+--- Lines 3156-3173 ---
+ 3156:         let pass = make_from(&warp.device, batch::SOURCE).expect("the batched clamp must compile on WARP");
+ 3157:         const BUDGET: u32 = 1 << 27;
+ 3158:         // 2^26 vertices each, as much as a draw is let run: two fill it.
+ 3159:         for (times, records, filled) in [(1u32, 3u64, 2usize), (2, 1, 1), (1, 1, 1), (3, 1, 0)] {
+ 3160:             let (_src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3161:             let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 3162:             let (back, back_ptr, _) = warp.shared_buffer(1024);
+ 3163:             let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3164:             let dst = warp.default_uav(64 << 10);
+ 3165:             batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3166:             // SAFETY: mapped buffers, which the list has not read yet.
+ 3167:             let mut table = unsafe {
+ 3168:                 std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3169:                 for r in 0..records {
+ 3170:                     for (w, word) in [1u32 << 22, 16, 5, 6].into_iter().enumerate() {
+ 3171:                         src_ptr.cast::<u32>().add(r as usize * 4 + w).write_volatile(word);
+ 3172:                     }
+ 3173:                 }
+
+--- Lines 3160-3177 ---
+ 3160:             let (_src, src_ptr, src_gpu) = warp.shared_buffer(64 << 10);
+ 3161:             let (_budget, budget_ptr, budget_gpu) = warp.shared_buffer(256);
+ 3162:             let (back, back_ptr, _) = warp.shared_buffer(1024);
+ 3163:             let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3164:             let dst = warp.default_uav(64 << 10);
+ 3165:             batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3166:             // SAFETY: mapped buffers, which the list has not read yet.
+ 3167:             let mut table = unsafe {
+ 3168:                 std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3169:                 for r in 0..records {
+ 3170:                     for (w, word) in [1u32 << 22, 16, 5, 6].into_iter().enumerate() {
+ 3171:                         src_ptr.cast::<u32>().add(r as usize * 4 + w).write_volatile(word);
+ 3172:                     }
+ 3173:                 }
+ 3174:                 batch::Table::new(table_ptr, 0, [1, 0, 0, 0])
+ 3175:             };
+ 3176:             for _ in 0..times {
+ 3177:                 for r in 0..records {
+
+--- Lines 3163-3180 ---
+ 3163:             let (_table, table_ptr, table_gpu) = warp.shared_buffer(batch::TABLE);
+ 3164:             let dst = warp.default_uav(64 << 10);
+ 3165:             batch::record(&pass, &warp.list, (&dst, D3D12_RESOURCE_STATE_COMMON), budget_gpu, [src_gpu; 4], table_gpu);
+ 3166:             // SAFETY: mapped buffers, which the list has not read yet.
+ 3167:             let mut table = unsafe {
+ 3168:                 std::ptr::write_bytes(budget_ptr, 0, 256);
+ 3169:                 for r in 0..records {
+ 3170:                     for (w, word) in [1u32 << 22, 16, 5, 6].into_iter().enumerate() {
+ 3171:                         src_ptr.cast::<u32>().add(r as usize * 4 + w).write_volatile(word);
+ 3172:                     }
+ 3173:                 }
+ 3174:                 batch::Table::new(table_ptr, 0, [1, 0, 0, 0])
+ 3175:             };
+ 3176:             for _ in 0..times {
+ 3177:                 for r in 0..records {
+ 3178:                     assert_eq!(table.place(1, r * 16, 0), Some(r * u64::from(batch::SLOT)));
+ 3179:                 }
+ 3180:             }
+
+--- Lines 3178-3195 ---
+ 3178:                     assert_eq!(table.place(1, r * 16, 0), Some(r * u64::from(batch::SLOT)));
+ 3179:                 }
+ 3180:             }
+ 3181:             // SAFETY: an open list; the records are readable as arguments.
+ 3182:             unsafe {
+ 3183:                 warp.list.ResourceBarrier(&[transition(&dst, D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT, D3D12_RESOURCE_STATE_COPY_SOURCE)]);
+ 3184:                 warp.list.CopyBufferRegion(&back, 0, &dst, 0, 256);
+ 3185:             }
+ 3186:             warp.submit_and_wait();
+ 3187:             // SAFETY: the list has run; mapped words.
+ 3188:             let (spent, out): (u32, Vec<u32>) = unsafe {
+ 3189:                 (
+ 3190:                     budget_ptr.cast::<u32>().read_volatile(),
+ 3191:                     (0..records as usize).map(|r| back_ptr.cast::<u32>().add(r * batch::SLOT as usize / 4).read_volatile()).collect(),
+ 3192:                 )
+ 3193:             };
+ 3194:             assert_eq!(out.iter().filter(|&&v| v == 1 << 22).count(), filled, "{times} times {records}: {out:?}");
+ 3195:             assert!(out.iter().all(|&v| v == 0 || v == 1 << 22));
+
+--- Lines 3185-3202 ---
+ 3185:             }
+ 3186:             warp.submit_and_wait();
+ 3187:             // SAFETY: the list has run; mapped words.
+ 3188:             let (spent, out): (u32, Vec<u32>) = unsafe {
+ 3189:                 (
+ 3190:                     budget_ptr.cast::<u32>().read_volatile(),
+ 3191:                     (0..records as usize).map(|r| back_ptr.cast::<u32>().add(r * batch::SLOT as usize / 4).read_volatile()).collect(),
+ 3192:                 )
+ 3193:             };
+ 3194:             assert_eq!(out.iter().filter(|&&v| v == 1 << 22).count(), filled, "{times} times {records}: {out:?}");
+ 3195:             assert!(out.iter().all(|&v| v == 0 || v == 1 << 22));
+ 3196:             assert_eq!(spent, BUDGET.min((1 << 26) * times * records as u32));
+ 3197:         }
+ 3198:     }
+ 3199:
+ 3200:     /// Two batches through a host list, twice (the second recording finds
+ 3201:     /// the scratch buffer as the first one's end left it): executions with
+ 3202:     /// nothing between them read what they asked for, of two source buffers,
+
+--- Lines 3191-3208 ---
+ 3191:                     (0..records as usize).map(|r| back_ptr.cast::<u32>().add(r * batch::SLOT as usize / 4).read_volatile()).collect(),
+ 3192:                 )
+ 3193:             };
+ 3194:             assert_eq!(out.iter().filter(|&&v| v == 1 << 22).count(), filled, "{times} times {records}: {out:?}");
+ 3195:             assert!(out.iter().all(|&v| v == 0 || v == 1 << 22));
+ 3196:             assert_eq!(spent, BUDGET.min((1 << 26) * times * records as u32));
+ 3197:         }
+ 3198:     }
+ 3199:
+ 3200:     /// Two batches through a host list, twice (the second recording finds
+ 3201:     /// the scratch buffer as the first one's end left it): executions with
+ 3202:     /// nothing between them read what they asked for, of two source buffers,
+ 3203:     /// the second batch while the first one's places are still read. With
+ 3204:     /// the debug layer on no barrier names a state the buffer is not in.
+ 3205:     #[test]
+ 3206:     fn host_list_batches() {
+ 3207:         let Some(host) = super::host() else {
+ 3208:             return;
+
+--- Lines 3197-3214 ---
+ 3197:         }
+ 3198:     }
+ 3199:
+ 3200:     /// Two batches through a host list, twice (the second recording finds
+ 3201:     /// the scratch buffer as the first one's end left it): executions with
+ 3202:     /// nothing between them read what they asked for, of two source buffers,
+ 3203:     /// the second batch while the first one's places are still read. With
+ 3204:     /// the debug layer on no barrier names a state the buffer is not in.
+ 3205:     #[test]
+ 3206:     fn host_list_batches() {
+ 3207:         let Some(host) = super::host() else {
+ 3208:             return;
+ 3209:         };
+ 3210:         let _ = host.log_messages();
+ 3211:         let Ok(list) = host.new_list() else {
+ 3212:             return;
+ 3213:         };
+ 3214:         let worker = compile_cs(&host.device, WORKER_CS).expect("worker shader must compile");
+
+--- Lines 3211-3228 ---
+ 3211:         let Ok(list) = host.new_list() else {
+ 3212:             return;
+ 3213:         };
+ 3214:         let worker = compile_cs(&host.device, WORKER_CS).expect("worker shader must compile");
+ 3215:         let signature = one_argument(&host.device, 2, 12);
+ 3216:         let mut sources = Vec::new();
+ 3217:         for first in [1u32, 100] {
+ 3218:             let Some((buffer, ptr)) = host.shared_buffer(1024) else {
+ 3219:                 return;
+ 3220:             };
+ 3221:             for i in 0..16u32 {
+ 3222:                 for (w, word) in [first + i, 1, 1].into_iter().enumerate() {
+ 3223:                     // SAFETY: inside the mapping.
+ 3224:                     unsafe { ptr.cast::<u32>().add(i as usize * 8 + w).write_volatile(word) };
+ 3225:                 }
+ 3226:             }
+ 3227:             sources.push(buffer);
+ 3228:         }
+
+--- Lines 3222-3239 ---
+ 3222:                 for (w, word) in [first + i, 1, 1].into_iter().enumerate() {
+ 3223:                     // SAFETY: inside the mapping.
+ 3224:                     unsafe { ptr.cast::<u32>().add(i as usize * 8 + w).write_volatile(word) };
+ 3225:                 }
+ 3226:             }
+ 3227:             sources.push(buffer);
+ 3228:         }
+ 3229:         let Some((hits_buf, hits_ptr)) = host.shared_buffer(256) else {
+ 3230:             return;
+ 3231:         };
+ 3232:         // SAFETY: a live buffer.
+ 3233:         let hits_gpu = unsafe { hits_buf.GetGPUVirtualAddress() };
+ 3234:         for _ in 0..2 {
+ 3235:             // SAFETY: the mapping holds 256 bytes; nothing runs.
+ 3236:             unsafe { std::ptr::write_bytes(hits_ptr, 0, 256) };
+ 3237:             let mut expected = 0;
+ 3238:             // More batches than one scratch buffer holds.
+ 3239:             for k in 0..12u32 {
+
+--- Lines 3236-3253 ---
+ 3236:             unsafe { std::ptr::write_bytes(hits_ptr, 0, 256) };
+ 3237:             let mut expected = 0;
+ 3238:             // More batches than one scratch buffer holds.
+ 3239:             for k in 0..12u32 {
+ 3240:                 let (mut table, scratch) =
+ 3241:                     open_batch(&list, (1, &sources[0]), &[(1, sources[0].clone()), (2, sources[1].clone())]).unwrap();
+ 3242:                 // SAFETY: an open list; the worker's root signature and
+ 3243:                 // pipeline; buffers the test holds until the list has run.
+ 3244:                 unsafe {
+ 3245:                     list.list.SetComputeRootSignature(&worker.root);
+ 3246:                     list.list.SetPipelineState(&worker.pso);
+ 3247:                     list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 3248:                 }
+ 3249:                 for (id, record) in [(1u64, 3 + k % 4), (2, 5), (1, 0), (2, 5)] {
+ 3250:                     let at = table.place(id, u64::from(record) * 32, 2).unwrap();
+ 3251:                     // SAFETY: as above.
+ 3252:                     unsafe { list.list.ExecuteIndirect(&signature, 1, &scratch, at, None, 0) };
+ 3253:                     expected += record + if id == 1 { 1 } else { 100 };
+
+--- Lines 3278-3295 ---
+ 3278:             return;
+ 3279:         };
+ 3280:         let worker = compile_cs(&host.device, WORKER_CS).expect("worker shader must compile");
+ 3281:         let one = one_argument(&host.device, 2, 12);
+ 3282:         let joined = one_argument(&host.device, 2, batch::SLOT);
+ 3283:         let Some((source, ptr)) = host.shared_buffer(1024) else {
+ 3284:             return;
+ 3285:         };
+ 3286:         // Dispatch records 32 bytes apart, of 1 to 8 groups.
+ 3287:         for i in 0..8u32 {
+ 3288:             for (w, word) in [i + 1, 1, 1].into_iter().enumerate() {
+ 3289:                 // SAFETY: inside the mapping.
+ 3290:                 unsafe { ptr.cast::<u32>().add(i as usize * 8 + w).write_volatile(word) };
+ 3291:             }
+ 3292:         }
+ 3293:         let Some((hits_buf, hits_ptr)) = host.shared_buffer(256) else {
+ 3294:             return;
+ 3295:         };
+
+--- Lines 3296-3313 ---
+ 3296:         // SAFETY: a live buffer; the mapping holds 256 bytes and nothing runs.
+ 3297:         let hits_gpu = unsafe {
+ 3298:             std::ptr::write_bytes(hits_ptr, 0, 256);
+ 3299:             hits_buf.GetGPUVirtualAddress()
+ 3300:         };
+ 3301:         let (mut table, scratch) = open_batch(&list, (1, &source), &[(1, source.clone())]).unwrap();
+ 3302:         // SAFETY: an open list; the worker's root signature and pipeline;
+ 3303:         // buffers the test holds until the list has run.
+ 3304:         unsafe {
+ 3305:             list.list.SetComputeRootSignature(&worker.root);
+ 3306:             list.list.SetPipelineState(&worker.pso);
+ 3307:             list.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 3308:         }
+ 3309:         let call = |calls, at| merge::Call {
+ 3310:             calls,
+ 3311:             rebinds: [0; 2],
+ 3312:             kind: 2,
+ 3313:             pipeline: 1,
+
+--- Lines 3366-3383 ---
+ 3366:     fn batch_costs() {
+ 3367:         let Some(mut gpu) = WarpHarness::on(false) else {
+ 3368:             return;
+ 3369:         };
+ 3370:         const EXECUTIONS: u32 = 2355;
+ 3371:         let pass = make_from(&gpu.device, batch::SOURCE).expect("the batched clamp must compile");
+ 3372:         let sig = gpu.signature(2, 12);
+ 3373:         let groups: Vec<u32> = vec![1; 2048];
+ 3374:         let src = dispatch_records(&gpu, &groups, 32);
+ 3375:         // SAFETY: a live buffer.
+ 3376:         let src_gpu = unsafe { src.GetGPUVirtualAddress() };
+ 3377:         let budget = gpu.default_uav(256);
+ 3378:         let hits = gpu.default_uav(256);
+ 3379:         // SAFETY: live buffers.
+ 3380:         let (budget_gpu, hits_gpu) = unsafe { (budget.GetGPUVirtualAddress(), hits.GetGPUVirtualAddress()) };
+ 3381:         let (_tables, tables_ptr, tables_gpu) = gpu.shared_buffer(batch::TABLE * 2400);
+ 3382:         let dst = gpu.default_uav(4 << 20);
+ 3383:         for run in [0u32, 2355 / 49, 5, 1] {
+
+--- Lines 3372-3389 ---
+ 3372:         let sig = gpu.signature(2, 12);
+ 3373:         let groups: Vec<u32> = vec![1; 2048];
+ 3374:         let src = dispatch_records(&gpu, &groups, 32);
+ 3375:         // SAFETY: a live buffer.
+ 3376:         let src_gpu = unsafe { src.GetGPUVirtualAddress() };
+ 3377:         let budget = gpu.default_uav(256);
+ 3378:         let hits = gpu.default_uav(256);
+ 3379:         // SAFETY: live buffers.
+ 3380:         let (budget_gpu, hits_gpu) = unsafe { (budget.GetGPUVirtualAddress(), hits.GetGPUVirtualAddress()) };
+ 3381:         let (_tables, tables_ptr, tables_gpu) = gpu.shared_buffer(batch::TABLE * 2400);
+ 3382:         let dst = gpu.default_uav(4 << 20);
+ 3383:         for run in [0u32, 2355 / 49, 5, 1] {
+ 3384:             let mut best = f64::MAX;
+ 3385:             for _ in 0..6 {
+ 3386:                 let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 3387:                 let mut table = batch::Table::default();
+ 3388:                 for i in 0..EXECUTIONS {
+ 3389:                     if run == 0 {
+
+--- Lines 3375-3392 ---
+ 3375:         // SAFETY: a live buffer.
+ 3376:         let src_gpu = unsafe { src.GetGPUVirtualAddress() };
+ 3377:         let budget = gpu.default_uav(256);
+ 3378:         let hits = gpu.default_uav(256);
+ 3379:         // SAFETY: live buffers.
+ 3380:         let (budget_gpu, hits_gpu) = unsafe { (budget.GetGPUVirtualAddress(), hits.GetGPUVirtualAddress()) };
+ 3381:         let (_tables, tables_ptr, tables_gpu) = gpu.shared_buffer(batch::TABLE * 2400);
+ 3382:         let dst = gpu.default_uav(4 << 20);
+ 3383:         for run in [0u32, 2355 / 49, 5, 1] {
+ 3384:             let mut best = f64::MAX;
+ 3385:             for _ in 0..6 {
+ 3386:                 let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 3387:                 let mut table = batch::Table::default();
+ 3388:                 for i in 0..EXECUTIONS {
+ 3389:                     if run == 0 {
+ 3390:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, (&dst, state), budget_gpu, (&src, u64::from(i % 2048) * 32), None, (2, 12, 1), false));
+ 3391:                     } else if i % run == 0 {
+ 3392:                         let k = u64::from(i / run) * batch::TABLE;
+
+--- Lines 3381-3398 ---
+ 3381:         let (_tables, tables_ptr, tables_gpu) = gpu.shared_buffer(batch::TABLE * 2400);
+ 3382:         let dst = gpu.default_uav(4 << 20);
+ 3383:         for run in [0u32, 2355 / 49, 5, 1] {
+ 3384:             let mut best = f64::MAX;
+ 3385:             for _ in 0..6 {
+ 3386:                 let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 3387:                 let mut table = batch::Table::default();
+ 3388:                 for i in 0..EXECUTIONS {
+ 3389:                     if run == 0 {
+ 3390:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, (&dst, state), budget_gpu, (&src, u64::from(i % 2048) * 32), None, (2, 12, 1), false));
+ 3391:                     } else if i % run == 0 {
+ 3392:                         let k = u64::from(i / run) * batch::TABLE;
+ 3393:                         batch::record(&pass, &gpu.list, (&dst, state), budget_gpu, [src_gpu; 4], tables_gpu + k);
+ 3394:                         // SAFETY: the mapped table; the list has not run.
+ 3395:                         table = unsafe { batch::Table::new(tables_ptr.add(k as usize), 0, [1, 0, 0, 0]) };
+ 3396:                     }
+ 3397:                     state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 3398:                     let at = if run == 0 { 0 } else { table.place(1, u64::from(i % 2048) * 32, 2).unwrap() };
+
+--- Lines 3385-3402 ---
+ 3385:             for _ in 0..6 {
+ 3386:                 let mut state = D3D12_RESOURCE_STATE_COMMON;
+ 3387:                 let mut table = batch::Table::default();
+ 3388:                 for i in 0..EXECUTIONS {
+ 3389:                     if run == 0 {
+ 3390:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, (&dst, state), budget_gpu, (&src, u64::from(i % 2048) * 32), None, (2, 12, 1), false));
+ 3391:                     } else if i % run == 0 {
+ 3392:                         let k = u64::from(i / run) * batch::TABLE;
+ 3393:                         batch::record(&pass, &gpu.list, (&dst, state), budget_gpu, [src_gpu; 4], tables_gpu + k);
+ 3394:                         // SAFETY: the mapped table; the list has not run.
+ 3395:                         table = unsafe { batch::Table::new(tables_ptr.add(k as usize), 0, [1, 0, 0, 0]) };
+ 3396:                     }
+ 3397:                     state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 3398:                     let at = if run == 0 { 0 } else { table.place(1, u64::from(i % 2048) * 32, 2).unwrap() };
+ 3399:                     // SAFETY: an open list; live buffers.
+ 3400:                     unsafe {
+ 3401:                         if run == 0 || i % run == 0 {
+ 3402:                             gpu.list.SetComputeRootSignature(&gpu.worker.root);
+
+--- Lines 3388-3405 ---
+ 3388:                 for i in 0..EXECUTIONS {
+ 3389:                     if run == 0 {
+ 3390:                         assert!(record_clamp_as(&gpu.clamp, &gpu.list, (&dst, state), budget_gpu, (&src, u64::from(i % 2048) * 32), None, (2, 12, 1), false));
+ 3391:                     } else if i % run == 0 {
+ 3392:                         let k = u64::from(i / run) * batch::TABLE;
+ 3393:                         batch::record(&pass, &gpu.list, (&dst, state), budget_gpu, [src_gpu; 4], tables_gpu + k);
+ 3394:                         // SAFETY: the mapped table; the list has not run.
+ 3395:                         table = unsafe { batch::Table::new(tables_ptr.add(k as usize), 0, [1, 0, 0, 0]) };
+ 3396:                     }
+ 3397:                     state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 3398:                     let at = if run == 0 { 0 } else { table.place(1, u64::from(i % 2048) * 32, 2).unwrap() };
+ 3399:                     // SAFETY: an open list; live buffers.
+ 3400:                     unsafe {
+ 3401:                         if run == 0 || i % run == 0 {
+ 3402:                             gpu.list.SetComputeRootSignature(&gpu.worker.root);
+ 3403:                             gpu.list.SetPipelineState(&gpu.worker.pso);
+ 3404:                             gpu.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 3405:                         }
+
+--- Lines 3392-3409 ---
+ 3392:                         let k = u64::from(i / run) * batch::TABLE;
+ 3393:                         batch::record(&pass, &gpu.list, (&dst, state), budget_gpu, [src_gpu; 4], tables_gpu + k);
+ 3394:                         // SAFETY: the mapped table; the list has not run.
+ 3395:                         table = unsafe { batch::Table::new(tables_ptr.add(k as usize), 0, [1, 0, 0, 0]) };
+ 3396:                     }
+ 3397:                     state = D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT;
+ 3398:                     let at = if run == 0 { 0 } else { table.place(1, u64::from(i % 2048) * 32, 2).unwrap() };
+ 3399:                     // SAFETY: an open list; live buffers.
+ 3400:                     unsafe {
+ 3401:                         if run == 0 || i % run == 0 {
+ 3402:                             gpu.list.SetComputeRootSignature(&gpu.worker.root);
+ 3403:                             gpu.list.SetPipelineState(&gpu.worker.pso);
+ 3404:                             gpu.list.SetComputeRootUnorderedAccessView(0, hits_gpu);
+ 3405:                         }
+ 3406:                         gpu.list.ExecuteIndirect(&sig, 1, &dst, at, None, 0);
+ 3407:                     }
+ 3408:                 }
+ 3409:                 let t = std::time::Instant::now();
+
+--- Lines 3519-3536 ---
+ 3519:         event: HANDLE,
+ 3520:         root: ID3D12RootSignature,
+ 3521:         pipelines: [ID3D12PipelineState; 2],
+ 3522:         work_root: ID3D12RootSignature,
+ 3523:         work: ID3D12PipelineState,
+ 3524:         words: ID3D12Resource,
+ 3525:         other: ID3D12Resource,
+ 3526:         depth: ID3D12Resource,
+ 3527:         /// Kept alive: the views below name them.
+ 3528:         _kept: Vec<ID3D12Resource>,
+ 3529:         _target_heaps: [ID3D12DescriptorHeap; 2],
+ 3530:         heap_pairs: [[Option<ID3D12DescriptorHeap>; 2]; 2],
+ 3531:         tables: [D3D12_GPU_DESCRIPTOR_HANDLE; 2],
+ 3532:         targets: [D3D12_CPU_DESCRIPTOR_HANDLE; 2],
+ 3533:         depth_written: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3534:         depth_tested: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3535:         stamps: ID3D12QueryHeap,
+ 3536:         back: ID3D12Resource,
+
+--- Lines 3520-3537 ---
+ 3520:         root: ID3D12RootSignature,
+ 3521:         pipelines: [ID3D12PipelineState; 2],
+ 3522:         work_root: ID3D12RootSignature,
+ 3523:         work: ID3D12PipelineState,
+ 3524:         words: ID3D12Resource,
+ 3525:         other: ID3D12Resource,
+ 3526:         depth: ID3D12Resource,
+ 3527:         /// Kept alive: the views below name them.
+ 3528:         _kept: Vec<ID3D12Resource>,
+ 3529:         _target_heaps: [ID3D12DescriptorHeap; 2],
+ 3530:         heap_pairs: [[Option<ID3D12DescriptorHeap>; 2]; 2],
+ 3531:         tables: [D3D12_GPU_DESCRIPTOR_HANDLE; 2],
+ 3532:         targets: [D3D12_CPU_DESCRIPTOR_HANDLE; 2],
+ 3533:         depth_written: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3534:         depth_tested: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3535:         stamps: ID3D12QueryHeap,
+ 3536:         back: ID3D12Resource,
+ 3537:         /// [`DRAWS`] draw records of one triangle, [`super::batch::SLOT`]
+
+--- Lines 3521-3538 ---
+ 3521:         pipelines: [ID3D12PipelineState; 2],
+ 3522:         work_root: ID3D12RootSignature,
+ 3523:         work: ID3D12PipelineState,
+ 3524:         words: ID3D12Resource,
+ 3525:         other: ID3D12Resource,
+ 3526:         depth: ID3D12Resource,
+ 3527:         /// Kept alive: the views below name them.
+ 3528:         _kept: Vec<ID3D12Resource>,
+ 3529:         _target_heaps: [ID3D12DescriptorHeap; 2],
+ 3530:         heap_pairs: [[Option<ID3D12DescriptorHeap>; 2]; 2],
+ 3531:         tables: [D3D12_GPU_DESCRIPTOR_HANDLE; 2],
+ 3532:         targets: [D3D12_CPU_DESCRIPTOR_HANDLE; 2],
+ 3533:         depth_written: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3534:         depth_tested: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3535:         stamps: ID3D12QueryHeap,
+ 3536:         back: ID3D12Resource,
+ 3537:         /// [`DRAWS`] draw records of one triangle, [`super::batch::SLOT`]
+ 3538:         /// bytes apart, and a draw signature of that stride.
+
+--- Lines 3523-3540 ---
+ 3523:         work: ID3D12PipelineState,
+ 3524:         words: ID3D12Resource,
+ 3525:         other: ID3D12Resource,
+ 3526:         depth: ID3D12Resource,
+ 3527:         /// Kept alive: the views below name them.
+ 3528:         _kept: Vec<ID3D12Resource>,
+ 3529:         _target_heaps: [ID3D12DescriptorHeap; 2],
+ 3530:         heap_pairs: [[Option<ID3D12DescriptorHeap>; 2]; 2],
+ 3531:         tables: [D3D12_GPU_DESCRIPTOR_HANDLE; 2],
+ 3532:         targets: [D3D12_CPU_DESCRIPTOR_HANDLE; 2],
+ 3533:         depth_written: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3534:         depth_tested: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3535:         stamps: ID3D12QueryHeap,
+ 3536:         back: ID3D12Resource,
+ 3537:         /// [`DRAWS`] draw records of one triangle, [`super::batch::SLOT`]
+ 3538:         /// bytes apart, and a draw signature of that stride.
+ 3539:         records: ID3D12Resource,
+ 3540:         signature: ID3D12CommandSignature,
+
+--- Lines 3531-3548 ---
+ 3531:         tables: [D3D12_GPU_DESCRIPTOR_HANDLE; 2],
+ 3532:         targets: [D3D12_CPU_DESCRIPTOR_HANDLE; 2],
+ 3533:         depth_written: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3534:         depth_tested: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3535:         stamps: ID3D12QueryHeap,
+ 3536:         back: ID3D12Resource,
+ 3537:         /// [`DRAWS`] draw records of one triangle, [`super::batch::SLOT`]
+ 3538:         /// bytes apart, and a draw signature of that stride.
+ 3539:         records: ID3D12Resource,
+ 3540:         signature: ID3D12CommandSignature,
+ 3541:         card: String,
+ 3542:     }
+ 3543:
+ 3544:     fn texture(
+ 3545:         device: &ID3D12Device,
+ 3546:         (width, height): (u32, u32),
+ 3547:         format: DXGI_FORMAT,
+ 3548:         flags: D3D12_RESOURCE_FLAGS,
+
+--- Lines 3534-3551 ---
+ 3534:         depth_tested: D3D12_CPU_DESCRIPTOR_HANDLE,
+ 3535:         stamps: ID3D12QueryHeap,
+ 3536:         back: ID3D12Resource,
+ 3537:         /// [`DRAWS`] draw records of one triangle, [`super::batch::SLOT`]
+ 3538:         /// bytes apart, and a draw signature of that stride.
+ 3539:         records: ID3D12Resource,
+ 3540:         signature: ID3D12CommandSignature,
+ 3541:         card: String,
+ 3542:     }
+ 3543:
+ 3544:     fn texture(
+ 3545:         device: &ID3D12Device,
+ 3546:         (width, height): (u32, u32),
+ 3547:         format: DXGI_FORMAT,
+ 3548:         flags: D3D12_RESOURCE_FLAGS,
+ 3549:         state: D3D12_RESOURCE_STATES,
+ 3550:     ) -> ID3D12Resource {
+ 3551:         let heap = D3D12_HEAP_PROPERTIES {
+
+--- Lines 3543-3560 ---
+ 3543:
+ 3544:     fn texture(
+ 3545:         device: &ID3D12Device,
+ 3546:         (width, height): (u32, u32),
+ 3547:         format: DXGI_FORMAT,
+ 3548:         flags: D3D12_RESOURCE_FLAGS,
+ 3549:         state: D3D12_RESOURCE_STATES,
+ 3550:     ) -> ID3D12Resource {
+ 3551:         let heap = D3D12_HEAP_PROPERTIES {
+ 3552:             Type: D3D12_HEAP_TYPE_DEFAULT,
+ 3553:             ..Default::default()
+ 3554:         };
+ 3555:         let desc = D3D12_RESOURCE_DESC {
+ 3556:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 3557:             Width: u64::from(width),
+ 3558:             Height: height,
+ 3559:             DepthOrArraySize: 1,
+ 3560:             MipLevels: 1,
+
+--- Lines 3544-3561 ---
+ 3544:     fn texture(
+ 3545:         device: &ID3D12Device,
+ 3546:         (width, height): (u32, u32),
+ 3547:         format: DXGI_FORMAT,
+ 3548:         flags: D3D12_RESOURCE_FLAGS,
+ 3549:         state: D3D12_RESOURCE_STATES,
+ 3550:     ) -> ID3D12Resource {
+ 3551:         let heap = D3D12_HEAP_PROPERTIES {
+ 3552:             Type: D3D12_HEAP_TYPE_DEFAULT,
+ 3553:             ..Default::default()
+ 3554:         };
+ 3555:         let desc = D3D12_RESOURCE_DESC {
+ 3556:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 3557:             Width: u64::from(width),
+ 3558:             Height: height,
+ 3559:             DepthOrArraySize: 1,
+ 3560:             MipLevels: 1,
+ 3561:             Format: format,
+
+--- Lines 3545-3562 ---
+ 3545:         device: &ID3D12Device,
+ 3546:         (width, height): (u32, u32),
+ 3547:         format: DXGI_FORMAT,
+ 3548:         flags: D3D12_RESOURCE_FLAGS,
+ 3549:         state: D3D12_RESOURCE_STATES,
+ 3550:     ) -> ID3D12Resource {
+ 3551:         let heap = D3D12_HEAP_PROPERTIES {
+ 3552:             Type: D3D12_HEAP_TYPE_DEFAULT,
+ 3553:             ..Default::default()
+ 3554:         };
+ 3555:         let desc = D3D12_RESOURCE_DESC {
+ 3556:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 3557:             Width: u64::from(width),
+ 3558:             Height: height,
+ 3559:             DepthOrArraySize: 1,
+ 3560:             MipLevels: 1,
+ 3561:             Format: format,
+ 3562:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+
+--- Lines 3550-3567 ---
+ 3550:     ) -> ID3D12Resource {
+ 3551:         let heap = D3D12_HEAP_PROPERTIES {
+ 3552:             Type: D3D12_HEAP_TYPE_DEFAULT,
+ 3553:             ..Default::default()
+ 3554:         };
+ 3555:         let desc = D3D12_RESOURCE_DESC {
+ 3556:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 3557:             Width: u64::from(width),
+ 3558:             Height: height,
+ 3559:             DepthOrArraySize: 1,
+ 3560:             MipLevels: 1,
+ 3561:             Format: format,
+ 3562:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3563:             Flags: flags,
+ 3564:             ..Default::default()
+ 3565:         };
+ 3566:         let mut out: Option<ID3D12Resource> = None;
+ 3567:         // SAFETY: plain texture creation.
+
+--- Lines 3551-3568 ---
+ 3551:         let heap = D3D12_HEAP_PROPERTIES {
+ 3552:             Type: D3D12_HEAP_TYPE_DEFAULT,
+ 3553:             ..Default::default()
+ 3554:         };
+ 3555:         let desc = D3D12_RESOURCE_DESC {
+ 3556:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 3557:             Width: u64::from(width),
+ 3558:             Height: height,
+ 3559:             DepthOrArraySize: 1,
+ 3560:             MipLevels: 1,
+ 3561:             Format: format,
+ 3562:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3563:             Flags: flags,
+ 3564:             ..Default::default()
+ 3565:         };
+ 3566:         let mut out: Option<ID3D12Resource> = None;
+ 3567:         // SAFETY: plain texture creation.
+ 3568:         unsafe {
+
+--- Lines 3561-3578 ---
+ 3561:             Format: format,
+ 3562:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3563:             Flags: flags,
+ 3564:             ..Default::default()
+ 3565:         };
+ 3566:         let mut out: Option<ID3D12Resource> = None;
+ 3567:         // SAFETY: plain texture creation.
+ 3568:         unsafe {
+ 3569:             device
+ 3570:                 .CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out)
+ 3571:                 .unwrap();
+ 3572:         }
+ 3573:         out.unwrap()
+ 3574:     }
+ 3575:
+ 3576:     fn buffer(
+ 3577:         device: &ID3D12Device,
+ 3578:         size: u64,
+
+--- Lines 3565-3582 ---
+ 3565:         };
+ 3566:         let mut out: Option<ID3D12Resource> = None;
+ 3567:         // SAFETY: plain texture creation.
+ 3568:         unsafe {
+ 3569:             device
+ 3570:                 .CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out)
+ 3571:                 .unwrap();
+ 3572:         }
+ 3573:         out.unwrap()
+ 3574:     }
+ 3575:
+ 3576:     fn buffer(
+ 3577:         device: &ID3D12Device,
+ 3578:         size: u64,
+ 3579:         kind: D3D12_HEAP_TYPE,
+ 3580:         flags: D3D12_RESOURCE_FLAGS,
+ 3581:         state: D3D12_RESOURCE_STATES,
+ 3582:     ) -> ID3D12Resource {
+
+--- Lines 3575-3592 ---
+ 3575:
+ 3576:     fn buffer(
+ 3577:         device: &ID3D12Device,
+ 3578:         size: u64,
+ 3579:         kind: D3D12_HEAP_TYPE,
+ 3580:         flags: D3D12_RESOURCE_FLAGS,
+ 3581:         state: D3D12_RESOURCE_STATES,
+ 3582:     ) -> ID3D12Resource {
+ 3583:         let heap = D3D12_HEAP_PROPERTIES {
+ 3584:             Type: kind,
+ 3585:             ..Default::default()
+ 3586:         };
+ 3587:         let desc = D3D12_RESOURCE_DESC {
+ 3588:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 3589:             Width: size,
+ 3590:             Height: 1,
+ 3591:             DepthOrArraySize: 1,
+ 3592:             MipLevels: 1,
+
+--- Lines 3576-3593 ---
+ 3576:     fn buffer(
+ 3577:         device: &ID3D12Device,
+ 3578:         size: u64,
+ 3579:         kind: D3D12_HEAP_TYPE,
+ 3580:         flags: D3D12_RESOURCE_FLAGS,
+ 3581:         state: D3D12_RESOURCE_STATES,
+ 3582:     ) -> ID3D12Resource {
+ 3583:         let heap = D3D12_HEAP_PROPERTIES {
+ 3584:             Type: kind,
+ 3585:             ..Default::default()
+ 3586:         };
+ 3587:         let desc = D3D12_RESOURCE_DESC {
+ 3588:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 3589:             Width: size,
+ 3590:             Height: 1,
+ 3591:             DepthOrArraySize: 1,
+ 3592:             MipLevels: 1,
+ 3593:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+
+--- Lines 3577-3594 ---
+ 3577:         device: &ID3D12Device,
+ 3578:         size: u64,
+ 3579:         kind: D3D12_HEAP_TYPE,
+ 3580:         flags: D3D12_RESOURCE_FLAGS,
+ 3581:         state: D3D12_RESOURCE_STATES,
+ 3582:     ) -> ID3D12Resource {
+ 3583:         let heap = D3D12_HEAP_PROPERTIES {
+ 3584:             Type: kind,
+ 3585:             ..Default::default()
+ 3586:         };
+ 3587:         let desc = D3D12_RESOURCE_DESC {
+ 3588:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 3589:             Width: size,
+ 3590:             Height: 1,
+ 3591:             DepthOrArraySize: 1,
+ 3592:             MipLevels: 1,
+ 3593:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3594:             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+
+--- Lines 3582-3599 ---
+ 3582:     ) -> ID3D12Resource {
+ 3583:         let heap = D3D12_HEAP_PROPERTIES {
+ 3584:             Type: kind,
+ 3585:             ..Default::default()
+ 3586:         };
+ 3587:         let desc = D3D12_RESOURCE_DESC {
+ 3588:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 3589:             Width: size,
+ 3590:             Height: 1,
+ 3591:             DepthOrArraySize: 1,
+ 3592:             MipLevels: 1,
+ 3593:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3594:             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+ 3595:             Flags: flags,
+ 3596:             ..Default::default()
+ 3597:         };
+ 3598:         let mut out: Option<ID3D12Resource> = None;
+ 3599:         // SAFETY: plain buffer creation.
+
+--- Lines 3583-3600 ---
+ 3583:         let heap = D3D12_HEAP_PROPERTIES {
+ 3584:             Type: kind,
+ 3585:             ..Default::default()
+ 3586:         };
+ 3587:         let desc = D3D12_RESOURCE_DESC {
+ 3588:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 3589:             Width: size,
+ 3590:             Height: 1,
+ 3591:             DepthOrArraySize: 1,
+ 3592:             MipLevels: 1,
+ 3593:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3594:             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+ 3595:             Flags: flags,
+ 3596:             ..Default::default()
+ 3597:         };
+ 3598:         let mut out: Option<ID3D12Resource> = None;
+ 3599:         // SAFETY: plain buffer creation.
+ 3600:         unsafe {
+
+--- Lines 3593-3610 ---
+ 3593:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 3594:             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+ 3595:             Flags: flags,
+ 3596:             ..Default::default()
+ 3597:         };
+ 3598:         let mut out: Option<ID3D12Resource> = None;
+ 3599:         // SAFETY: plain buffer creation.
+ 3600:         unsafe {
+ 3601:             device
+ 3602:                 .CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out)
+ 3603:                 .unwrap();
+ 3604:         }
+ 3605:         out.unwrap()
+ 3606:     }
+ 3607:
+ 3608:     fn heap(device: &ID3D12Device, kind: D3D12_DESCRIPTOR_HEAP_TYPE, count: u32, visible: bool) -> ID3D12DescriptorHeap {
+ 3609:         let flags = if visible {
+ 3610:             D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE
+
+--- Lines 3597-3614 ---
+ 3597:         };
+ 3598:         let mut out: Option<ID3D12Resource> = None;
+ 3599:         // SAFETY: plain buffer creation.
+ 3600:         unsafe {
+ 3601:             device
+ 3602:                 .CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out)
+ 3603:                 .unwrap();
+ 3604:         }
+ 3605:         out.unwrap()
+ 3606:     }
+ 3607:
+ 3608:     fn heap(device: &ID3D12Device, kind: D3D12_DESCRIPTOR_HEAP_TYPE, count: u32, visible: bool) -> ID3D12DescriptorHeap {
+ 3609:         let flags = if visible {
+ 3610:             D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE
+ 3611:         } else {
+ 3612:             D3D12_DESCRIPTOR_HEAP_FLAG_NONE
+ 3613:         };
+ 3614:         // SAFETY: plain heap creation.
+
+--- Lines 3726-3743 ---
+ 3726:                         ..Default::default()
+ 3727:                     })
+ 3728:                     .ok()?;
+ 3729:
+ 3730:                 let size = (WIDTH, HEIGHT);
+ 3731:                 let colour = |state| texture(&device, size, DXGI_FORMAT_R8G8B8A8_UNORM, D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET, state);
+ 3732:                 let target = [
+ 3733:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3734:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3735:                 ];
+ 3736:                 let other = colour(D3D12_RESOURCE_STATE_RENDER_TARGET);
+ 3737:                 let depth = texture(
+ 3738:                     &device,
+ 3739:                     size,
+ 3740:                     DXGI_FORMAT_D32_FLOAT,
+ 3741:                     D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL,
+ 3742:                     D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3743:                 );
+
+--- Lines 3728-3745 ---
+ 3728:                     .ok()?;
+ 3729:
+ 3730:                 let size = (WIDTH, HEIGHT);
+ 3731:                 let colour = |state| texture(&device, size, DXGI_FORMAT_R8G8B8A8_UNORM, D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET, state);
+ 3732:                 let target = [
+ 3733:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3734:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3735:                 ];
+ 3736:                 let other = colour(D3D12_RESOURCE_STATE_RENDER_TARGET);
+ 3737:                 let depth = texture(
+ 3738:                     &device,
+ 3739:                     size,
+ 3740:                     DXGI_FORMAT_D32_FLOAT,
+ 3741:                     D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL,
+ 3742:                     D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3743:                 );
+ 3744:                 let image = texture(
+ 3745:                     &device,
+
+--- Lines 3729-3746 ---
+ 3729:
+ 3730:                 let size = (WIDTH, HEIGHT);
+ 3731:                 let colour = |state| texture(&device, size, DXGI_FORMAT_R8G8B8A8_UNORM, D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET, state);
+ 3732:                 let target = [
+ 3733:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3734:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3735:                 ];
+ 3736:                 let other = colour(D3D12_RESOURCE_STATE_RENDER_TARGET);
+ 3737:                 let depth = texture(
+ 3738:                     &device,
+ 3739:                     size,
+ 3740:                     DXGI_FORMAT_D32_FLOAT,
+ 3741:                     D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL,
+ 3742:                     D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3743:                 );
+ 3744:                 let image = texture(
+ 3745:                     &device,
+ 3746:                     (4, 4),
+
+--- Lines 3731-3748 ---
+ 3731:                 let colour = |state| texture(&device, size, DXGI_FORMAT_R8G8B8A8_UNORM, D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET, state);
+ 3732:                 let target = [
+ 3733:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3734:                     colour(D3D12_RESOURCE_STATE_RENDER_TARGET),
+ 3735:                 ];
+ 3736:                 let other = colour(D3D12_RESOURCE_STATE_RENDER_TARGET);
+ 3737:                 let depth = texture(
+ 3738:                     &device,
+ 3739:                     size,
+ 3740:                     DXGI_FORMAT_D32_FLOAT,
+ 3741:                     D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL,
+ 3742:                     D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3743:                 );
+ 3744:                 let image = texture(
+ 3745:                     &device,
+ 3746:                     (4, 4),
+ 3747:                     DXGI_FORMAT_R8G8B8A8_UNORM,
+ 3748:                     D3D12_RESOURCE_FLAG_NONE,
+
+--- Lines 3736-3753 ---
+ 3736:                 let other = colour(D3D12_RESOURCE_STATE_RENDER_TARGET);
+ 3737:                 let depth = texture(
+ 3738:                     &device,
+ 3739:                     size,
+ 3740:                     DXGI_FORMAT_D32_FLOAT,
+ 3741:                     D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL,
+ 3742:                     D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3743:                 );
+ 3744:                 let image = texture(
+ 3745:                     &device,
+ 3746:                     (4, 4),
+ 3747:                     DXGI_FORMAT_R8G8B8A8_UNORM,
+ 3748:                     D3D12_RESOURCE_FLAG_NONE,
+ 3749:                     D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3750:                 );
+ 3751:                 let words = buffer(
+ 3752:                     &device,
+ 3753:                     64 << 10,
+
+--- Lines 3737-3754 ---
+ 3737:                 let depth = texture(
+ 3738:                     &device,
+ 3739:                     size,
+ 3740:                     DXGI_FORMAT_D32_FLOAT,
+ 3741:                     D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL,
+ 3742:                     D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3743:                 );
+ 3744:                 let image = texture(
+ 3745:                     &device,
+ 3746:                     (4, 4),
+ 3747:                     DXGI_FORMAT_R8G8B8A8_UNORM,
+ 3748:                     D3D12_RESOURCE_FLAG_NONE,
+ 3749:                     D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3750:                 );
+ 3751:                 let words = buffer(
+ 3752:                     &device,
+ 3753:                     64 << 10,
+ 3754:                     D3D12_HEAP_TYPE_DEFAULT,
+
+--- Lines 3743-3760 ---
+ 3743:                 );
+ 3744:                 let image = texture(
+ 3745:                     &device,
+ 3746:                     (4, 4),
+ 3747:                     DXGI_FORMAT_R8G8B8A8_UNORM,
+ 3748:                     D3D12_RESOURCE_FLAG_NONE,
+ 3749:                     D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3750:                 );
+ 3751:                 let words = buffer(
+ 3752:                     &device,
+ 3753:                     64 << 10,
+ 3754:                     D3D12_HEAP_TYPE_DEFAULT,
+ 3755:                     D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
+ 3756:                     D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+ 3757:                 );
+ 3758:                 let back = buffer(
+ 3759:                     &device,
+ 3760:                     16,
+
+--- Lines 3744-3761 ---
+ 3744:                 let image = texture(
+ 3745:                     &device,
+ 3746:                     (4, 4),
+ 3747:                     DXGI_FORMAT_R8G8B8A8_UNORM,
+ 3748:                     D3D12_RESOURCE_FLAG_NONE,
+ 3749:                     D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3750:                 );
+ 3751:                 let words = buffer(
+ 3752:                     &device,
+ 3753:                     64 << 10,
+ 3754:                     D3D12_HEAP_TYPE_DEFAULT,
+ 3755:                     D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
+ 3756:                     D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+ 3757:                 );
+ 3758:                 let back = buffer(
+ 3759:                     &device,
+ 3760:                     16,
+ 3761:                     D3D12_HEAP_TYPE_READBACK,
+
+--- Lines 3750-3767 ---
+ 3750:                 );
+ 3751:                 let words = buffer(
+ 3752:                     &device,
+ 3753:                     64 << 10,
+ 3754:                     D3D12_HEAP_TYPE_DEFAULT,
+ 3755:                     D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
+ 3756:                     D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+ 3757:                 );
+ 3758:                 let back = buffer(
+ 3759:                     &device,
+ 3760:                     16,
+ 3761:                     D3D12_HEAP_TYPE_READBACK,
+ 3762:                     D3D12_RESOURCE_FLAG_NONE,
+ 3763:                     D3D12_RESOURCE_STATE_COPY_DEST,
+ 3764:                 );
+ 3765:                 let slot = super::batch::SLOT;
+ 3766:                 let records = buffer(
+ 3767:                     &device,
+
+--- Lines 3751-3768 ---
+ 3751:                 let words = buffer(
+ 3752:                     &device,
+ 3753:                     64 << 10,
+ 3754:                     D3D12_HEAP_TYPE_DEFAULT,
+ 3755:                     D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,
+ 3756:                     D3D12_RESOURCE_STATE_UNORDERED_ACCESS,
+ 3757:                 );
+ 3758:                 let back = buffer(
+ 3759:                     &device,
+ 3760:                     16,
+ 3761:                     D3D12_HEAP_TYPE_READBACK,
+ 3762:                     D3D12_RESOURCE_FLAG_NONE,
+ 3763:                     D3D12_RESOURCE_STATE_COPY_DEST,
+ 3764:                 );
+ 3765:                 let slot = super::batch::SLOT;
+ 3766:                 let records = buffer(
+ 3767:                     &device,
+ 3768:                     u64::from(DRAWS) * u64::from(slot),
+
+--- Lines 3757-3774 ---
+ 3757:                 );
+ 3758:                 let back = buffer(
+ 3759:                     &device,
+ 3760:                     16,
+ 3761:                     D3D12_HEAP_TYPE_READBACK,
+ 3762:                     D3D12_RESOURCE_FLAG_NONE,
+ 3763:                     D3D12_RESOURCE_STATE_COPY_DEST,
+ 3764:                 );
+ 3765:                 let slot = super::batch::SLOT;
+ 3766:                 let records = buffer(
+ 3767:                     &device,
+ 3768:                     u64::from(DRAWS) * u64::from(slot),
+ 3769:                     D3D12_HEAP_TYPE_UPLOAD,
+ 3770:                     D3D12_RESOURCE_FLAG_NONE,
+ 3771:                     D3D12_RESOURCE_STATE_GENERIC_READ,
+ 3772:                 );
+ 3773:                 let mut data = std::ptr::null_mut();
+ 3774:                 records.Map(0, None, Some(&mut data)).ok()?;
+
+--- Lines 3758-3775 ---
+ 3758:                 let back = buffer(
+ 3759:                     &device,
+ 3760:                     16,
+ 3761:                     D3D12_HEAP_TYPE_READBACK,
+ 3762:                     D3D12_RESOURCE_FLAG_NONE,
+ 3763:                     D3D12_RESOURCE_STATE_COPY_DEST,
+ 3764:                 );
+ 3765:                 let slot = super::batch::SLOT;
+ 3766:                 let records = buffer(
+ 3767:                     &device,
+ 3768:                     u64::from(DRAWS) * u64::from(slot),
+ 3769:                     D3D12_HEAP_TYPE_UPLOAD,
+ 3770:                     D3D12_RESOURCE_FLAG_NONE,
+ 3771:                     D3D12_RESOURCE_STATE_GENERIC_READ,
+ 3772:                 );
+ 3773:                 let mut data = std::ptr::null_mut();
+ 3774:                 records.Map(0, None, Some(&mut data)).ok()?;
+ 3775:                 for i in 0..DRAWS as usize {
+
+--- Lines 3765-3782 ---
+ 3765:                 let slot = super::batch::SLOT;
+ 3766:                 let records = buffer(
+ 3767:                     &device,
+ 3768:                     u64::from(DRAWS) * u64::from(slot),
+ 3769:                     D3D12_HEAP_TYPE_UPLOAD,
+ 3770:                     D3D12_RESOURCE_FLAG_NONE,
+ 3771:                     D3D12_RESOURCE_STATE_GENERIC_READ,
+ 3772:                 );
+ 3773:                 let mut data = std::ptr::null_mut();
+ 3774:                 records.Map(0, None, Some(&mut data)).ok()?;
+ 3775:                 for i in 0..DRAWS as usize {
+ 3776:                     // Three vertices, one instance, from 0.
+ 3777:                     for (w, word) in [3u32, 1, 0, 0].into_iter().enumerate() {
+ 3778:                         data.cast::<u32>().add(i * slot as usize / 4 + w).write(word);
+ 3779:                     }
+ 3780:                 }
+ 3781:                 records.Unmap(0, None);
+ 3782:                 let argument = D3D12_INDIRECT_ARGUMENT_DESC {
+
+--- Lines 3766-3783 ---
+ 3766:                 let records = buffer(
+ 3767:                     &device,
+ 3768:                     u64::from(DRAWS) * u64::from(slot),
+ 3769:                     D3D12_HEAP_TYPE_UPLOAD,
+ 3770:                     D3D12_RESOURCE_FLAG_NONE,
+ 3771:                     D3D12_RESOURCE_STATE_GENERIC_READ,
+ 3772:                 );
+ 3773:                 let mut data = std::ptr::null_mut();
+ 3774:                 records.Map(0, None, Some(&mut data)).ok()?;
+ 3775:                 for i in 0..DRAWS as usize {
+ 3776:                     // Three vertices, one instance, from 0.
+ 3777:                     for (w, word) in [3u32, 1, 0, 0].into_iter().enumerate() {
+ 3778:                         data.cast::<u32>().add(i * slot as usize / 4 + w).write(word);
+ 3779:                     }
+ 3780:                 }
+ 3781:                 records.Unmap(0, None);
+ 3782:                 let argument = D3D12_INDIRECT_ARGUMENT_DESC {
+ 3783:                     Type: D3D12_INDIRECT_ARGUMENT_TYPE_DRAW,
+
+--- Lines 3840-3857 ---
+ 3840:                 let sampler_heaps = [
+ 3841:                     heap(&device, D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER, 1, true),
+ 3842:                     heap(&device, D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER, 1, true),
+ 3843:                 ];
+ 3844:                 for views in &view_heaps {
+ 3845:                     device.CreateShaderResourceView(&image, None, views.GetCPUDescriptorHandleForHeapStart());
+ 3846:                 }
+ 3847:                 let tables = [
+ 3848:                     view_heaps[0].GetGPUDescriptorHandleForHeapStart(),
+ 3849:                     view_heaps[1].GetGPUDescriptorHandleForHeapStart(),
+ 3850:                 ];
+ 3851:                 let heap_pairs = [
+ 3852:                     [Some(view_heaps[0].clone()), Some(sampler_heaps[0].clone())],
+ 3853:                     [Some(view_heaps[1].clone()), Some(sampler_heaps[1].clone())],
+ 3854:                 ];
+ 3855:
+ 3856:                 // The first list: both targets and the depth texture cleared.
+ 3857:                 list.ClearRenderTargetView(targets[0], &[0.0; 4], None);
+
+--- Lines 3940-3957 ---
+ 3940:         /// One batch of [`DRAWS`] draws in `lists` lists run one by one,
+ 3941:         /// with `between` recorded before every draw: the microseconds a
+ 3942:         /// draw took on the card, and the milliseconds recording took.
+ 3943:         fn batch(&mut self, between: Between, lists: u32) -> (f64, f64) {
+ 3944:             let (target, read, written, tested) = (
+ 3945:                 D3D12_RESOURCE_STATE_RENDER_TARGET,
+ 3946:                 D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3947:                 D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3948:                 D3D12_RESOURCE_STATE_DEPTH_READ,
+ 3949:             );
+ 3950:             let started = std::time::Instant::now();
+ 3951:             let mut drawn = 0u32;
+ 3952:             for part in 0..lists {
+ 3953:                 let l = &self.list;
+ 3954:                 // SAFETY: an open list; our query heap; live objects.
+ 3955:                 unsafe {
+ 3956:                     if part == 0 {
+ 3957:                         l.EndQuery(&self.stamps, D3D12_QUERY_TYPE_TIMESTAMP, 0);
+
+--- Lines 3941-3958 ---
+ 3941:         /// with `between` recorded before every draw: the microseconds a
+ 3942:         /// draw took on the card, and the milliseconds recording took.
+ 3943:         fn batch(&mut self, between: Between, lists: u32) -> (f64, f64) {
+ 3944:             let (target, read, written, tested) = (
+ 3945:                 D3D12_RESOURCE_STATE_RENDER_TARGET,
+ 3946:                 D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3947:                 D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3948:                 D3D12_RESOURCE_STATE_DEPTH_READ,
+ 3949:             );
+ 3950:             let started = std::time::Instant::now();
+ 3951:             let mut drawn = 0u32;
+ 3952:             for part in 0..lists {
+ 3953:                 let l = &self.list;
+ 3954:                 // SAFETY: an open list; our query heap; live objects.
+ 3955:                 unsafe {
+ 3956:                     if part == 0 {
+ 3957:                         l.EndQuery(&self.stamps, D3D12_QUERY_TYPE_TIMESTAMP, 0);
+ 3958:                     }
+
+--- Lines 3942-3959 ---
+ 3942:         /// draw took on the card, and the milliseconds recording took.
+ 3943:         fn batch(&mut self, between: Between, lists: u32) -> (f64, f64) {
+ 3944:             let (target, read, written, tested) = (
+ 3945:                 D3D12_RESOURCE_STATE_RENDER_TARGET,
+ 3946:                 D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3947:                 D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3948:                 D3D12_RESOURCE_STATE_DEPTH_READ,
+ 3949:             );
+ 3950:             let started = std::time::Instant::now();
+ 3951:             let mut drawn = 0u32;
+ 3952:             for part in 0..lists {
+ 3953:                 let l = &self.list;
+ 3954:                 // SAFETY: an open list; our query heap; live objects.
+ 3955:                 unsafe {
+ 3956:                     if part == 0 {
+ 3957:                         l.EndQuery(&self.stamps, D3D12_QUERY_TYPE_TIMESTAMP, 0);
+ 3958:                     }
+ 3959:                 }
+
+--- Lines 3943-3960 ---
+ 3943:         fn batch(&mut self, between: Between, lists: u32) -> (f64, f64) {
+ 3944:             let (target, read, written, tested) = (
+ 3945:                 D3D12_RESOURCE_STATE_RENDER_TARGET,
+ 3946:                 D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+ 3947:                 D3D12_RESOURCE_STATE_DEPTH_WRITE,
+ 3948:                 D3D12_RESOURCE_STATE_DEPTH_READ,
+ 3949:             );
+ 3950:             let started = std::time::Instant::now();
+ 3951:             let mut drawn = 0u32;
+ 3952:             for part in 0..lists {
+ 3953:                 let l = &self.list;
+ 3954:                 // SAFETY: an open list; our query heap; live objects.
+ 3955:                 unsafe {
+ 3956:                     if part == 0 {
+ 3957:                         l.EndQuery(&self.stamps, D3D12_QUERY_TYPE_TIMESTAMP, 0);
+ 3958:                     }
+ 3959:                 }
+ 3960:                 self.begin();
+
+--- Lines 3966-3983 ---
+ 3966:                         let odd = (drawn % 2) as usize;
+ 3967:                         match between {
+ 3968:                             Between::Nothing => {}
+ 3969:                             Between::Pipeline => l.SetPipelineState(&self.pipelines[odd]),
+ 3970:                             Between::BarrierPair => {
+ 3971:                                 l.ResourceBarrier(&[transition(&self.other, target, read)]);
+ 3972:                                 l.ResourceBarrier(&[transition(&self.other, read, target)]);
+ 3973:                             }
+ 3974:                             Between::DepthMove => {
+ 3975:                                 let (from, to) = if odd == 0 { (written, tested) } else { (tested, written) };
+ 3976:                                 l.ResourceBarrier(&[transition(&self.depth, from, to)]);
+ 3977:                             }
+ 3978:                             Between::Heaps => {
+ 3979:                                 l.SetDescriptorHeaps(&self.heap_pairs[odd]);
+ 3980:                                 l.SetGraphicsRootDescriptorTable(0, self.tables[odd]);
+ 3981:                             }
+ 3982:                             Between::Targets => {
+ 3983:                                 l.OMSetRenderTargets(1, Some(&self.targets[odd]), false, Some(&self.depth_tested));
+
+--- Lines 3967-3984 ---
+ 3967:                         match between {
+ 3968:                             Between::Nothing => {}
+ 3969:                             Between::Pipeline => l.SetPipelineState(&self.pipelines[odd]),
+ 3970:                             Between::BarrierPair => {
+ 3971:                                 l.ResourceBarrier(&[transition(&self.other, target, read)]);
+ 3972:                                 l.ResourceBarrier(&[transition(&self.other, read, target)]);
+ 3973:                             }
+ 3974:                             Between::DepthMove => {
+ 3975:                                 let (from, to) = if odd == 0 { (written, tested) } else { (tested, written) };
+ 3976:                                 l.ResourceBarrier(&[transition(&self.depth, from, to)]);
+ 3977:                             }
+ 3978:                             Between::Heaps => {
+ 3979:                                 l.SetDescriptorHeaps(&self.heap_pairs[odd]);
+ 3980:                                 l.SetGraphicsRootDescriptorTable(0, self.tables[odd]);
+ 3981:                             }
+ 3982:                             Between::Targets => {
+ 3983:                                 l.OMSetRenderTargets(1, Some(&self.targets[odd]), false, Some(&self.depth_tested));
+ 3984:                             }
+
+--- Lines 3971-3988 ---
+ 3971:                                 l.ResourceBarrier(&[transition(&self.other, target, read)]);
+ 3972:                                 l.ResourceBarrier(&[transition(&self.other, read, target)]);
+ 3973:                             }
+ 3974:                             Between::DepthMove => {
+ 3975:                                 let (from, to) = if odd == 0 { (written, tested) } else { (tested, written) };
+ 3976:                                 l.ResourceBarrier(&[transition(&self.depth, from, to)]);
+ 3977:                             }
+ 3978:                             Between::Heaps => {
+ 3979:                                 l.SetDescriptorHeaps(&self.heap_pairs[odd]);
+ 3980:                                 l.SetGraphicsRootDescriptorTable(0, self.tables[odd]);
+ 3981:                             }
+ 3982:                             Between::Targets => {
+ 3983:                                 l.OMSetRenderTargets(1, Some(&self.targets[odd]), false, Some(&self.depth_tested));
+ 3984:                             }
+ 3985:                             Between::Compute | Between::ComputeWithWaits => {
+ 3986:                                 let waits = between == Between::ComputeWithWaits;
+ 3987:                                 if waits {
+ 3988:                                     l.ResourceBarrier(&[super::uav_barrier()]);
+
+--- Lines 3983-4000 ---
+ 3983:                                 l.OMSetRenderTargets(1, Some(&self.targets[odd]), false, Some(&self.depth_tested));
+ 3984:                             }
+ 3985:                             Between::Compute | Between::ComputeWithWaits => {
+ 3986:                                 let waits = between == Between::ComputeWithWaits;
+ 3987:                                 if waits {
+ 3988:                                     l.ResourceBarrier(&[super::uav_barrier()]);
+ 3989:                                 }
+ 3990:                                 l.SetComputeRootSignature(&self.work_root);
+ 3991:                                 l.SetPipelineState(&self.work);
+ 3992:                                 l.SetComputeRootUnorderedAccessView(0, self.words.GetGPUVirtualAddress());
+ 3993:                                 l.Dispatch(1, 1, 1);
+ 3994:                                 if waits {
+ 3995:                                     l.ResourceBarrier(&[super::uav_barrier()]);
+ 3996:                                 }
+ 3997:                                 l.SetPipelineState(&self.pipelines[0]);
+ 3998:                             }
+ 3999:                             Between::Indirect | Between::Joined => {}
+ 4000:                         }
+
+--- Lines 3990-4007 ---
+ 3990:                                 l.SetComputeRootSignature(&self.work_root);
+ 3991:                                 l.SetPipelineState(&self.work);
+ 3992:                                 l.SetComputeRootUnorderedAccessView(0, self.words.GetGPUVirtualAddress());
+ 3993:                                 l.Dispatch(1, 1, 1);
+ 3994:                                 if waits {
+ 3995:                                     l.ResourceBarrier(&[super::uav_barrier()]);
+ 3996:                                 }
+ 3997:                                 l.SetPipelineState(&self.pipelines[0]);
+ 3998:                             }
+ 3999:                             Between::Indirect | Between::Joined => {}
+ 4000:                         }
+ 4001:                         match between {
+ 4002:                             Between::Indirect => {
+ 4003:                                 let at = u64::from(drawn % DRAWS) * u64::from(super::batch::SLOT);
+ 4004:                                 l.ExecuteIndirect(&self.signature, 1, &self.records, at, None, 0);
+ 4005:                             }
+ 4006:                             Between::Joined => {}
+ 4007:                             _ => l.DrawInstanced(3, 1, 0, 0),
+
+========== INDIRECT ENVIRONMENT ==========
