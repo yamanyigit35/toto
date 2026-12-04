@@ -1,0 +1,2508 @@
+
+========== TARGET FUNCTION LOCATIONS ==========
+
+Path                                                                                           LineNumber Line
+----                                                                                           ---------- ----
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\descriptor.rs            2817 pub(super)...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  1823 fn root_vi...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  1829 fn root_vi...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  2632     fn vie...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  2650     fn vie...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  3362     fn roo...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  3541     fn roo...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs                  8818     fn vie...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\gpudetile.rs              456         fn...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs                  1057 fn host_ba...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs                  3830 fn buffer_...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs                  5314     fn buf...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs                  5409     fn buf...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\tiles.rs                  953         fn...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\descriptor\host.rs       7136 pub(crate)...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\host\flicker.rs           570 fn buffer(...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\host\place.rs             194 unsafe fn ...
+C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\pipeline\host.rs         1435     fn roo...
+
+
+
+========== FUNCTION CONTEXTS ==========
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\descriptor.rs:2799-2917 ---
+ 2799:             continue;
+ 2800:         }
+ 2801:         views.index.remove(&view);
+ 2802:         // (Below the bits that say a record is no table entry.)
+ 2803:         views.list[i as usize].1 = ((generation + 1) & GENERATIONS).max(1);
+ 2804:         // The view's other resource (a counter) keeps a stale entry, which
+ 2805:         // `forget` of that resource skips.
+ 2806:         views.free.push(i);
+ 2807:     }
+ 2808: }
+ 2809:
+ 2810: /// The view the record words `i` and `generation` name: the one they hold
+ 2811: /// whole, or the view of entry `i` if `generation` is still its own.
+ 2812: fn view_at(i: u32, generation: u32) -> Option<View> {
+ 2813:     with_view_at(i, generation, View::clone)
+ 2814: }
+ 2815:
+ 2816: #[cfg(windows)]
+ 2817: pub(super) fn view_address_at(i: u32, generation: u32) -> u64 {
+ 2818:     match generation >> KIND_SHIFT {
+ 2819:         CONSTANT => payload(i, generation) & ((1 << CONSTANT_ADDRESS_BITS) - 1),
+ 2820:         PLACED => {
+ 2821:             let p = payload(i, generation);
+ 2822:             let shape = (p >> PLACED_ADDRESS_BITS) as usize;
+ 2823:             let base = p & ((1 << PLACED_ADDRESS_BITS) - 1);
+ 2824:             match shape_address_code(shape) {
+ 2825:                 Some(SHAPE_ADDR_NONE) => 0,
+ 2826:                 Some(code) if code & 3 == 3 => base.checked_add(code >> 2).unwrap_or(0),
+ 2827:                 _ => with_view_at(i, generation, host::view_address).flatten().unwrap_or(0),
+ 2828:             }
+ 2829:         }
+ 2830:         0 => with_view_at(i, generation, host::view_address).flatten().unwrap_or(0),
+ 2831:         _ => 0,
+ 2832:     }
+ 2833: }
+ 2834:
+ 2835: /// For object-backed views, keep the record live while reading the resource's
+ 2836: /// guest address. Resource destruction invalidates its generation under the write lock.
+ 2837: fn with_view_at<R>(i: u32, generation: u32, read: impl FnOnce(&View) -> R) -> Option<R> {
+ 2838:     match generation >> KIND_SHIFT {
+ 2839:         0 => {
+ 2840:             let views = views_read();
+ 2841:             let (view, current) = views.list.get(i as usize)?;
+ 2842:             (*current == generation).then(|| read(view))
+ 2843:         }
+ 2844:         CONSTANT => Some(read(&constant_of(i, generation))),
+ 2845:         PLACED if shape_cache() => {
+ 2846:             let payload = payload(i, generation);
+ 2847:             let shape = cached_shape((payload >> PLACED_ADDRESS_BITS) as u32)?;
+ 2848:             Some(read(&placed_from(&shape, payload)))
+ 2849:         }
+ 2850:         PLACED => shapes_read().placed_of(i, generation).as_ref().map(read),
+ 2851:         _ => None,
+ 2852:     }
+ 2853: }
+ 2854:
+ 2855: /// The words of the record at `handle`, if they are a view's.
+ 2856: pub(crate) fn record_at(handle: u64) -> Option<[u32; 3]> {
+ 2857:     if handle == 0 {
+ 2858:         return None;
+ 2859:     }
+ 2860:     // SAFETY: the handle is a descriptor slot the title passes back.
+ 2861:     let words = unsafe { (handle as *const [u32; 3]).read_unaligned() };
+ 2862:     (words[0] == VIEW_TAG).then_some(words)
+ 2863: }
+ 2864:
+ 2865: /// The view recorded at `handle`, if one is (and its resource is alive).
+ 2866: pub(crate) fn view(handle: u64) -> Option<View> {
+ 2867:     if handle == 0 {
+ 2868:         return None;
+ 2869:     }
+ 2870:     // SAFETY: the handle is a descriptor slot the title passes back.
+ 2871:     let [tag, i, generation] = unsafe { (handle as *const [u32; 3]).read_unaligned() };
+ 2872:     if tag != VIEW_TAG {
+ 2873:         return None;
+ 2874:     }
+ 2875:     view_at(i, generation)
+ 2876: }
+ 2877:
+ 2878: /// A description of `N` words, if the title passes one.
+ 2879: fn words<const N: usize>(desc: *const [u32; N]) -> Option<[u32; N]> {
+ 2880:     // SAFETY: the title passes a description or null.
+ 2881:     (!desc.is_null()).then(|| unsafe { desc.read_unaligned() })
+ 2882: }
+ 2883:
+ 2884: /// Device method.
+ 2885: ///
+ 2886: /// A null `desc` writes a null constant buffer view (`Constant(0, 0)`, which
+ 2887: /// the host makes as a null view), as D3D12's `CreateConstantBufferView`
+ 2888: /// does. It left the slot as it was, so the view written there before
+ 2889: /// stayed live (makmatvey's fix, Marvisak/VIctory#2449).
+ 2890: pub(crate) extern "system" fn create_cbv(_: This, desc: *const [u32; 4], handle: u64) {
+ 2891:     let view = match words(desc) {
+ 2892:         Some([lo, hi, size, _]) => View::Constant(u64::from(lo) | u64::from(hi) << 32, size),
+ 2893:         None => View::Constant(0, 0),
+ 2894:     };
+ 2895:     record(handle, view);
+ 2896: }
+ 2897:
+ 2898: /// Device method.
+ 2899: pub(crate) extern "system" fn create_srv(
+ 2900:     _: This,
+ 2901:     resource: This,
+ 2902:     desc: *const [u32; 10],
+ 2903:     handle: u64,
+ 2904: ) {
+ 2905:     #[cfg(feature = "diagnostics")]
+ 2906:     if let Some(d) = words(desc) {
+ 2907:         off16::object(false, resource, &d);
+ 2908:     }
+ 2909:     record(handle, View::Shader(resource as usize, words(desc)));
+ 2910: }
+ 2911:
+ 2912: /// Diagnostics (#3706, misaligned addresses on NVIDIA with the hardware
+ 2913: /// ray-tracing path): buffer views whose first byte is not a multiple of 16,
+ 2914: /// counted by first byte % 16, apart for views into the buffer the tester's
+ 2915: /// device loss named (0x28960000, 182,452,224 bytes) and elsewhere. One line
+ 2916: /// per distinct (kind, residue, element size, inside) and a line with the
+ 2917: /// counts each time a count reaches a power of two; the same lines with
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:1805-1923 ---
+ 1805:         }
+ 1806:         let key = (u.slot, u.dword);
+ 1807:         if !addresses.iter().any(|&(found, _)| found == key) {
+ 1808:             addresses.push((key, resolve(u.slot, u.dword)));
+ 1809:         }
+ 1810:     }
+ 1811:     addresses
+ 1812: }
+ 1813:
+ 1814: /// The host address of a root view: its buffer's host copy, or for a
+ 1815: /// constant buffer not 256-byte aligned there (the console needs 16) a
+ 1816: /// copy in upload memory.
+ 1817: /// shortcut: a root view has no size; constant buffers are taken as 64 KiB
+ 1818: /// (cut at their buffer's end), other views as all that is left of their
+ 1819: /// buffer. (They were taken as 1 MiB: 1,452 of the 2,021 mesh vertex
+ 1820: /// streams of a cutscene frame reach further, and what lay past the first
+ 1821: /// megabyte was never brought up to date - meshes without bodies, exploded
+ 1822: /// triangles. `DARNER_ROOT_VIEW_MB` sets a limit again.)
+ 1823: fn root_view(list: &HostList, address: u64, srv: bool) -> Option<u64> {
+ 1824:     root_view_len(list, address, srv).map(|(gpu, _)| gpu)
+ 1825: }
+ 1826:
+ 1827: /// [`root_view`], with the bytes asked to be brought up to date (none for a
+ 1828: /// constant buffer copied to scratch).
+ 1829: fn root_view_len(list: &HostList, address: u64, srv: bool) -> Option<(u64, Option<u64>)> {
+ 1830:     static LIMIT: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+ 1831:     let limit = *LIMIT.get_or_init(|| {
+ 1832:         std::env::var("DARNER_ROOT_VIEW_MB")
+ 1833:             .ok()
+ 1834:             .and_then(|v| v.parse::<u64>().ok())
+ 1835:             .map_or(u64::MAX, |mb| mb << 20)
+ 1836:     });
+ 1837:     let (shadow, len) = if srv {
+ 1838:         let shadow = crate::shadow::find(address, 1)?;
+ 1839:         let len = shadow.left(address).min(limit);
+ 1840:         (Some(shadow), len)
+ 1841:     } else {
+ 1842:         match crate::shadow::find_root_cbv(address)? {
+ 1843:             crate::shadow::RootCbv::Shadow(shadow) => {
+ 1844:                 let len = shadow.left(address).min(crate::shadow::ROOT_CBV_LEN);
+ 1845:                 (Some(shadow), len)
+ 1846:             }
+ 1847:             crate::shadow::RootCbv::Scratch(len) => (None, len),
+ 1848:         }
+ 1849:     };
+ 1850:     if let Some(shadow) = shadow {
+ 1851:         let gpu = shadow.gpu(address);
+ 1852:         if srv || gpu % 256 == 0 {
+ 1853:             // (A root SRV gives no length: to the window's end, `crate::winreads`' wide.)
+ 1854:             if srv {
+ 1855:                 shadow.refresh_wide(list, address, len);
+ 1856:             } else {
+ 1857:                 shadow.refresh(list, address, len);
+ 1858:             }
+ 1859:             #[cfg(feature = "diagnostics")]
+ 1860:             crate::book::root(gpu, len);
+ 1861:             return Some((gpu, Some(len)));
+ 1862:         }
+ 1863:     }
+ 1864:     if let Some((_, gpu)) = list.place_constant(address as usize, len as usize) {
+ 1865:         return Some((gpu, None));
+ 1866:     }
+ 1867:     list.fill_scratch(address as *const u8, len).map(|gpu| (gpu, None))
+ 1868: }
+ 1869:
+ 1870: macro_rules! once {
+ 1871:     ($($arg:tt)*) => {{
+ 1872:         static ONCE: std::sync::Once = std::sync::Once::new();
+ 1873:         ONCE.call_once(|| tracing::warn!($($arg)*));
+ 1874:     }};
+ 1875: }
+ 1876:
+ 1877: /// Sets root argument `slot`: whether that changed it.
+ 1878: fn set(roots: &mut Vec<Root>, slot: u32, root: Root) -> bool {
+ 1879:     let slot = slot as usize;
+ 1880:     if roots.len() <= slot {
+ 1881:         roots.resize(slot + 1, Root::None);
+ 1882:     }
+ 1883:     let changed = roots[slot] != root;
+ 1884:     roots[slot] = root;
+ 1885:     changed
+ 1886: }
+ 1887:
+ 1888: /// [`State::rebinds`]'s counts: of root constants, of the rest.
+ 1889: const CONSTANTS: usize = 0;
+ 1890: const OTHERS: usize = 1;
+ 1891:
+ 1892: /// The pass over the buffer views of `heap` that shaders pick by index
+ 1893: /// ([`State::heap_buffers`]): their host slots are made, and the host copies
+ 1894: /// they show are to be refreshed.
+ 1895: fn heap_buffer_pass(heap: &crate::descriptor::Heap, host: &crate::descriptor::host::HostHeap, frame: u64) -> Vec<crate::host::aside::Refresh> {
+ 1896:     let started = std::time::Instant::now();
+ 1897:     // Per host heap: the host copy and range each slot's buffer view
+ 1898:     // reads, kept from pass to pass. Only the slots written since the
+ 1899:     // last pass are looked at again (83,000 slots a pass otherwise, 0.1 s
+ 1900:     // at best); all of them every 16 passes, because a view of a
+ 1901:     // released resource goes stale without a write, and a slot written
+ 1902:     // before its memory had a host copy is only made then.
+ 1903:     let mut kept = host.buffer_sweep.lock().unwrap_or_else(|e| e.into_inner());
+ 1904:     let BufferSweep { passes, ranges, unwatched, last_spans } = &mut *kept;
+ 1905:     let changed = host.buffer_changes();
+ 1906:     let all = *passes == 0 || (*passes % HEAP_ROUND == 0 && !heap_spread());
+ 1907:     let mut slots = if all {
+ 1908:         ranges.clear();
+ 1909:         host.buffer_slots()
+ 1910:     } else if heap_spread() {
+ 1911:         // The written ones, and this pass's part of the others.
+ 1912:         let (part, parts) = ((*passes % HEAP_ROUND) as u32, HEAP_ROUND as u32);
+ 1913:         ranges.forget_part(part, parts);
+ 1914:         let mut slots = host.buffer_slots_of(part, parts);
+ 1915:         slots.extend(changed);
+ 1916:         slots
+ 1917:     } else {
+ 1918:         changed
+ 1919:     };
+ 1920:     *passes += 1;
+ 1921:     #[cfg(feature = "diagnostics")]
+ 1922:     if crate::shadow::grow() {
+ 1923:         HEAP_LOOKS[1].fetch_add(1, Ordering::Relaxed);
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:1811-1929 ---
+ 1811:     addresses
+ 1812: }
+ 1813:
+ 1814: /// The host address of a root view: its buffer's host copy, or for a
+ 1815: /// constant buffer not 256-byte aligned there (the console needs 16) a
+ 1816: /// copy in upload memory.
+ 1817: /// shortcut: a root view has no size; constant buffers are taken as 64 KiB
+ 1818: /// (cut at their buffer's end), other views as all that is left of their
+ 1819: /// buffer. (They were taken as 1 MiB: 1,452 of the 2,021 mesh vertex
+ 1820: /// streams of a cutscene frame reach further, and what lay past the first
+ 1821: /// megabyte was never brought up to date - meshes without bodies, exploded
+ 1822: /// triangles. `DARNER_ROOT_VIEW_MB` sets a limit again.)
+ 1823: fn root_view(list: &HostList, address: u64, srv: bool) -> Option<u64> {
+ 1824:     root_view_len(list, address, srv).map(|(gpu, _)| gpu)
+ 1825: }
+ 1826:
+ 1827: /// [`root_view`], with the bytes asked to be brought up to date (none for a
+ 1828: /// constant buffer copied to scratch).
+ 1829: fn root_view_len(list: &HostList, address: u64, srv: bool) -> Option<(u64, Option<u64>)> {
+ 1830:     static LIMIT: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+ 1831:     let limit = *LIMIT.get_or_init(|| {
+ 1832:         std::env::var("DARNER_ROOT_VIEW_MB")
+ 1833:             .ok()
+ 1834:             .and_then(|v| v.parse::<u64>().ok())
+ 1835:             .map_or(u64::MAX, |mb| mb << 20)
+ 1836:     });
+ 1837:     let (shadow, len) = if srv {
+ 1838:         let shadow = crate::shadow::find(address, 1)?;
+ 1839:         let len = shadow.left(address).min(limit);
+ 1840:         (Some(shadow), len)
+ 1841:     } else {
+ 1842:         match crate::shadow::find_root_cbv(address)? {
+ 1843:             crate::shadow::RootCbv::Shadow(shadow) => {
+ 1844:                 let len = shadow.left(address).min(crate::shadow::ROOT_CBV_LEN);
+ 1845:                 (Some(shadow), len)
+ 1846:             }
+ 1847:             crate::shadow::RootCbv::Scratch(len) => (None, len),
+ 1848:         }
+ 1849:     };
+ 1850:     if let Some(shadow) = shadow {
+ 1851:         let gpu = shadow.gpu(address);
+ 1852:         if srv || gpu % 256 == 0 {
+ 1853:             // (A root SRV gives no length: to the window's end, `crate::winreads`' wide.)
+ 1854:             if srv {
+ 1855:                 shadow.refresh_wide(list, address, len);
+ 1856:             } else {
+ 1857:                 shadow.refresh(list, address, len);
+ 1858:             }
+ 1859:             #[cfg(feature = "diagnostics")]
+ 1860:             crate::book::root(gpu, len);
+ 1861:             return Some((gpu, Some(len)));
+ 1862:         }
+ 1863:     }
+ 1864:     if let Some((_, gpu)) = list.place_constant(address as usize, len as usize) {
+ 1865:         return Some((gpu, None));
+ 1866:     }
+ 1867:     list.fill_scratch(address as *const u8, len).map(|gpu| (gpu, None))
+ 1868: }
+ 1869:
+ 1870: macro_rules! once {
+ 1871:     ($($arg:tt)*) => {{
+ 1872:         static ONCE: std::sync::Once = std::sync::Once::new();
+ 1873:         ONCE.call_once(|| tracing::warn!($($arg)*));
+ 1874:     }};
+ 1875: }
+ 1876:
+ 1877: /// Sets root argument `slot`: whether that changed it.
+ 1878: fn set(roots: &mut Vec<Root>, slot: u32, root: Root) -> bool {
+ 1879:     let slot = slot as usize;
+ 1880:     if roots.len() <= slot {
+ 1881:         roots.resize(slot + 1, Root::None);
+ 1882:     }
+ 1883:     let changed = roots[slot] != root;
+ 1884:     roots[slot] = root;
+ 1885:     changed
+ 1886: }
+ 1887:
+ 1888: /// [`State::rebinds`]'s counts: of root constants, of the rest.
+ 1889: const CONSTANTS: usize = 0;
+ 1890: const OTHERS: usize = 1;
+ 1891:
+ 1892: /// The pass over the buffer views of `heap` that shaders pick by index
+ 1893: /// ([`State::heap_buffers`]): their host slots are made, and the host copies
+ 1894: /// they show are to be refreshed.
+ 1895: fn heap_buffer_pass(heap: &crate::descriptor::Heap, host: &crate::descriptor::host::HostHeap, frame: u64) -> Vec<crate::host::aside::Refresh> {
+ 1896:     let started = std::time::Instant::now();
+ 1897:     // Per host heap: the host copy and range each slot's buffer view
+ 1898:     // reads, kept from pass to pass. Only the slots written since the
+ 1899:     // last pass are looked at again (83,000 slots a pass otherwise, 0.1 s
+ 1900:     // at best); all of them every 16 passes, because a view of a
+ 1901:     // released resource goes stale without a write, and a slot written
+ 1902:     // before its memory had a host copy is only made then.
+ 1903:     let mut kept = host.buffer_sweep.lock().unwrap_or_else(|e| e.into_inner());
+ 1904:     let BufferSweep { passes, ranges, unwatched, last_spans } = &mut *kept;
+ 1905:     let changed = host.buffer_changes();
+ 1906:     let all = *passes == 0 || (*passes % HEAP_ROUND == 0 && !heap_spread());
+ 1907:     let mut slots = if all {
+ 1908:         ranges.clear();
+ 1909:         host.buffer_slots()
+ 1910:     } else if heap_spread() {
+ 1911:         // The written ones, and this pass's part of the others.
+ 1912:         let (part, parts) = ((*passes % HEAP_ROUND) as u32, HEAP_ROUND as u32);
+ 1913:         ranges.forget_part(part, parts);
+ 1914:         let mut slots = host.buffer_slots_of(part, parts);
+ 1915:         slots.extend(changed);
+ 1916:         slots
+ 1917:     } else {
+ 1918:         changed
+ 1919:     };
+ 1920:     *passes += 1;
+ 1921:     #[cfg(feature = "diagnostics")]
+ 1922:     if crate::shadow::grow() {
+ 1923:         HEAP_LOOKS[1].fetch_add(1, Ordering::Relaxed);
+ 1924:     }
+ 1925:     // Slots kept on a window a longer one took the place of are looked at
+ 1926:     // now, not at their turn in the round (up to HEAP_ROUND passes later):
+ 1927:     // `look` makes them again on the longer one (`crate::shadow::grow`).
+ 1928:     // Meanwhile what shaders write through the one is not in the other
+ 1929:     // before the copy back and a refresh, a frame late.
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:2614-2732 ---
+ 2614:             // shortcut: found again here, not taken from the list's slot.
+ 2615:             return match self.roots_ref(compute).get(usize::from(slot)) {
+ 2616:                 Some(&Root::View(address)) => crate::shadow::find(address, 1).map_or(0, |s| {
+ 2617:                     // SAFETY: a live buffer.
+ 2618:                     let base = unsafe { s.buffer.GetGPUVirtualAddress() };
+ 2619:                     ((s.gpu(address) - base) & 15) as u32
+ 2620:                 }),
+ 2621:                 _ => 0,
+ 2622:             };
+ 2623:         }
+ 2624:         if kind != USER_VIEW_ADDRESS && kind != USER_VIEW_ADDRESS + 1 {
+ 2625:             once!(kind, "a shader reads a host value this build does not know");
+ 2626:             return 0;
+ 2627:         }
+ 2628:         let address = self.view_address_for_shader(compute, slot, dword);
+ 2629:         (address >> (32 * (kind - USER_VIEW_ADDRESS))) as u32
+ 2630:     }
+ 2631:
+ 2632:     fn view_address_for_shader(&self, compute: bool, slot: u8, dword: u32) -> u64 {
+ 2633:         let address = self.view_address(compute, slot, dword);
+ 2634:         if address == 0 {
+ 2635:             // The first few say what lies there instead.
+ 2636:             static SAID: AtomicU64 = AtomicU64::new(0);
+ 2637:             if SAID.fetch_add(1, Ordering::Relaxed) < 8 {
+ 2638:                 let view = match self.roots_ref(compute).get(usize::from(slot)) {
+ 2639:                     Some(&Root::Table(table)) => crate::descriptor::view(table + u64::from(dword) * 4),
+ 2640:                     _ => None,
+ 2641:                 };
+ 2642:                 tracing::warn!(slot, dword, ?view, "a shader takes the address of a buffer view that is not there: it reads 0");
+ 2643:             }
+ 2644:         }
+ 2645:         address
+ 2646:     }
+ 2647:
+ 2648:     /// The title address the view at dword `dword` of the table in root
+ 2649:     /// slot `slot` starts at, 0 without one.
+ 2650:     fn view_address(&self, compute: bool, slot: u8, dword: u32) -> u64 {
+ 2651:         match self.roots_ref(compute).get(usize::from(slot)) {
+ 2652:             Some(&Root::Table(table)) => crate::descriptor::view(table + u64::from(dword) * 4)
+ 2653:                 .and_then(|view| crate::descriptor::host::view_address(&view))
+ 2654:                 .unwrap_or(0),
+ 2655:             _ => 0,
+ 2656:         }
+ 2657:     }
+ 2658:
+ 2659:     /// For a shader that reads title memory by address
+ 2660:     /// ([`crate::memory`]): its directory, fault notes and view slots,
+ 2661:     /// with the pages made ready of the root views the list has set and of
+ 2662:     /// the views whose addresses it takes (`t`: the ray-tracing structures
+ 2663:     /// it walks).
+ 2664:     fn memory_ready(
+ 2665:         &self,
+ 2666:         list: &HostList,
+ 2667:         t: &crate::pipeline::Translated,
+ 2668:         compute: bool,
+ 2669:         use_: crate::memory::Use,
+ 2670:         view_addresses: &ViewAddresses,
+ 2671:     ) -> Option<crate::memory::Ready> {
+ 2672:         let heap = match self.heaps[0] {
+ 2673:             0 => None,
+ 2674:             h => crate::descriptor::heap(h as This).host(),
+ 2675:         }?;
+ 2676:         let (mut addresses, mut constants) = (Vec::new(), Vec::new());
+ 2677:         // (What it may write: its root views of unordered access.)
+ 2678:         let written: Vec<u64> = t
+ 2679:             .used
+ 2680:             .iter()
+ 2681:             .filter(|u| u.kind == ResourceType::Uav && u.root == RootType::Descriptor)
+ 2682:             .filter_map(|u| match self.roots_ref(compute).get(usize::from(u.slot)) {
+ 2683:                 Some(&Root::View(address)) => Some(address),
+ 2684:                 _ => None,
+ 2685:             })
+ 2686:             .collect();
+ 2687:         for root in self.roots_ref(compute) {
+ 2688:             match root {
+ 2689:                 // (Of a program that only walks structures, the structures'
+ 2690:                 // views below: its root views are constants and tables.)
+ 2691:                 Root::View(address) if use_ != crate::memory::Use::Reads => addresses.push(*address),
+ 2692:                 Root::Constants(values) => constants.extend_from_slice(values),
+ 2693:                 _ => {}
+ 2694:             }
+ 2695:         }
+ 2696:         addresses.extend(view_addresses.iter().map(|&(_, address)| address));
+ 2697:         crate::memory::ready(list, heap, &addresses, &written, &constants, use_, t.threads)
+ 2698:     }
+ 2699:
+ 2700:     /// The bound heap holding `handle`.
+ 2701:     fn heap_of(&self, handle: u64) -> Option<&'static crate::descriptor::Heap> {
+ 2702:         self.heaps
+ 2703:             .iter()
+ 2704:             .filter(|&&h| h != 0)
+ 2705:             .map(|&h| crate::descriptor::heap(h as This))
+ 2706:             .find(|h| h.index(handle).is_some())
+ 2707:     }
+ 2708:
+ 2709:     /// The draw that makes a mirror view's material mask reads the view's
+ 2710:     /// colour: the 2D texture of 8 bits a channel among its tables' views.
+ 2711:     fn mirror_colour(&self, p: &HostPipeline) {
+ 2712:         for stage in &p.stages {
+ 2713:             let t = stage.translated();
+ 2714:             for u in t.used.iter().filter(|u| u.kind == ResourceType::Srv && u.root == RootType::Table) {
+ 2715:                 let Some(Root::Table(table)) = self.roots_ref(false).get(usize::from(u.slot)) else {
+ 2716:                     continue;
+ 2717:                 };
+ 2718:                 let Some(view) = crate::descriptor::view(table + u64::from(u.table_offset_dwords) * 4) else {
+ 2719:                     continue;
+ 2720:                 };
+ 2721:                 let view = crate::descriptor::host::placed_texture(&view).unwrap_or(view);
+ 2722:                 let View::Shader(resource, _) = view else {
+ 2723:                     continue;
+ 2724:                 };
+ 2725:                 let Some(texture) = crate::resource::host_resource(resource as This) else {
+ 2726:                     continue;
+ 2727:                 };
+ 2728:                 // SAFETY: a live resource.
+ 2729:                 let d = unsafe { texture.GetDesc() };
+ 2730:                 if d.Dimension == D3D12_RESOURCE_DIMENSION_TEXTURE2D && matches!(d.Format.0, 27..=29) {
+ 2731:                     crate::mirror::note_colour(resource);
+ 2732:                     return;
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:2632-2750 ---
+ 2632:     fn view_address_for_shader(&self, compute: bool, slot: u8, dword: u32) -> u64 {
+ 2633:         let address = self.view_address(compute, slot, dword);
+ 2634:         if address == 0 {
+ 2635:             // The first few say what lies there instead.
+ 2636:             static SAID: AtomicU64 = AtomicU64::new(0);
+ 2637:             if SAID.fetch_add(1, Ordering::Relaxed) < 8 {
+ 2638:                 let view = match self.roots_ref(compute).get(usize::from(slot)) {
+ 2639:                     Some(&Root::Table(table)) => crate::descriptor::view(table + u64::from(dword) * 4),
+ 2640:                     _ => None,
+ 2641:                 };
+ 2642:                 tracing::warn!(slot, dword, ?view, "a shader takes the address of a buffer view that is not there: it reads 0");
+ 2643:             }
+ 2644:         }
+ 2645:         address
+ 2646:     }
+ 2647:
+ 2648:     /// The title address the view at dword `dword` of the table in root
+ 2649:     /// slot `slot` starts at, 0 without one.
+ 2650:     fn view_address(&self, compute: bool, slot: u8, dword: u32) -> u64 {
+ 2651:         match self.roots_ref(compute).get(usize::from(slot)) {
+ 2652:             Some(&Root::Table(table)) => crate::descriptor::view(table + u64::from(dword) * 4)
+ 2653:                 .and_then(|view| crate::descriptor::host::view_address(&view))
+ 2654:                 .unwrap_or(0),
+ 2655:             _ => 0,
+ 2656:         }
+ 2657:     }
+ 2658:
+ 2659:     /// For a shader that reads title memory by address
+ 2660:     /// ([`crate::memory`]): its directory, fault notes and view slots,
+ 2661:     /// with the pages made ready of the root views the list has set and of
+ 2662:     /// the views whose addresses it takes (`t`: the ray-tracing structures
+ 2663:     /// it walks).
+ 2664:     fn memory_ready(
+ 2665:         &self,
+ 2666:         list: &HostList,
+ 2667:         t: &crate::pipeline::Translated,
+ 2668:         compute: bool,
+ 2669:         use_: crate::memory::Use,
+ 2670:         view_addresses: &ViewAddresses,
+ 2671:     ) -> Option<crate::memory::Ready> {
+ 2672:         let heap = match self.heaps[0] {
+ 2673:             0 => None,
+ 2674:             h => crate::descriptor::heap(h as This).host(),
+ 2675:         }?;
+ 2676:         let (mut addresses, mut constants) = (Vec::new(), Vec::new());
+ 2677:         // (What it may write: its root views of unordered access.)
+ 2678:         let written: Vec<u64> = t
+ 2679:             .used
+ 2680:             .iter()
+ 2681:             .filter(|u| u.kind == ResourceType::Uav && u.root == RootType::Descriptor)
+ 2682:             .filter_map(|u| match self.roots_ref(compute).get(usize::from(u.slot)) {
+ 2683:                 Some(&Root::View(address)) => Some(address),
+ 2684:                 _ => None,
+ 2685:             })
+ 2686:             .collect();
+ 2687:         for root in self.roots_ref(compute) {
+ 2688:             match root {
+ 2689:                 // (Of a program that only walks structures, the structures'
+ 2690:                 // views below: its root views are constants and tables.)
+ 2691:                 Root::View(address) if use_ != crate::memory::Use::Reads => addresses.push(*address),
+ 2692:                 Root::Constants(values) => constants.extend_from_slice(values),
+ 2693:                 _ => {}
+ 2694:             }
+ 2695:         }
+ 2696:         addresses.extend(view_addresses.iter().map(|&(_, address)| address));
+ 2697:         crate::memory::ready(list, heap, &addresses, &written, &constants, use_, t.threads)
+ 2698:     }
+ 2699:
+ 2700:     /// The bound heap holding `handle`.
+ 2701:     fn heap_of(&self, handle: u64) -> Option<&'static crate::descriptor::Heap> {
+ 2702:         self.heaps
+ 2703:             .iter()
+ 2704:             .filter(|&&h| h != 0)
+ 2705:             .map(|&h| crate::descriptor::heap(h as This))
+ 2706:             .find(|h| h.index(handle).is_some())
+ 2707:     }
+ 2708:
+ 2709:     /// The draw that makes a mirror view's material mask reads the view's
+ 2710:     /// colour: the 2D texture of 8 bits a channel among its tables' views.
+ 2711:     fn mirror_colour(&self, p: &HostPipeline) {
+ 2712:         for stage in &p.stages {
+ 2713:             let t = stage.translated();
+ 2714:             for u in t.used.iter().filter(|u| u.kind == ResourceType::Srv && u.root == RootType::Table) {
+ 2715:                 let Some(Root::Table(table)) = self.roots_ref(false).get(usize::from(u.slot)) else {
+ 2716:                     continue;
+ 2717:                 };
+ 2718:                 let Some(view) = crate::descriptor::view(table + u64::from(u.table_offset_dwords) * 4) else {
+ 2719:                     continue;
+ 2720:                 };
+ 2721:                 let view = crate::descriptor::host::placed_texture(&view).unwrap_or(view);
+ 2722:                 let View::Shader(resource, _) = view else {
+ 2723:                     continue;
+ 2724:                 };
+ 2725:                 let Some(texture) = crate::resource::host_resource(resource as This) else {
+ 2726:                     continue;
+ 2727:                 };
+ 2728:                 // SAFETY: a live resource.
+ 2729:                 let d = unsafe { texture.GetDesc() };
+ 2730:                 if d.Dimension == D3D12_RESOURCE_DIMENSION_TEXTURE2D && matches!(d.Format.0, 27..=29) {
+ 2731:                     crate::mirror::note_colour(resource);
+ 2732:                     return;
+ 2733:                 }
+ 2734:             }
+ 2735:         }
+ 2736:     }
+ 2737:
+ 2738:     /// Before the sky is drawn into a mirror view's lit image (this draw's
+ 2739:     /// first target): the light around, added there within the draw's
+ 2740:     /// scissor. True if the pass was recorded (it leaves its own state on
+ 2741:     /// the host list).
+ 2742:     fn mirror_light(&self, list: &HostList) -> bool {
+ 2743:         const RENDER_TARGET: u32 = 0x4;
+ 2744:         let (Some(&lit), Some(colour)) = (self.targets.first(), crate::mirror::colour()) else {
+ 2745:             return false;
+ 2746:         };
+ 2747:         if crate::mirror::level() == 0.0 || colour == lit {
+ 2748:             return false;
+ 2749:         }
+ 2750:         let rect = match (self.scissors.first(), self.viewports.first()) {
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:3344-3462 ---
+ 3344:                 (true, Kind::Srv) => l.SetComputeRootShaderResourceView(param, value),
+ 3345:                 (true, Kind::Uav) => l.SetComputeRootUnorderedAccessView(param, value),
+ 3346:                 (true, Kind::Table) => l.SetComputeRootDescriptorTable(param, table),
+ 3347:             }
+ 3348:         }
+ 3349:     }
+ 3350:
+ 3351:     /// Binds a root UAV: a raw unordered access view of the title buffer's
+ 3352:     /// host copy from `address` on, as a one-view table (a null view
+ 3353:     /// without an address, without a host copy shaders can write, or at an
+ 3354:     /// address not on 16 bytes), or as a root descriptor with
+ 3355:     /// `DARNER_ROOT_SRV_DIRECT=1` (the dispatch is dropped then if there
+ 3356:     /// is nothing to bind). With `writes`, what the shader stored is copied
+ 3357:     /// back into title memory when the list has run. False if the draw
+ 3358:     /// must be dropped.
+ 3359:     /// shortcut: a root view has no size: the view, the refresh and the
+ 3360:     /// copy back cover all that is left of the title's buffer
+ 3361:     /// (`DARNER_ROOT_UAV_MB` sets a limit for all three).
+ 3362:     fn root_uav(
+ 3363:         &mut self,
+ 3364:         list: &HostList,
+ 3365:         address: Option<u64>,
+ 3366:         param: u32,
+ 3367:         compute: bool,
+ 3368:         writes: bool,
+ 3369:     ) -> bool {
+ 3370:         const UNORDERED: i32 = D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS.0;
+ 3371:         static LIMIT: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+ 3372:         let limit = *LIMIT.get_or_init(|| {
+ 3373:             std::env::var("DARNER_ROOT_UAV_MB")
+ 3374:                 .ok()
+ 3375:                 .and_then(|v| v.parse::<u64>().ok())
+ 3376:                 .map_or(u64::MAX, |mb| mb << 20)
+ 3377:         });
+ 3378:         let find = |a: u64| {
+ 3379:             let s = crate::shadow::find(a, 1)?;
+ 3380:             // SAFETY: a live buffer.
+ 3381:             let flags = unsafe { s.buffer.GetDesc() }.Flags;
+ 3382:             if flags.0 & UNORDERED == 0 {
+ 3383:                 once!("a root UAV of a buffer whose host copy shaders cannot write");
+ 3384:                 return None;
+ 3385:             }
+ 3386:             Some(s)
+ 3387:         };
+ 3388:         let pipeline = self.pipeline;
+ 3389:         let ready = |a: u64, s: &std::sync::Arc<crate::shadow::Shadow>| {
+ 3390:             let len = s.left(a).min(limit);
+ 3391:             s.refresh_wide(list, a, len);
+ 3392:             if writes {
+ 3393:                 s.shader_writes(list, a, len, pipeline);
+ 3394:             }
+ 3395:         };
+ 3396:         if !crate::pipeline::host::bounded_root_srvs() {
+ 3397:             let Some((a, s)) = address.and_then(|a| Some((a, find(a)?))) else {
+ 3398:                 once!("a root UAV with nothing to bind: the draw is dropped");
+ 3399:                 return false;
+ 3400:             };
+ 3401:             ready(a, &s);
+ 3402:             // From the 16 bytes below: the shader adds the rest.
+ 3403:             // SAFETY: a live buffer.
+ 3404:             let base = unsafe { s.buffer.GetGPUVirtualAddress() };
+ 3405:             let gpu = base + ((s.gpu(a) - base) & !15);
+ 3406:             // (The address is in a live buffer.)
+ 3407:             self.root_arg(&list.list, compute, param, crate::root_args::Kind::Uav, gpu);
+ 3408:             return true;
+ 3409:         }
+ 3410:         let heap = match self.heaps[0] {
+ 3411:             0 => None,
+ 3412:             h => Some(crate::descriptor::heap(h as This)),
+ 3413:         };
+ 3414:         let Some((heap, host)) = heap.and_then(|h| Some((h, h.host()?))) else {
+ 3415:             once!("a root UAV without a bound view heap: the draw is dropped");
+ 3416:             return false;
+ 3417:         };
+ 3418:         let key = (std::ptr::from_ref(heap) as usize, address.unwrap_or(0));
+ 3419:         let index = if let Some(&(index, ref shadow)) = self.root_uav_slots.get(&key) {
+ 3420:             if let Some((a, s)) = address.zip(shadow.as_ref()) {
+ 3421:                 ready(a, s);
+ 3422:             }
+ 3423:             index
+ 3424:         } else {
+ 3425:             let shadow = address.and_then(|a| find(a).map(|s| (a, s)));
+ 3426:             let Some(index) = host.dynamic(1).or_else(|| unparked_room(key.0, host, 1)).or_else(|| {
+ 3427:                 crate::host::settle_for_fence();
+ 3428:                 host.dynamic(1)
+ 3429:             }) else {
+ 3430:                 return false;
+ 3431:             };
+ 3432:             self.dynamic.push((key.0, host.id(), index, 1));
+ 3433:             if let Some((a, s)) = &shadow {
+ 3434:                 // SAFETY: a live buffer.
+ 3435:                 let base = unsafe { s.buffer.GetGPUVirtualAddress() };
+ 3436:                 let offset = s.gpu(*a) - base;
+ 3437:                 // Raw views start on 16 bytes: from the 16 bytes
+ 3438:                 // below, and the shader adds the rest to its offsets
+ 3439:                 // (`darner_shader::emit::USER_VIEW_BIAS`). (An address
+ 3440:                 // not on 16 bytes got a null view at first: the
+ 3441:                 // builder's counters are at such addresses.)
+ 3442:                 let bias = offset & 15;
+ 3443:                 host.raw_uav_at(index, &s.buffer, offset - bias, s.left(*a).min(limit) + bias);
+ 3444:                 ready(*a, s);
+ 3445:             } else {
+ 3446:                 host.null_raw_uav_at(index);
+ 3447:             }
+ 3448:             self.root_uav_slots
+ 3449:                 .insert(key, (index, shadow.map(|(_, s)| s)));
+ 3450:             index
+ 3451:         };
+ 3452:         let handle = host.gpu_handle(index);
+ 3453:         // (The slot is in the bound view heap.)
+ 3454:         self.root_arg(&list.list, compute, param, crate::root_args::Kind::Table, handle.ptr);
+ 3455:         true
+ 3456:     }
+ 3457:
+ 3458:     /// Binds a root SRV as a one-view table
+ 3459:     /// ([`crate::pipeline::host::bounded_root_srvs`]): a raw view of the
+ 3460:     /// title buffer's host copy from `address` to the copy's end, or a null
+ 3461:     /// view (no address, no host copy, or an address not on 16 bytes). One
+ 3462:     /// dynamic slot per address per list, given back with the list's
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:3523-3641 ---
+ 3523:                     }
+ 3524:                     self.refresh_tail(list, s, *a);
+ 3525:                 }
+ 3526:                 None => host.null_raw_at(index),
+ 3527:             }
+ 3528:             self.root_srv_slots
+ 3529:                 .insert(key, (index, shadow.map(|(_, s)| s)));
+ 3530:             index
+ 3531:         };
+ 3532:         let handle = host.gpu_handle(index);
+ 3533:         // (The slot is in the bound view heap.)
+ 3534:         self.root_arg(&list.list, compute, param, crate::root_args::Kind::Table, handle.ptr);
+ 3535:         true
+ 3536:     }
+ 3537:
+ 3538:     /// [`root_view`], or what it gave for the same view earlier in the list
+ 3539:     /// when nothing it looks at has moved since (`root_views`). Draws mostly
+ 3540:     /// bind the root views the draw before bound.
+ 3541:     fn root_view(&mut self, list: &HostList, address: u64, srv: bool) -> Option<u64> {
+ 3542:         static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+ 3543:         if !*ON.get_or_init(|| crate::switch::on("DARNER_ROOT_SAME")) {
+ 3544:             return root_view(list, address, srv);
+ 3545:         }
+ 3546:         let key = (address, u64::from(srv));
+ 3547:         let at = (list.epoch(), crate::shadow::changes());
+ 3548:         if let Some(&(epoch, changes, gpu, _len)) = self.root_views.get(&key)
+ 3549:             && (epoch, changes) == at
+ 3550:         {
+ 3551:             #[cfg(feature = "diagnostics")]
+ 3552:             {
+ 3553:                 crate::copystat::add(crate::copystat::C::RootSameHit, 1);
+ 3554:                 crate::book::root(gpu, _len);
+ 3555:             }
+ 3556:             return Some(gpu);
+ 3557:         }
+ 3558:         #[cfg(feature = "diagnostics")]
+ 3559:         crate::copystat::add(crate::copystat::C::RootSameMiss, 1);
+ 3560:         let (gpu, len) = root_view_len(list, address, srv)?;
+ 3561:         if let Some(len) = len {
+ 3562:             self.root_views.insert(key, (at.0, at.1, gpu, len));
+ 3563:         }
+ 3564:         Some(gpu)
+ 3565:     }
+ 3566:
+ 3567:     /// Brings a host copy up to date from `address` to its end for a root
+ 3568:     /// SRV table, less what an earlier tail of the list since its last
+ 3569:     /// title write already asked for (`root_tails`). With
+ 3570:     /// `DARNER_ROOT_TAILS` unset every one is asked in full, as before.
+ 3571:     fn refresh_tail(&mut self, list: &HostList, s: &std::sync::Arc<crate::shadow::Shadow>, address: u64) {
+ 3572:         static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+ 3573:         let left = s.left(address);
+ 3574:         if !*ON.get_or_init(|| crate::switch::on("DARNER_ROOT_TAILS")) {
+ 3575:             s.refresh_wide(list, address, left);
+ 3576:             return;
+ 3577:         }
+ 3578:         let epoch = list.epoch();
+ 3579:         let low = match self.root_tails.get(&(std::sync::Arc::as_ptr(s) as usize)) {
+ 3580:             Some(&(e, low)) if e == epoch => low,
+ 3581:             _ => u64::MAX,
+ 3582:         };
+ 3583:         let len = left.min(low.saturating_sub(address));
+ 3584:         #[cfg(feature = "diagnostics")]
+ 3585:         crate::copystat::add(crate::copystat::C::RootTailAsked, left);
+ 3586:         #[cfg(feature = "diagnostics")]
+ 3587:         crate::copystat::add(crate::copystat::C::RootTailCovered, left - len);
+ 3588:         if len > 0 {
+ 3589:             s.refresh_wide(list, address, len);
+ 3590:             self.root_tails.insert(std::sync::Arc::as_ptr(s) as usize, (epoch, address));
+ 3591:         }
+ 3592:     }
+ 3593:
+ 3594:     /// For a shader that picks buffers from the view heap by an index it
+ 3595:     /// computes (SM 6.6 dynamic resources): the GPU address of the heap's
+ 3596:     /// table of element strides, with every buffer view of the heap given
+ 3597:     /// its host slot and its memory brought up to date when `list` is
+ 3598:     /// submitted. Tables tell us which views a draw reads; nothing tells
+ 3599:     /// us which of the heap's a computed index names, so all of them are
+ 3600:     /// made ready, once per list.
+ 3601:     /// shortcut: the buffers are read, not written: what such a shader
+ 3602:     /// writes through a picked unordered access view stays in the host
+ 3603:     /// copy. A list refreshes them where it first runs such a shader;
+ 3604:     /// title writes recorded later in the same list are not seen.
+ 3605:     fn heap_buffers(&self, list: &HostList) -> Option<u64> {
+ 3606:         let heap = self
+ 3607:             .heaps
+ 3608:             .iter()
+ 3609:             .filter(|&&h| h != 0)
+ 3610:             .map(|&h| crate::descriptor::heap(h as This))
+ 3611:             .find(|h| !h.samplers())?;
+ 3612:         let host = heap.host()?;
+ 3613:         let gpu = host.strides_gpu()?;
+ 3614:         // `DARNER_KEEP_SHOWN=3`: texture slots written since the frame's
+ 3615:         // pass get theirs now, before this draw reads them
+ 3616:         // (`HostHeap::hurry_pass`).
+ 3617:         if let Some(_pass) = host.hurry_pass(crate::frame::current()) {
+ 3618:             let _ = self.heap_textures(list, heap, host, None);
+ 3619:         }
+ 3620:         // Stride buffers have aligned GPU addresses. Tag the list key so it
+ 3621:         // is distinct from aligned guest resource pointers.
+ 3622:         if !list.first_use(gpu as usize | 1) {
+ 3623:             return Some(gpu);
+ 3624:         }
+ 3625:         // The list may outlive the title's heap object, which owns the table.
+ 3626:         if let Some(buffer) = host.strides_buffer() {
+ 3627:             list.keep(buffer);
+ 3628:         }
+ 3629:         // The pass itself once per frame: per list it ran up to 51 times a
+ 3630:         // frame over 81,000 views and 4,100 host copies, 18 s of every
+ 3631:         // frame (2026-11-24, run 11).
+ 3632:         // shortcut: what the title writes into such buffers between lists
+ 3633:         // of one frame is seen a frame late.
+ 3634:         let frame = crate::frame::current();
+ 3635:         if host.buffer_frame.swap(frame, Ordering::Relaxed) == frame {
+ 3636:             return Some(gpu);
+ 3637:         }
+ 3638:         let started = std::time::Instant::now();
+ 3639:         let mut stage = crate::timeline::span("the heap pass: begun, or done here");
+ 3640:         if crate::host::aside::on() {
+ 3641:             let at = std::ptr::from_ref(heap) as usize;
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\draw.rs:8800-8918 ---
+ 8800:         shared.added(6, a, 7, 400, 4);
+ 8801:         assert_eq!(shared.found(7, b, 7), None);
+ 8802:         assert_eq!(shared.dropped(1, 7, 400, true), Some(4));
+ 8803:         assert_eq!(shared.parked, 0);
+ 8804:     }
+ 8805:
+ 8806:     #[test]
+ 8807:     fn direct_mesh_grid_limits() {
+ 8808:         use super::direct_mesh_grid;
+ 8809:         assert_eq!(direct_mesh_grid([2047, 2049, 1]), Some(([2047, 2049, 1], 4_194_303)));
+ 8810:         assert_eq!(direct_mesh_grid([2048, 2048, 1]), None);
+ 8811:         assert_eq!(direct_mesh_grid([u32::MAX; 3]), None);
+ 8812:         assert_eq!(direct_mesh_grid([65_536, 1, 1]), Some(([65_535, 1, 1], 65_535)));
+ 8813:         assert_eq!(direct_mesh_grid([4, 0, 2]), Some(([4, 0, 2], 0)));
+ 8814:         assert_eq!(direct_mesh_grid([4, 3, 0]), Some(([4, 3, 0], 0)));
+ 8815:     }
+ 8816:
+ 8817:     #[test]
+ 8818:     fn view_address_snapshot_resolves_each_descriptor_once() {
+ 8819:         use super::{RootType, USER_VIEW_ADDRESS, UserData, snapshot_view_addresses};
+ 8820:         let word = |index, slot, dword, kind| UserData { index, slot, dword, root: RootType::Other(kind) };
+ 8821:         let data = [
+ 8822:             word(0, 1, 4, USER_VIEW_ADDRESS + 1),
+ 8823:             word(1, 1, 8, USER_VIEW_ADDRESS),
+ 8824:             word(2, 1, 4, USER_VIEW_ADDRESS),
+ 8825:             word(3, 2, 4, USER_VIEW_ADDRESS + 1),
+ 8826:             word(4, 3, 4, USER_VIEW_ADDRESS + 4),
+ 8827:         ];
+ 8828:         let mut seen = Vec::new();
+ 8829:         let addresses = snapshot_view_addresses(&data, |slot, dword| {
+ 8830:             seen.push((slot, dword));
+ 8831:             (seen.len() as u64) << 32 | u64::from(dword)
+ 8832:         });
+ 8833:         assert_eq!(seen, [(1, 4), (1, 8), (2, 4)]);
+ 8834:         assert_eq!(&*addresses, &[(seen[0], 0x1_0000_0004), (seen[1], 0x2_0000_0008), (seen[2], 0x3_0000_0004)]); 8835:     }
+ 8836:
+ 8837:     #[test]
+ 8838:     fn a_frames_pass_runs_share_the_texspk_cap() {
+ 8839:         use super::pass_span_left;
+ 8840:         use std::time::Duration;
+ 8841:         let ms = Duration::from_millis;
+ 8842:         // The first run of a frame: the run's own time, or the cap if less.
+ 8843:         assert_eq!(pass_span_left(ms(16), 8, 0), ms(8));
+ 8844:         assert_eq!(pass_span_left(ms(4), 8, 0), ms(4));
+ 8845:         // Later runs: what the frame has left.
+ 8846:         assert_eq!(pass_span_left(ms(16), 8, 5_000_000), ms(3));
+ 8847:         // Spent: nothing (the run stops at its first slot).
+ 8848:         assert_eq!(pass_span_left(ms(16), 8, 9_000_000), Duration::ZERO);
+ 8849:     }
+ 8850:
+ 8851:     #[test]
+ 8852:     fn texspk_cap_scales_with_vram_and_catchup() {
+ 8853:         use super::texspk_cap_ms;
+ 8854:         const GIB: u64 = 1 << 30;
+ 8855:         // 12 GiB baseline keeps 8 ms when calm and scales to 24 ms on catchup.
+ 8856:         assert_eq!(texspk_cap_ms(8, Some(12 * GIB), true, false, false), 8);
+ 8857:         assert_eq!(texspk_cap_ms(8, Some(12 * GIB), true, false, true), 24);
+ 8858:         // >12 GiB (e.g. 16 GiB RTX 5080) with room doubles calm cap to 16 ms, 24 ms on catchup.
+ 8859:         assert_eq!(texspk_cap_ms(8, Some(16 * GIB), true, false, false), 16);
+ 8860:         assert_eq!(texspk_cap_ms(8, Some(16 * GIB), true, false, true), 24);
+ 8861:         // Full card or host-RAM pressure never expands the cap.
+ 8862:         assert_eq!(texspk_cap_ms(8, Some(16 * GIB), false, false, true), 8);
+ 8863:         assert_eq!(texspk_cap_ms(8, Some(16 * GIB), true, true, true), 8);
+ 8864:         // Clamped at 1000 ms.
+ 8865:         assert_eq!(texspk_cap_ms(600, Some(16 * GIB), true, false, true), 1000);
+ 8866:     }
+ 8867:
+ 8868:     #[test]
+ 8869:     fn staging_budget_scales_with_vram_budget() {
+ 8870:         const GIB: u64 = 1 << 30;
+ 8871:         const MIB: u64 = 1 << 20;
+ 8872:         assert_eq!(staging_budget_per_frame(None), 192 * MIB);
+ 8873:         assert_eq!(staging_budget_per_frame(Some(4 * GIB)), 96 * MIB);
+ 8874:         assert_eq!(staging_budget_per_frame(Some(6 * GIB)), 96 * MIB);
+ 8875:         assert_eq!(staging_budget_per_frame(Some(8 * GIB)), 192 * MIB);
+ 8876:         assert_eq!(staging_budget_per_frame(Some(12 * GIB)), 192 * MIB);
+ 8877:         assert_eq!(staging_budget_per_frame(Some(13 * GIB)), 256 * MIB);
+ 8878:         assert_eq!(staging_budget_per_frame(Some(14 * GIB)), 256 * MIB);
+ 8879:         assert_eq!(staging_budget_per_frame(Some(16 * GIB)), 256 * MIB);
+ 8880:         assert_eq!(staging_budget_per_frame(Some(20 * GIB)), 384 * MIB);
+ 8881:         assert_eq!(staging_budget_per_frame(Some(24 * GIB)), 384 * MIB);
+ 8882:         assert_eq!(staging_budget_per_frame(Some(32 * GIB)), 384 * MIB);
+ 8883:     }
+ 8884:
+ 8885:     /// The bake's decoration records: the range at byte 0x78 of its
+ 8886:     /// constants, only a plausible one.
+ 8887:     #[test]
+ 8888:     fn a_bakes_record_range_is_read_at_0x78() {
+ 8889:         use super::bake_record_range;
+ 8890:         let mut constants = vec![0u32; 0x80 / 4];
+ 8891:         assert_eq!(bake_record_range(&constants), None);
+ 8892:         constants[0x78 / 4] = 3;
+ 8893:         constants[0x7c / 4] = 7;
+ 8894:         assert_eq!(bake_record_range(&constants), Some((3, 7)));
+ 8895:         // Empty, reversed, implausibly long, or not there.
+ 8896:         constants[0x7c / 4] = 3;
+ 8897:         assert_eq!(bake_record_range(&constants), None);
+ 8898:         constants[0x7c / 4] = 2;
+ 8899:         assert_eq!(bake_record_range(&constants), None);
+ 8900:         constants[0x7c / 4] = 3 + 257;
+ 8901:         assert_eq!(bake_record_range(&constants), None);
+ 8902:         constants[0x7c / 4] = 3 + 256;
+ 8903:         assert_eq!(bake_record_range(&constants), Some((3, 259)));
+ 8904:         assert_eq!(bake_record_range(&constants[..0x78 / 4 + 1]), None);
+ 8905:     }
+ 8906:
+ 8907:     /// Slot numbers among a bake's words: each once in the order they come,
+ 8908:     /// not 0, only those that hold a texture view, at most 1,024.
+ 8909:     #[test]
+ 8910:     fn bake_candidates_are_texture_slots_once() {
+ 8911:         use super::bake_candidates;
+ 8912:         let words = vec![12, 0, 9, 12, 0x3f80_0000, 5, 9, 7];
+ 8913:         assert_eq!(bake_candidates(words, |w| w < 1000 && w != 7), vec![12, 9, 5]);
+ 8914:         let many: Vec<u32> = (1..3000).rev().collect();
+ 8915:         let got = bake_candidates(many, |_| true);
+ 8916:         assert_eq!(got.len(), 1024);
+ 8917:         assert_eq!(got.first(), Some(&2999));
+ 8918:         assert!(bake_candidates(vec![0, 0], |_| true).is_empty());
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\gpudetile.rs:438-556 ---
+  438:             record(&self.list);
+  439:             self.submitted += 1;
+  440:             // SAFETY: our list, queue and fence; the allocator is reset
+  441:             // only after the card finished.
+  442:             unsafe {
+  443:                 self.list.Close().unwrap();
+  444:                 let run: ID3D12CommandList = windows::core::Interface::cast(&self.list).unwrap();
+  445:                 self.queue.ExecuteCommandLists(&[Some(run)]);
+  446:                 self.queue.Signal(&self.fence, self.submitted).unwrap();
+  447:                 self.fence.SetEventOnCompletion(self.submitted, self.event).unwrap();
+  448:                 assert_eq!(WaitForSingleObject(self.event, 60_000), WAIT_OBJECT_0, "the software adapter did not finish");
+  449:                 let removed = self.device.GetDeviceRemovedReason();
+  450:                 assert!(removed.is_ok(), "device lost: {removed:?}");
+  451:                 self.allocator.Reset().unwrap();
+  452:                 self.list.Reset(&self.allocator, None).unwrap();
+  453:             }
+  454:         }
+  455:
+  456:         fn buffer(&self, kind: D3D12_HEAP_TYPE, flags: D3D12_RESOURCE_FLAGS, state: D3D12_RESOURCE_STATES, bytes: u64) -> ID3D12Resource {
+  457:             let heap = D3D12_HEAP_PROPERTIES { Type: kind, ..Default::default() };
+  458:             let desc = D3D12_RESOURCE_DESC {
+  459:                 Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+  460:                 Width: bytes.max(1),
+  461:                 Height: 1,
+  462:                 DepthOrArraySize: 1,
+  463:                 MipLevels: 1,
+  464:                 SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+  465:                 Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+  466:                 Flags: flags,
+  467:                 ..Default::default()
+  468:             };
+  469:             let mut out: Option<ID3D12Resource> = None;
+  470:             // SAFETY: plain buffer creation.
+  471:             unsafe { self.device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out).unwrap() };
+  472:             out.unwrap()
+  473:         }
+  474:     }
+  475:
+  476:     fn map(buffer: &ID3D12Resource) -> *mut u8 {
+  477:         let mut data = std::ptr::null_mut();
+  478:         // SAFETY: a CPU-visible buffer of our own.
+  479:         unsafe { buffer.Map(0, None, Some(&mut data)).unwrap() };
+  480:         data.cast()
+  481:     }
+  482:
+  483:     /// A texture case: console description and the host's.
+  484:     struct Case {
+  485:         dimension: Dimension,
+  486:         width: u32,
+  487:         height: u32,
+  488:         depth: u32,
+  489:         mips: u32,
+  490:         format: DXGI_FORMAT,
+  491:         swizzle: Swizzle,
+  492:     }
+  493:
+  494:     /// The bytes the CPU detile and the card detile leave in a buffer laid
+  495:     /// out as the host texture's subresources, for `case`, from the same
+  496:     /// pseudo-random tiled bytes; `held` as the mask of held levels (the
+  497:     /// CPU's zeros for the others, as `Staging::detile` writes them).
+  498:     fn both(rig: &mut Rig, d: &Detiler, case: &Case, held: u32) -> bool {
+  499:         let texture = Texture::new(&TextureDesc {
+  500:             dimension: case.dimension,
+  501:             width: case.width,
+  502:             height: case.height,
+  503:             depth_or_array: case.depth,
+  504:             mips: case.mips,
+  505:             format: case.format.0 as u32,
+  506:             samples: 1,
+  507:             swizzle: case.swizzle,
+  508:         })
+  509:         .unwrap();
+  510:         let layout = texture.planes[0].layout.clone();
+  511:         let three_d = case.dimension == Dimension::Tex3d;
+  512:         let host_desc = D3D12_RESOURCE_DESC {
+  513:             Dimension: if three_d { D3D12_RESOURCE_DIMENSION_TEXTURE3D } else { D3D12_RESOURCE_DIMENSION_TEXTURE2D },
+  514:             Width: u64::from(case.width),
+  515:             Height: case.height,
+  516:             DepthOrArraySize: case.depth as u16,
+  517:             MipLevels: case.mips as u16,
+  518:             Format: case.format,
+  519:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+  520:             ..Default::default()
+  521:         };
+  522:         let count = if three_d { case.mips } else { case.mips * case.depth };
+  523:         let mut footprints = vec![D3D12_PLACED_SUBRESOURCE_FOOTPRINT::default(); count as usize];
+  524:         let mut rows = vec![0u32; count as usize];
+  525:         let mut total = 0u64;
+  526:         // SAFETY: outputs for `count` subresources.
+  527:         unsafe {
+  528:             rig.device.GetCopyableFootprints(&host_desc, 0, count, 0, Some(footprints.as_mut_ptr()), Some(rows.as_mut_ptr()), None, Some(&mut total));
+  529:         }
+  530:         // The title's bytes.
+  531:         let mut seed = 0x9E37_79B9_7F4A_7C15u64 ^ u64::from(case.width * 31 + case.height);
+  532:         let tiled: Vec<u8> = (0..layout.size)
+  533:             .map(|_| {
+  534:                 seed ^= seed << 13;
+  535:                 seed ^= seed >> 7;
+  536:                 seed ^= seed << 17;
+  537:                 (seed >> 24) as u8
+  538:             })
+  539:             .collect();
+  540:         // The CPU's way, as `Staging::detile`.
+  541:         // (A last row's padding lies past `total`: room for the CPU's fills.)
+  542:         let mut cpu = vec![0xA5u8; total as usize + 4096];
+  543:         for (i, (footprint, &r)) in footprints.iter().zip(&rows).enumerate() {
+  544:             let (mip, slice) = (i as u32 % case.mips, i as u32 / case.mips);
+  545:             let f = footprint.Footprint;
+  546:             let pitch = f.RowPitch as usize;
+  547:             let len = pitch * r as usize * f.Depth as usize;
+  548:             let linear = &mut cpu[footprint.Offset as usize..][..len];
+  549:             if mip < 32 && held & (1 << mip) == 0 {
+  550:                 linear.fill(0);
+  551:                 continue;
+  552:             }
+  553:             layout.detile(&tiled, mip, slice, linear, pitch, pitch * r as usize).unwrap();
+  554:         }
+  555:         // The card's way.
+  556:         let raw = raw_layout(&layout);
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs:1039-1157 ---
+ 1039: }
+ 1040:
+ 1041: /// A resource barrier as titles pass it: type, flags, then a resource and
+ 1042: /// either a subresource and two states (transition) or a second resource
+ 1043: /// (aliasing). The same layout as the host's.
+ 1044: #[repr(C)]
+ 1045: #[derive(Clone, Copy)]
+ 1046: pub(crate) struct Barrier {
+ 1047:     kind: u32,
+ 1048:     flags: u32,
+ 1049:     first: This,
+ 1050:     second: u64,
+ 1051:     last: u64,
+ 1052: }
+ 1053:
+ 1054: /// The barrier on host resources, or `None` if it names a resource the host
+ 1055: /// GPU does not have (buffers so far).
+ 1056: #[cfg(windows)]
+ 1057: fn host_barrier(list: &crate::host::HostList, b: &Barrier) -> Option<Barrier> {
+ 1058:     use windows::core::Interface;
+ 1059:     let host = |r: This| crate::resource::host_resource(r).map(|h| h.as_raw().cast_const().cast());
+ 1060:     match b.kind {
+ 1061:         0 => {
+ 1062:             // A split barrier's first half: its second half transitions.
+ 1063:             const BEGIN_ONLY: u32 = 1;
+ 1064:             if b.flags & BEGIN_ONLY != 0 {
+ 1065:                 return None;
+ 1066:             }
+ 1067:             // shortcut: whole resources, from the state the list tracked
+ 1068:             // (`HostList::transition`); subresources are not told apart.
+ 1069:             let wanted = crate::host::texture_state(b.last as u32);
+ 1070:             // (A state change: for aliased textures, no texel read or
+ 1071:             // written by it, `crate::alias_rt::Via`.)
+ 1072:             let (texture, before) =
+ 1073:                 crate::alias_rt::via(crate::alias_rt::Via::Barrier, || list.transition(b.first, wanted))?;
+ 1074:             Some(Barrier {
+ 1075:                 kind: 0,
+ 1076:                 flags: 0,
+ 1077:                 first: texture.as_raw().cast_const().cast(),
+ 1078:                 second: 0xffff_ffff | (u64::from(before) << 32),
+ 1079:                 last: u64::from(crate::host::legal_state(texture, wanted)),
+ 1080:             })
+ 1081:         }
+ 1082:         1 => Some(Barrier {
+ 1083:             first: if b.first.is_null() {
+ 1084:                 b.first
+ 1085:             } else {
+ 1086:                 host(b.first)?
+ 1087:             },
+ 1088:             second: if b.second == 0 {
+ 1089:                 0
+ 1090:             } else {
+ 1091:                 host(b.second as This)? as u64
+ 1092:             },
+ 1093:             ..*b
+ 1094:         }),
+ 1095:         2 => Some(Barrier {
+ 1096:             first: if b.first.is_null() {
+ 1097:                 b.first
+ 1098:             } else {
+ 1099:                 // A depth texture's unordered access is its colour twin's
+ 1100:                 // (the host gives the depth texture none): the barrier is
+ 1101:                 // on the texture shaders write.
+ 1102:                 match crate::resource::twin_resource(b.first) {
+ 1103:                     Some(twin) => twin.as_raw().cast_const().cast(),
+ 1104:                     None => host(b.first)?,
+ 1105:                 }
+ 1106:             },
+ 1107:             ..*b
+ 1108:         }),
+ 1109:         _ => None,
+ 1110:     }
+ 1111: }
+ 1112:
+ 1113: /// An unordered access barrier on every resource: earlier shader writes
+ 1114: /// finish before later work reads or writes.
+ 1115: const UAV_BARRIER: Barrier = Barrier {
+ 1116:     kind: 2,
+ 1117:     flags: 0,
+ 1118:     first: std::ptr::null(),
+ 1119:     second: 0,
+ 1120:     last: 0,
+ 1121: };
+ 1122:
+ 1123: /// Whether a full wait recorded now in the title list `this` has anything
+ 1124: /// to wait for (`crate::draw::State::wait_needed`).
+ 1125: #[cfg(windows)]
+ 1126: fn wait_needed(this: This) -> bool {
+ 1127:     let mut needed = true;
+ 1128:     with_state(this, |list, state| needed = state.wait_needed(list));
+ 1129:     needed
+ 1130: }
+ 1131:
+ 1132: /// `DARNER_BARRIER_STATS`: the title's wait for shader writes just recorded on `this`
+ 1133: /// (`global`: for every resource).
+ 1134: #[cfg(windows)]
+ 1135: fn title_wait(this: This, global: bool) {
+ 1136:     if crate::barstat::on() {
+ 1137:         with_state(this, |_, state| state.bar.wait(global));
+ 1138:     }
+ 1139: }
+ 1140:
+ 1141: /// `DARNER_WAIT_SHARE=1`: a full wait of the title is left out when the
+ 1142: /// call recorded before it on the same host list was a full wait too, with
+ 1143: /// only bindings since (pipeline, tables, views, constants, fixed function
+ 1144: /// state): no shader ran that a second wait could order. Only in lists whose
+ 1145: /// calls are written down ([`thin`]), where every call between the two is
+ 1146: /// seen ([`thin::binds_only`]).
+ 1147: fn wait_share() -> bool {
+ 1148:     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+ 1149:     *ON.get_or_init(|| std::env::var("DARNER_WAIT_SHARE").as_deref() == Ok("1"))
+ 1150: }
+ 1151:
+ 1152: thread_local! {
+ 1153:     /// While a written-down list is made ([`thin`]) with `wait_share`: the
+ 1154:     /// host list whose last recorded call was a full wait, 0 if the last
+ 1155:     /// was other work. `None` otherwise.
+ 1156:     static QUIET: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
+ 1157: }
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs:3812-3930 ---
+ 3812:     }
+ 3813: }
+ 3814:
+ 3815: fn global_barrier_needs_host(sync_before: u32, sync_after: u32, access_before: u32, access_after: u32) -> bool {
+ 3816:     const NO_ACCESS: u32 = 0x8000_0000;
+ 3817:     // Any write access: RTV, UAV, DSV_WRITE, STREAM_OUT, COPY_DEST, RESOLVE_DEST, RT_AS_WRITE.
+ 3818:     const WRITE_ACCESS: u32 = 0x8 | 0x10 | 0x20 | 0x100 | 0x400 | 0x1000 | 0x8000;
+ 3819:     if sync_before == 0 || sync_after == 0 {
+ 3820:         return false;
+ 3821:     }
+ 3822:     // Keep COMMON (0), NO_ACCESS execution/flush barriers, and any RAW/WAR/WAW write access.
+ 3823:     access_before == 0
+ 3824:         || access_after == 0
+ 3825:         || access_before == NO_ACCESS
+ 3826:         || access_after == NO_ACCESS
+ 3827:         || ((access_before | access_after) & WRITE_ACCESS) != 0
+ 3828: }
+ 3829:
+ 3830: fn buffer_barrier_needs_host(sync_before: u32, sync_after: u32, access_before: u32, access_after: u32) -> bool {
+ 3831:     const NO_ACCESS: u32 = 0x8000_0000;
+ 3832:     // Buffer write accesses: UAV, STREAM_OUT, COPY_DEST, RT_AS_WRITE.
+ 3833:     const WRITE_ACCESS: u32 = 0x10 | 0x100 | 0x400 | 0x8000;
+ 3834:     if sync_before == 0 || sync_after == 0 {
+ 3835:         return false;
+ 3836:     }
+ 3837:     // Keep COMMON (0), NO_ACCESS execution/flush barriers, and any RAW/WAR/WAW write access.
+ 3838:     access_before == 0
+ 3839:         || access_after == 0
+ 3840:         || access_before == NO_ACCESS
+ 3841:         || access_after == NO_ACCESS
+ 3842:         || ((access_before | access_after) & WRITE_ACCESS) != 0
+ 3843: }
+ 3844:
+ 3845: #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ 3846: enum TextureBarrierKind {
+ 3847:     Skip,
+ 3848:     UavOnly,
+ 3849:     ScopedGlobal,
+ 3850: }
+ 3851:
+ 3852: fn classify_texture_barrier(
+ 3853:     sync_before: u32,
+ 3854:     sync_after: u32,
+ 3855:     access_before: u32,
+ 3856:     access_after: u32,
+ 3857: ) -> TextureBarrierKind {
+ 3858:     const NO_ACCESS: u32 = 0x8000_0000;
+ 3859:     const UAV_ACCESS: u32 = 0x10;
+ 3860:     // Non-UAV texture writes: RTV, DSV_WRITE, COPY_DEST, RESOLVE_DEST.
+ 3861:     const NON_UAV_WRITE: u32 = 0x8 | 0x20 | 0x400 | 0x1000;
+ 3862:     if sync_before == 0 || sync_after == 0 {
+ 3863:         return TextureBarrierKind::Skip;
+ 3864:     }
+ 3865:     if access_before == NO_ACCESS
+ 3866:         || access_after == NO_ACCESS
+ 3867:         || access_before == 0
+ 3868:         || access_after == 0
+ 3869:         || ((access_before | access_after) & NON_UAV_WRITE) != 0
+ 3870:     {
+ 3871:         return TextureBarrierKind::ScopedGlobal;
+ 3872:     }
+ 3873:     if access_before == UAV_ACCESS && access_after == UAV_ACCESS {
+ 3874:         return TextureBarrierKind::UavOnly;
+ 3875:     }
+ 3876:     if ((access_before | access_after) & UAV_ACCESS) != 0 {
+ 3877:         // UAV <-> SRV / other read accesses need a full stage/cache barrier,
+ 3878:         // not a legacy UAV-only barrier (especially for bindless SRV reads).
+ 3879:         return TextureBarrierKind::ScopedGlobal;
+ 3880:     }
+ 3881:     TextureBarrierKind::Skip
+ 3882: }
+ 3883:
+ 3884: fn push_scoped_global(out: &mut Vec<CompactBarrier>, sync_before: u32, sync_after: u32) {
+ 3885:     let sb = safe_sync(sync_before);
+ 3886:     let sa = safe_sync(sync_after);
+ 3887:     if !out.iter().any(|c| c.kind == 0 && c.sync_before == sb && c.sync_after == sa) {
+ 3888:         out.push(CompactBarrier {
+ 3889:             kind: 0,
+ 3890:             sync_before: sb,
+ 3891:             sync_after: sa,
+ 3892:             _pad: 0,
+ 3893:             resource: std::ptr::null(),
+ 3894:         });
+ 3895:     }
+ 3896: }
+ 3897:
+ 3898: /// Classifies an enhanced `Barrier()` call while the title's `groups` pointer
+ 3899: /// is live on the calling thread, returning compact records for replay or
+ 3900: /// indicating that the call can be skipped or needs a global fallback.
+ 3901: pub(crate) fn pack_barrier_groups(count: u32, groups: *const u8) -> PackedGroups {
+ 3902:     if count == 0 {
+ 3903:         return PackedGroups::Skip;
+ 3904:     }
+ 3905:     if groups.is_null() || count > 256 {
+ 3906:         return PackedGroups::Global;
+ 3907:     }
+ 3908:     let mut out = Vec::new();
+ 3909:     let group_ptr = groups.cast::<TitleBarrierGroup>();
+ 3910:     for g in 0..count as usize {
+ 3911:         // SAFETY: title passed `count` barrier groups (`count <= 256`, non-null).
+ 3912:         let group = unsafe { group_ptr.add(g).read_unaligned() };
+ 3913:         if group.num == 0 {
+ 3914:             continue;
+ 3915:         }
+ 3916:         if group.ptr.is_null() || group.num > 4096 {
+ 3917:             return PackedGroups::Global;
+ 3918:         }
+ 3919:         match group.kind {
+ 3920:             0 => {
+ 3921:                 let p = group.ptr.cast::<TitleGlobalBarrier>();
+ 3922:                 for i in 0..group.num as usize {
+ 3923:                     // SAFETY: title passed `group.num` global barriers (`<= 4096`, non-null).
+ 3924:                     let b = unsafe { p.add(i).read_unaligned() };
+ 3925:                     if global_barrier_needs_host(b.sync_before, b.sync_after, b.access_before, b.access_after) {
+ 3926:                         push_scoped_global(&mut out, b.sync_before, b.sync_after);
+ 3927:                     }
+ 3928:                 }
+ 3929:             }
+ 3930:             1 => {
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs:5296-5414 ---
+ 5296:     #[test]
+ 5297:     fn clear_state_has_the_same_slot_in_both_layouts() {
+ 5298:         assert_eq!(newer_slot(11), 11);
+ 5299:         for table in [&LIST_FUNCTIONS, &NEWER_LIST_FUNCTIONS] {
+ 5300:             assert_eq!(table.0[0x58 / 8], clear_state as *const ());
+ 5301:         }
+ 5302:         #[cfg(windows)]
+ 5303:         for table in [&THIN_FUNCTIONS, &NEWER_THIN_FUNCTIONS] {
+ 5304:             assert_eq!(table.0[0x58 / 8], thin::clear_state as *const ());
+ 5305:         }
+ 5306:     }
+ 5307: }
+ 5308:
+ 5309: #[cfg(all(test, windows))]
+ 5310: mod bar_scratch_tests {
+ 5311:     use super::bar_scratch::{self, BarScratch};
+ 5312:     use windows::Win32::Graphics::Direct3D12::*;
+ 5313:
+ 5314:     fn buffer_barrier() -> D3D12_BUFFER_BARRIER {
+ 5315:         D3D12_BUFFER_BARRIER {
+ 5316:             SyncBefore: D3D12_BARRIER_SYNC_ALL,
+ 5317:             SyncAfter: D3D12_BARRIER_SYNC_ALL,
+ 5318:             AccessBefore: D3D12_BARRIER_ACCESS_COMMON,
+ 5319:             AccessAfter: D3D12_BARRIER_ACCESS_COMMON,
+ 5320:             pResource: std::mem::ManuallyDrop::new(None),
+ 5321:             Offset: 0,
+ 5322:             Size: u64::MAX,
+ 5323:         }
+ 5324:     }
+ 5325:
+ 5326:     /// The vectors are emptied, their capacity is kept, and a barrier's resource
+ 5327:     /// is dropped once: no leak, no second drop.
+ 5328:     #[test]
+ 5329:     fn the_scratch_is_emptied_and_keeps_its_capacity() {
+ 5330:         let mut s = BarScratch::default();
+ 5331:         s.buffers.push(buffer_barrier());
+ 5332:         s.globals.push(D3D12_GLOBAL_BARRIER::default());
+ 5333:         let cap = s.buffers.capacity();
+ 5334:         s.clear();
+ 5335:         assert!(s.buffers.is_empty() && s.globals.is_empty() && s.kept.is_empty());
+ 5336:         assert_eq!(s.buffers.capacity(), cap);
+ 5337:         s.buffers.push(buffer_barrier());
+ 5338:         s.clear();
+ 5339:         assert!(s.buffers.is_empty());
+ 5340:     }
+ 5341:
+ 5342:     /// A panic in the caller leaves the scratch empty and reusable: the guard
+ 5343:     /// drops what the vectors hold on the way out.
+ 5344:     #[test]
+ 5345:     fn a_panic_empties_the_scratch_too() {
+ 5346:         let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+ 5347:             let mut g = bar_scratch::take();
+ 5348:             g.buffers.push(buffer_barrier());
+ 5349:             g.globals.push(D3D12_GLOBAL_BARRIER::default());
+ 5350:             panic!("a barrier that failed");
+ 5351:         }));
+ 5352:         let mut g = bar_scratch::take();
+ 5353:         assert!(g.buffers.is_empty() && g.globals.is_empty() && g.uavs.is_empty());
+ 5354:         g.buffers.push(buffer_barrier());
+ 5355:         g.clear();
+ 5356:     }
+ 5357: }
+ 5358:
+ 5359: /// Copies into placed twins of another block-format family (#452): D3D12
+ 5360: /// refuses them as the title records them, and [`twin_plan`] and
+ 5361: /// [`twin_record`] take them through a buffer (or retag the title's buffer).
+ 5362: /// Recorded on the card `DARNER_ADAPTER` names.
+ 5363: #[cfg(all(test, windows))]
+ 5364: mod twin_family_tests {
+ 5365:     use super::{TwinPlan, twin_plan, twin_record};
+ 5366:     use windows::Win32::Foundation::{CloseHandle, WAIT_OBJECT_0};
+ 5367:     use windows::Win32::Graphics::Direct3D::D3D_FEATURE_LEVEL_12_0;
+ 5368:     use windows::Win32::Graphics::Direct3D12::*;
+ 5369:     use windows::Win32::Graphics::Dxgi::Common::*;
+ 5370:     use windows::Win32::System::Threading::{CreateEventW, WaitForSingleObject};
+ 5371:     use windows::core::Interface;
+ 5372:
+ 5373:     /// The title's texture (BC3_UNORM_SRGB, 1024x1024, 11 levels) and the
+ 5374:     /// twin it copies levels 2.. into (256x256, BC7_UNORM_SRGB; seen with 7
+ 5375:     /// levels, here all 9 down to 1x1).
+ 5376:     const SOURCE_FORMAT: DXGI_FORMAT = DXGI_FORMAT_BC3_UNORM_SRGB;
+ 5377:     const TWIN_FORMAT: DXGI_FORMAT = DXGI_FORMAT_BC7_UNORM_SRGB;
+ 5378:     const FIRST: u32 = 2;
+ 5379:     const LEVELS: u32 = 9;
+ 5380:
+ 5381:     fn device() -> Option<ID3D12Device> {
+ 5382:         let (adapter, name, _) = darner_shader::emit::host::hardware_adapter()?;
+ 5383:         let mut device: Option<ID3D12Device> = None;
+ 5384:         // SAFETY: plain hardware device creation.
+ 5385:         unsafe { D3D12CreateDevice(&adapter, D3D_FEATURE_LEVEL_12_0, &mut device) }.ok()?;
+ 5386:         eprintln!("twin family copies on {name}");
+ 5387:         device
+ 5388:     }
+ 5389:
+ 5390:     fn texture(device: &ID3D12Device, side: u64, levels: u16, format: DXGI_FORMAT) -> ID3D12Resource {
+ 5391:         let desc = D3D12_RESOURCE_DESC {
+ 5392:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 5393:             Width: side,
+ 5394:             Height: side as u32,
+ 5395:             DepthOrArraySize: 1,
+ 5396:             MipLevels: levels,
+ 5397:             Format: format,
+ 5398:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 5399:             ..Default::default()
+ 5400:         };
+ 5401:         let heap = D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() };
+ 5402:         let mut out: Option<ID3D12Resource> = None;
+ 5403:         // SAFETY: plain texture creation.
+ 5404:         unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, D3D12_RESOURCE_STATE_COMMON, None, &mut out) }
+ 5405:             .unwrap();
+ 5406:         out.unwrap()
+ 5407:     }
+ 5408:
+ 5409:     fn buffer(device: &ID3D12Device, kind: D3D12_HEAP_TYPE, state: D3D12_RESOURCE_STATES, bytes: u64) -> ID3D12Resource {
+ 5410:         let desc = D3D12_RESOURCE_DESC {
+ 5411:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 5412:             Width: bytes,
+ 5413:             Height: 1,
+ 5414:             DepthOrArraySize: 1,
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\list.rs:5391-5509 ---
+ 5391:         let desc = D3D12_RESOURCE_DESC {
+ 5392:             Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+ 5393:             Width: side,
+ 5394:             Height: side as u32,
+ 5395:             DepthOrArraySize: 1,
+ 5396:             MipLevels: levels,
+ 5397:             Format: format,
+ 5398:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 5399:             ..Default::default()
+ 5400:         };
+ 5401:         let heap = D3D12_HEAP_PROPERTIES { Type: D3D12_HEAP_TYPE_DEFAULT, ..Default::default() };
+ 5402:         let mut out: Option<ID3D12Resource> = None;
+ 5403:         // SAFETY: plain texture creation.
+ 5404:         unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, D3D12_RESOURCE_STATE_COMMON, None, &mut out) }
+ 5405:             .unwrap();
+ 5406:         out.unwrap()
+ 5407:     }
+ 5408:
+ 5409:     fn buffer(device: &ID3D12Device, kind: D3D12_HEAP_TYPE, state: D3D12_RESOURCE_STATES, bytes: u64) -> ID3D12Resource {
+ 5410:         let desc = D3D12_RESOURCE_DESC {
+ 5411:             Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+ 5412:             Width: bytes,
+ 5413:             Height: 1,
+ 5414:             DepthOrArraySize: 1,
+ 5415:             MipLevels: 1,
+ 5416:             SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+ 5417:             Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+ 5418:             ..Default::default()
+ 5419:         };
+ 5420:         let heap = D3D12_HEAP_PROPERTIES { Type: kind, ..Default::default() };
+ 5421:         let mut out: Option<ID3D12Resource> = None;
+ 5422:         // SAFETY: plain buffer creation.
+ 5423:         unsafe { device.CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out) }.unwrap();
+ 5424:         out.unwrap()
+ 5425:     }
+ 5426:
+ 5427:     fn index(resource: &ID3D12Resource, subresource: u32) -> D3D12_TEXTURE_COPY_LOCATION {
+ 5428:         D3D12_TEXTURE_COPY_LOCATION {
+ 5429:             // SAFETY: a borrowed pointer the location never releases.
+ 5430:             pResource: unsafe { std::mem::transmute_copy(resource) },
+ 5431:             Type: D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX,
+ 5432:             Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { SubresourceIndex: subresource },
+ 5433:         }
+ 5434:     }
+ 5435:
+ 5436:     fn footprint(resource: &ID3D12Resource, part: D3D12_PLACED_SUBRESOURCE_FOOTPRINT, format: DXGI_FORMAT) -> D3D12_TEXTURE_COPY_LOCATION {
+ 5437:         let mut part = part;
+ 5438:         part.Footprint.Format = format;
+ 5439:         D3D12_TEXTURE_COPY_LOCATION {
+ 5440:             // SAFETY: as in `index`.
+ 5441:             pResource: unsafe { std::mem::transmute_copy(resource) },
+ 5442:             Type: D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT,
+ 5443:             Anonymous: D3D12_TEXTURE_COPY_LOCATION_0 { PlacedFootprint: part },
+ 5444:         }
+ 5445:     }
+ 5446:
+ 5447:     /// `count` levels from `first` of `of` as a buffer lays them out, and the
+ 5448:     /// bytes in all.
+ 5449:     fn parts(device: &ID3D12Device, of: &ID3D12Resource, first: u32, count: u32) -> (Vec<D3D12_PLACED_SUBRESOURCE_FOOTPRINT>, u64) {
+ 5450:         let mut rows = vec![D3D12_PLACED_SUBRESOURCE_FOOTPRINT::default(); count as usize];
+ 5451:         let mut bytes = 0;
+ 5452:         // SAFETY: plain query; `rows` holds `count` layouts.
+ 5453:         unsafe {
+ 5454:             let desc = of.GetDesc();
+ 5455:             device.GetCopyableFootprints(&desc, first, count, 0, Some(rows.as_mut_ptr()), None, None, Some(&mut bytes));
+ 5456:         }
+ 5457:         (rows, bytes)
+ 5458:     }
+ 5459:
+ 5460:     /// Records `record` on a list of its own and closes it: what Close says.
+ 5461:     fn close(device: &ID3D12Device, record: impl FnOnce(&ID3D12GraphicsCommandList)) -> windows::core::Result<()> {
+ 5462:         // SAFETY: a fresh allocator and list of our own.
+ 5463:         unsafe {
+ 5464:             let allocator: ID3D12CommandAllocator = device.CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT).unwrap();
+ 5465:             let list: ID3D12GraphicsCommandList = device.CreateCommandList(0, D3D12_COMMAND_LIST_TYPE_DIRECT, &allocator, None).unwrap();
+ 5466:             record(&list);
+ 5467:             list.Close()
+ 5468:         }
+ 5469:     }
+ 5470:
+ 5471:     /// The bytes of each 4x4 block row of `part` in `bytes` (row padding left out).
+ 5472:     fn block_rows(bytes: &[u8], part: &D3D12_PLACED_SUBRESOURCE_FOOTPRINT) -> Vec<Vec<u8>> {
+ 5473:         let f = part.Footprint;
+ 5474:         let row = (f.Width.div_ceil(4) * 16) as usize;
+ 5475:         (0..f.Height.div_ceil(4) as usize)
+ 5476:             .map(|r| {
+ 5477:                 let start = part.Offset as usize + r * f.RowPitch as usize;
+ 5478:                 bytes[start..start + row].to_vec()
+ 5479:             })
+ 5480:             .collect()
+ 5481:     }
+ 5482:
+ 5483:     /// What D3D12 does with the title's copy as it is: refused across
+ 5484:     /// families, allowed within one (the rule `twin_plan` follows).
+ 5485:     #[test]
+ 5486:     fn a_copy_between_bc_families_fails_close() {
+ 5487:         let Some(device) = device() else { return };
+ 5488:         let source = texture(&device, 1024, 11, SOURCE_FORMAT);
+ 5489:         let copy = |twin: &ID3D12Resource| {
+ 5490:             close(&device, |list| {
+ 5491:                 for level in 0..LEVELS {
+ 5492:                     // SAFETY: live textures; whole subresources of the same size.
+ 5493:                     unsafe { list.CopyTextureRegion(&index(twin, level), 0, 0, 0, &index(&source, level + FIRST), None) };
+ 5494:                 }
+ 5495:             })
+ 5496:         };
+ 5497:         let across = copy(&texture(&device, 256, LEVELS as u16, TWIN_FORMAT));
+ 5498:         let within = copy(&texture(&device, 256, LEVELS as u16, SOURCE_FORMAT));
+ 5499:         eprintln!("BC3 -> BC7: {across:?}; BC3 -> BC3: {within:?}");
+ 5500:         assert_eq!(across.map_err(|e| e.code().0 as u32), Err(0x8007_0057), "D3D12 refuses a copy between format families");
+ 5501:         assert!(within.is_ok(), "a copy within one family closes");
+ 5502:     }
+ 5503:
+ 5504:     /// Pairs D3D12 copies as they are, which `twin_plan` must leave so: a raw
+ 5505:     /// 16-byte footprint into a BC twin (allowed: one texel per 4x4 block; a
+ 5506:     /// retag to the twin's format would read 1 block where 16 are), and
+ 5507:     /// depth with stencil (two planes) beside a colour format of its size.
+ 5508:     #[test]
+ 5509:     fn twin_plan_keeps_the_title_copy_where_d3d12_allows_it() {
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\tiles.rs:935-1053 ---
+  935:                 self.fence.SetEventOnCompletion(self.submitted, self.event).unwrap();
+  936:                 // Never without end: a step is a few copies of a few
+  937:                 // megabytes. On the card the limit stays under Windows' own
+  938:                 // two seconds; the software adapter, which compiles its
+  939:                 // shader on first use and resets nothing, gets longer.
+  940:                 let limit = if self.card { 1500 } else { 20_000 };
+  941:                 let waited = WaitForSingleObject(self.event, limit);
+  942:                 self.check("a submission");
+  943:                 assert!(
+  944:                     waited == WAIT_OBJECT_0,
+  945:                     "{}: a submission did not finish within {limit} ms; stopped before another is sent",
+  946:                     self.step
+  947:                 );
+  948:                 self.allocator.Reset().unwrap();
+  949:                 self.list.Reset(&self.allocator, None).unwrap();
+  950:             }
+  951:         }
+  952:
+  953:         fn buffer(&self, kind: D3D12_HEAP_TYPE, flags: D3D12_RESOURCE_FLAGS, state: D3D12_RESOURCE_STATES, bytes: u64) -> ID3D12Resource {
+  954:             let heap = D3D12_HEAP_PROPERTIES {
+  955:                 Type: kind,
+  956:                 ..Default::default()
+  957:             };
+  958:             let desc = D3D12_RESOURCE_DESC {
+  959:                 Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+  960:                 Width: bytes,
+  961:                 Height: 1,
+  962:                 DepthOrArraySize: 1,
+  963:                 MipLevels: 1,
+  964:                 SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+  965:                 Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+  966:                 Flags: flags,
+  967:                 ..Default::default()
+  968:             };
+  969:             let mut out: Option<ID3D12Resource> = None;
+  970:             // SAFETY: plain buffer creation.
+  971:             unsafe {
+  972:                 self.device
+  973:                     .CreateCommittedResource(&heap, D3D12_HEAP_FLAG_NONE, &desc, state, None, &mut out)
+  974:                     .unwrap();
+  975:             }
+  976:             out.unwrap()
+  977:         }
+  978:
+  979:         /// A square texture description of `side` texels and `levels`
+  980:         /// levels; `reserved`: in the layout a texture without memory of
+  981:         /// its own must have.
+  982:         fn desc(format: DXGI_FORMAT, side: u32, levels: u16, reserved: bool) -> D3D12_RESOURCE_DESC {
+  983:             D3D12_RESOURCE_DESC {
+  984:                 Dimension: D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+  985:                 Width: u64::from(side),
+  986:                 Height: side,
+  987:                 DepthOrArraySize: 1,
+  988:                 MipLevels: levels,
+  989:                 Format: format,
+  990:                 SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+  991:                 Layout: if reserved { D3D12_TEXTURE_LAYOUT_64KB_UNDEFINED_SWIZZLE } else { D3D12_TEXTURE_LAYOUT_UNKNOWN },
+  992:                 ..Default::default()
+  993:             }
+  994:         }
+  995:
+  996:         /// A texture without memory, in the state copies into it need, and
+  997:         /// how the card cuts it.
+  998:         fn reserved(&self, desc: &D3D12_RESOURCE_DESC) -> (ID3D12Resource, Tiled) {
+  999:             let mut made: Option<ID3D12Resource> = None;
+ 1000:             // SAFETY: plain creation; a texture that is no target has no clear value.
+ 1001:             let asked = unsafe {
+ 1002:                 self.device
+ 1003:                     .CreateReservedResource(desc, D3D12_RESOURCE_STATE_COPY_DEST, None, &mut made)
+ 1004:             };
+ 1005:             // The layer's reason first, if it refused.
+ 1006:             self.check("a texture without memory made");
+ 1007:             asked.expect("a reserved texture");
+ 1008:             let texture = made.expect("a reserved texture");
+ 1009:             let tiled = Tiled::make(&self.device, &texture, u32::from(desc.MipLevels)).expect("the card says how it cuts the texture");
+ 1010:             (texture, tiled)
+ 1011:         }
+ 1012:
+ 1013:         fn footprints(&self, desc: &D3D12_RESOURCE_DESC) -> Laid {
+ 1014:             let levels = usize::from(desc.MipLevels);
+ 1015:             let mut footprints = vec![D3D12_PLACED_SUBRESOURCE_FOOTPRINT::default(); levels];
+ 1016:             let mut rows = vec![0u32; levels];
+ 1017:             let mut wide = vec![0u64; levels];
+ 1018:             let mut total = 0u64;
+ 1019:             // SAFETY: outputs for `levels` subresources.
+ 1020:             unsafe {
+ 1021:                 self.device.GetCopyableFootprints(
+ 1022:                     desc,
+ 1023:                     0,
+ 1024:                     levels as u32,
+ 1025:                     0,
+ 1026:                     Some(footprints.as_mut_ptr()),
+ 1027:                     Some(rows.as_mut_ptr()),
+ 1028:                     Some(wide.as_mut_ptr()),
+ 1029:                     Some(&mut total),
+ 1030:                 );
+ 1031:             }
+ 1032:             Laid {
+ 1033:                 footprints,
+ 1034:                 rows,
+ 1035:                 wide,
+ 1036:                 total,
+ 1037:             }
+ 1038:         }
+ 1039:
+ 1040:         /// An upload buffer of `total` bytes in which the bytes of each
+ 1041:         /// level are `byte(level)`.
+ 1042:         fn filled(&self, layout: &Laid, byte: impl Fn(usize) -> u8) -> ID3D12Resource {
+ 1043:             let (footprints, rows) = (&layout.footprints, &layout.rows);
+ 1044:             let upload = self.buffer(D3D12_HEAP_TYPE_UPLOAD, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_GENERIC_READ, layout.total);
+ 1045:             // SAFETY: the buffer is `total` bytes; each level's rows lie inside it.
+ 1046:             unsafe {
+ 1047:                 let mut data = std::ptr::null_mut();
+ 1048:                 upload.Map(0, None, Some(&mut data)).unwrap();
+ 1049:                 for (level, f) in footprints.iter().enumerate() {
+ 1050:                     let len = rows[level] as usize * f.Footprint.RowPitch as usize;
+ 1051:                     std::slice::from_raw_parts_mut(data.cast::<u8>().add(f.Offset as usize), len).fill(byte(level));
+ 1052:                 }
+ 1053:                 upload.Unmap(0, None);
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\descriptor\host.rs:7118-7236 ---
+ 7118: }
+ 7119:
+ 7120: /// A view of the host structure at `host_va`.
+ 7121: fn tlas_srv(host_va: u64) -> D3D12_SHADER_RESOURCE_VIEW_DESC {
+ 7122:     D3D12_SHADER_RESOURCE_VIEW_DESC {
+ 7123:         Format: DXGI_FORMAT_UNKNOWN,
+ 7124:         ViewDimension: D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE,
+ 7125:         Shader4ComponentMapping: D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING,
+ 7126:         Anonymous: D3D12_SHADER_RESOURCE_VIEW_DESC_0 {
+ 7127:             RaytracingAccelerationStructure: D3D12_RAYTRACING_ACCELERATION_STRUCTURE_SRV {
+ 7128:                 Location: host_va,
+ 7129:             },
+ 7130:         },
+ 7131:     }
+ 7132: }
+ 7133:
+ 7134: /// The guest address where a constant buffer or buffer view starts,
+ 7135: /// or the location stored in a ray-tracing acceleration-structure SRV.
+ 7136: pub(crate) fn view_address(view: &View) -> Option<u64> {
+ 7137:     const STRUCTURE: u32 = D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE.0 as u32;
+ 7138:     let words = match view {
+ 7139:         View::Constant(address, _) => return Some(*address),
+ 7140:         View::Shader(_, Some(desc)) if desc[1] == STRUCTURE => &desc[..],
+ 7141:         View::Placed(false, _, desc) if desc[1] == STRUCTURE => &desc[..10],
+ 7142:         View::Shader(_, Some(desc)) | View::Unordered(_, _, Some(desc)) if desc[1] != 1 => return None,
+ 7143:         _ => return buffer_range(view).map(|range| range.0),
+ 7144:     };
+ 7145:     let address = u64::from(words[4]) | u64::from(words[5]) << 32;
+ 7146:     (address != 0).then_some(address)
+ 7147: }
+ 7148:
+ 7149: pub(super) fn placed_shape_address_code(unordered: bool, resource: &[u32; 14], rest: &[u32; 14]) -> u64 {
+ 7150:     const STRUCTURE: u32 = D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE.0 as u32;
+ 7151:     if !unordered && rest[1] == STRUCTURE {
+ 7152:         return super::SHAPE_ADDR_FALLBACK;
+ 7153:     }
+ 7154:     if resource[0] != 1 {
+ 7155:         return super::SHAPE_ADDR_NONE;
+ 7156:     }
+ 7157:     let words: &[u32; 10] = match rest[..10].try_into() {
+ 7158:         Ok(w) => w,
+ 7159:         Err(_) => return super::SHAPE_ADDR_NONE,
+ 7160:     };
+ 7161:     let offset = if unordered {
+ 7162:         unordered_range(0, words).map(|(off, _)| off)
+ 7163:     } else {
+ 7164:         let desc = srv_desc(words);
+ 7165:         let element = element_size(&desc);
+ 7166:         // SAFETY: a buffer view's union member.
+ 7167:         let buffer = unsafe { desc.Anonymous.Buffer };
+ 7168:         buffer.FirstElement.checked_mul(element)
+ 7169:     };
+ 7170:     match offset {
+ 7171:         None => super::SHAPE_ADDR_NONE,
+ 7172:         Some(off) if off < (1u64 << 62) => (off << 2) | 3,
+ 7173:         Some(_) => super::SHAPE_ADDR_FALLBACK,
+ 7174:     }
+ 7175: }
+ 7176:
+ 7177: /// The title memory the host slot of buffer view `view` is made on
+ 7178: /// (address, bytes): the whole buffer the view is of, which is what
+ 7179: /// [`make`] finds the host copy by. [`buffer_range`] is the part of it the
+ 7180: /// view reads.
+ 7181: pub(crate) fn buffer_extent(view: &View) -> Option<(u64, u64)> {
+ 7182:     match view {
+ 7183:         View::Shader(r, Some(_)) | View::Unordered(r, _, Some(_)) => {
+ 7184:             let (data, len) = crate::resource::buffer_bytes(*r as crate::object::This)?;
+ 7185:             Some((data as u64, len))
+ 7186:         }
+ 7187:         View::Placed(_, resource, desc) if resource[0] == 1 => Some((
+ 7188:             u64::from(desc[10]) | u64::from(desc[11]) << 32,
+ 7189:             u64::from(resource[4]) | u64::from(resource[5]) << 32,
+ 7190:         )),
+ 7191:         _ => None,
+ 7192:     }
+ 7193: }
+ 7194:
+ 7195: /// Whether a buffer view is brought up to date in the host copy its slot
+ 7196: /// shows ([`buffer_copy`]). On by default; `DARNER_VIEW_EXTENT=0` looks the
+ 7197: /// copy up by the view's range alone, as before.
+ 7198: fn view_extent() -> bool {
+ 7199:     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+ 7200:     *ON.get_or_init(|| std::env::var_os("DARNER_VIEW_EXTENT").is_none_or(|v| v != "0"))
+ 7201: }
+ 7202:
+ 7203: /// Whether what a batch of dynamic slots keeps is taken out of them without
+ 7204: /// the heap's dynamic-slot lock held ([`HostHeap::release_batch`];
+ 7205: /// `DARNER_KEPT_APART=0`: under it, as before). The thread that gives slots
+ 7206: /// back held the lock while it went through every slot of a list's tables,
+ 7207: /// and the threads translating lists waited for it at each table they made:
+ 7208: /// 13,500 tables a frame waited 17 to 20 ms between them (all threads), with
+ 7209: /// nine tenths of their time in [`HostHeap::dynamic`] spent on the lock.
+ 7210: fn kept_apart() -> bool {
+ 7211:     crate::toggled!("DARNER_KEPT_APART")
+ 7212: }
+ 7213:
+ 7214: /// The host copy buffer view `view` reads, and the title range (address,
+ 7215: /// bytes) it reads there; `None` for other views and empty ranges.
+ 7216: ///
+ 7217: /// The copy is the one the view's slot shows: [`make`] finds it by the
+ 7218: /// whole buffer the view is of ([`buffer_extent`]). Looked up by the range
+ 7219: /// the view reads, as it was, the copy is another one wherever the two
+ 7220: /// lookups differ: for memory outside buffer objects, a view of a part of a
+ 7221: /// buffer that crosses a window line (the buffer's window is two cells, the
+ 7222: /// part's one), and for buffer objects, a part that also lies in a smaller
+ 7223: /// buffer object. The slot then showed a copy nothing brought up to date,
+ 7224: /// and what shaders wrote through it was looked for in the other copy.
+ 7225: pub(crate) fn buffer_copy(view: &View) -> Option<(std::sync::Arc<crate::shadow::Shadow>, u64, u64)> {
+ 7226:     let (address, len) = buffer_range(view)?;
+ 7227:     if len == 0 {
+ 7228:         return None;
+ 7229:     }
+ 7230:     if view_extent()
+ 7231:         && let Some((base, width)) = buffer_extent(view)
+ 7232:         // (The console is lax: a view may begin past its buffer's end.)
+ 7233:         && address >= base
+ 7234:         && address - base < width.max(1)
+ 7235:         && let Some(shadow) = crate::shadow::find(base, width)
+ 7236:     {
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\host\flicker.rs:552-670 ---
+  552:             list.SetComputeRootSignature(&self.root);
+  553:             list.SetPipelineState(&self.pso);
+  554:             let linear = u32::from(format == DXGI_FORMAT_R16G16B16A16_FLOAT);
+  555:             let constants = [size.0, size.1, linear, 0];
+  556:             list.SetComputeRoot32BitConstants(0, 4, constants.as_ptr().cast(), 0);
+  557:             list.SetComputeRootDescriptorTable(1, gpu);
+  558:             list.SetComputeRootUnorderedAccessView(2, out.GetGPUVirtualAddress());
+  559:             list.Dispatch(6, 27, 1);
+  560:             crate::barstat::rb(list, &[
+  561:                 transition(out, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE),
+  562:                 transition(source, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_COPY_DEST),
+  563:             ]);
+  564:             list.CopyBufferRegion(readback, 0, out, 0, BYTES as u64);
+  565:             crate::barstat::rb(list, &[transition(out, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_COMMON)]);
+  566:         }
+  567:     }
+  568: }
+  569:
+  570: fn buffer(device: &ID3D12Device, kind: D3D12_HEAP_TYPE, flags: D3D12_RESOURCE_FLAGS, state: D3D12_RESOURCE_STATES) -> Option<ID3D12Resource> {
+  571:     let mut made: Option<ID3D12Resource> = None;
+  572:     // SAFETY: plain creation.
+  573:     unsafe {
+  574:         device
+  575:             .CreateCommittedResource(
+  576:                 &D3D12_HEAP_PROPERTIES { Type: kind, ..Default::default() },
+  577:                 D3D12_HEAP_FLAG_NONE,
+  578:                 &D3D12_RESOURCE_DESC {
+  579:                     Dimension: D3D12_RESOURCE_DIMENSION_BUFFER,
+  580:                     Width: BYTES as u64,
+  581:                     Height: 1,
+  582:                     DepthOrArraySize: 1,
+  583:                     MipLevels: 1,
+  584:                     SampleDesc: DXGI_SAMPLE_DESC { Count: 1, Quality: 0 },
+  585:                     Layout: D3D12_TEXTURE_LAYOUT_ROW_MAJOR,
+  586:                     Flags: flags,
+  587:                     ..Default::default()
+  588:                 },
+  589:                 state,
+  590:                 None,
+  591:                 &mut made,
+  592:             )
+  593:             .ok()?;
+  594:     }
+  595:     if let Some(made) = &made {
+  596:         crate::cardledger::made(device, made, crate::cardledger::Kind::OtherLocal);
+  597:     }
+  598:     made
+  599: }
+  600:
+  601: /// The pass's output, on the card (`COMMON`).
+  602: pub(crate) fn out_buffer(device: &ID3D12Device) -> Option<ID3D12Resource> {
+  603:     buffer(device, D3D12_HEAP_TYPE_DEFAULT, D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COMMON)
+  604: }
+  605:
+  606: /// Where it is copied for the PC to read (`COPY_DEST`).
+  607: pub(crate) fn readback_buffer(device: &ID3D12Device) -> Option<ID3D12Resource> {
+  608:     buffer(device, D3D12_HEAP_TYPE_READBACK, D3D12_RESOURCE_FLAG_NONE, D3D12_RESOURCE_STATE_COPY_DEST)
+  609: }
+  610:
+  611: /// The bytes a finished copy left in `readback`.
+  612: pub(crate) fn read(readback: &ID3D12Resource) -> Option<Vec<u8>> {
+  613:     let mut data = std::ptr::null_mut();
+  614:     // SAFETY: the copy into it has finished; the mapping spans BYTES.
+  615:     unsafe {
+  616:         readback.Map(0, Some(&D3D12_RANGE { Begin: 0, End: BYTES }), Some(&mut data)).ok()?;
+  617:         let bytes = std::slice::from_raw_parts(data.cast::<u8>(), BYTES).to_vec();
+  618:         readback.Unmap(0, Some(&D3D12_RANGE::default()));
+  619:         Some(bytes)
+  620:     }
+  621: }
+  622:
+  623: struct Slot {
+  624:     out: ID3D12Resource,
+  625:     readback: ID3D12Resource,
+  626:     /// The present it holds: its submission (`u64::MAX` until sent), title
+  627:     /// frame, number and time.
+  628:     pending: Option<(u64, u64, u64, f64)>,
+  629: }
+  630:
+  631: /// The present path's side: the pass, the ring, the way to the worker.
+  632: pub(crate) struct Detector {
+  633:     pass: Option<Pass>,
+  634:     /// The pass was asked for (made or not: it is not tried again).
+  635:     tried: bool,
+  636:     ring: Vec<Slot>,
+  637:     seq: u64,
+  638:     start: Instant,
+  639:     worker: mpsc::SyncSender<Frame>,
+  640: }
+  641:
+  642: // SAFETY: free-threaded D3D12 objects; used under the presenter's lock.
+  643: unsafe impl Send for Detector {}
+  644:
+  645: impl Detector {
+  646:     /// With `DARNER_FLICKER_DETECT=1`: the detector, its worker started.
+  647:     pub(crate) fn asked() -> Option<Self> {
+  648:         if !crate::asked_for!("DARNER_FLICKER_DETECT") {
+  649:             return None;
+  650:         }
+  651:         let (worker, frames) = mpsc::sync_channel(64);
+  652:         std::thread::Builder::new()
+  653:             .name("darner-flicker".into())
+  654:             .spawn(move || work(frames))
+  655:             .inspect_err(|error| tracing::warn!(%error, "flicker: no worker thread"))
+  656:             .ok()?;
+  657:         Some(Self { pass: None, tried: false, ring: Vec::new(), seq: 0, start: Instant::now(), worker })
+  658:     }
+  659:
+  660:     /// Hands the worker what has come back, in order.
+  661:     fn harvest(&mut self, host: &super::Host) {
+  662:         loop {
+  663:             let Some(i) = (0..self.ring.len())
+  664:                 .filter(|&i| self.ring[i].pending.is_some())
+  665:                 .min_by_key(|&i| self.ring[i].pending.map(|p| p.2))
+  666:             else {
+  667:                 return;
+  668:             };
+  669:             let Some((flown, frame, seq, at)) = self.ring[i].pending else { return };
+  670:             if flown == u64::MAX || !host.fence_reached(flown) {
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\host\place.rs:176-294 ---
+  176:     *ENHANCED.get_or_init(|| {
+  177:         let mut o = D3D12_FEATURE_DATA_D3D12_OPTIONS12::default();
+  178:         // SAFETY: a feature structure of its size.
+  179:         let known = unsafe {
+  180:             host.device.CheckFeatureSupport(
+  181:                 D3D12_FEATURE_D3D12_OPTIONS12,
+  182:                 (&raw mut o).cast(),
+  183:                 size_of::<D3D12_FEATURE_DATA_D3D12_OPTIONS12>() as u32,
+  184:             )
+  185:         };
+  186:         known.is_ok() && o.EnhancedBarriersSupported.as_bool()
+  187:     })
+  188: }
+  189:
+  190: /// Emits enhanced buffer barriers scoped only to `barriers`.
+  191: ///
+  192: /// # Safety
+  193: /// `list` is open; every resource inside `barriers` is live for the list's run.
+  194: unsafe fn buffer_barriers(list: &HostList, barriers: &[D3D12_BUFFER_BARRIER]) -> bool {
+  195:     let Some(list7) = list.list7() else {
+  196:         return false;
+  197:     };
+  198:     let group = [D3D12_BARRIER_GROUP {
+  199:         Type: D3D12_BARRIER_TYPE_BUFFER,
+  200:         NumBarriers: barriers.len() as u32,
+  201:         Anonymous: D3D12_BARRIER_GROUP_0 {
+  202:             pBufferBarriers: barriers.as_ptr(),
+  203:         },
+  204:     }];
+  205:     // SAFETY: caller guarantees open list and live buffer resources.
+  206:     unsafe { list7.Barrier(&group) };
+  207:     NARROW_STATS[0].fetch_add(barriers.len() as u64, Ordering::Relaxed);
+  208:     true
+  209: }
+  210:
+  211: fn buf_barrier(
+  212:     resource: &ID3D12Resource,
+  213:     sync_before: D3D12_BARRIER_SYNC,
+  214:     sync_after: D3D12_BARRIER_SYNC,
+  215:     access_before: D3D12_BARRIER_ACCESS,
+  216:     access_after: D3D12_BARRIER_ACCESS,
+  217: ) -> D3D12_BUFFER_BARRIER {
+  218:     D3D12_BUFFER_BARRIER {
+  219:         SyncBefore: sync_before,
+  220:         SyncAfter: sync_after,
+  221:         AccessBefore: access_before,
+  222:         AccessAfter: access_after,
+  223:         pResource: std::mem::ManuallyDrop::new(Some(resource.clone())),
+  224:         Offset: 0,
+  225:         Size: u64::MAX,
+  226:     }
+  227: }
+  228:
+  229: /// Releases the cloned COM pointers held inside `ManuallyDrop` entries of `barriers`.
+  230: fn drop_buf_barriers(barriers: &mut [D3D12_BUFFER_BARRIER]) {
+  231:     for b in barriers {
+  232:         // SAFETY: each entry was created with `ManuallyDrop::new(Some(resource.clone()))` once.
+  233:         unsafe { std::mem::ManuallyDrop::drop(&mut b.pResource) };
+  234:     }
+  235: }
+  236:
+  237: /// What the CPU does at submission for a copy at its place in a list.
+  238: pub(super) struct Placed {
+  239:     pub(super) dst: usize,
+  240:     pub(super) src: usize,
+  241:     pub(super) len: usize,
+  242:     /// The destination's host copy.
+  243:     pub(super) shadow: std::sync::Arc<Shadow>,
+  244:     /// Upload memory the list copies from, to be given the source's bytes.
+  245:     from: Option<usize>,
+  246: }
+  247:
+  248: impl Placed {
+  249:     /// Whether flights that write `written` are waited for.
+  250:     pub(super) fn waits(&self, written: &[(usize, usize)]) -> Waits {
+  251:         let source = touches(written, self.src, self.src + self.len);
+  252:         if source && self.from.is_some() {
+  253:             return Waits::Yes;
+  254:         }
+  255:         match source || touches(written, self.dst, self.dst + self.len) {
+  256:             true => Waits::ForReaders,
+  257:             false => Waits::No,
+  258:         }
+  259:     }
+  260:
+  261:     /// At submission, in the order of the steps: the list's upload memory
+  262:     /// takes the source's bytes and, if `free` (no flight in the air may write
+  263:     /// source or destination), title memory at the destination does. Gives
+  264:     /// the bytes if it took them (always if `keep`), and whether title memory
+  265:     /// holds them.
+  266:     pub(super) fn prepare(&self, free: bool, keep: bool) -> Option<(Vec<u8>, bool)> {
+  267:         if !free && self.from.is_none() && !keep {
+  268:             return None;
+  269:         }
+  270:         let mut bytes = vec![0u8; self.len];
+  271:         // (What is not there reads as zeros, as any copy's source.)
+  272:         copy_mapped(bytes.as_mut_ptr(), self.src as *const u8, self.len, false);
+  273:         if let Some(to) = self.from {
+  274:             // SAFETY: the list's own upload memory of that many bytes.
+  275:             unsafe { std::ptr::copy_nonoverlapping(bytes.as_ptr(), to as *mut u8, self.len) };
+  276:         }
+  277:         if !free {
+  278:             return Some((bytes, false));
+  279:         }
+  280:         copy_mapped(self.dst as *mut u8, bytes.as_ptr(), self.len, true);
+  281:         crate::watch::wrote(self.dst, self.len);
+  282:         // Title memory that is not all there was left alone.
+  283:         let mut there = vec![0u8; self.len];
+  284:         let held = read_into(self.dst as *const u8, &mut there) && there == bytes;
+  285:         Some((bytes, held))
+  286:     }
+  287: }
+  288:
+  289: /// Whether a copy waits for flights before its submission is prepared: not;
+  290: /// yes, as it takes a source on the CPU that they may write; or only if
+  291: /// another step of the submission reads its destination on the CPU.
+  292: pub(super) enum Waits {
+  293:     No,
+  294:     ForReaders,
+
+--- C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\crates\darner-gpu\src\pipeline\host.rs:1417-1535 ---
+ 1417:             .or_insert_with(|| CachedRootSig {
+ 1418:                 _device: device.clone(),
+ 1419:                 root,
+ 1420:                 blob,
+ 1421:             });
+ 1422:         return Ok((entry.root.clone(), entry.blob.clone()));
+ 1423:     }
+ 1424:     Ok((root, blob))
+ 1425: }
+ 1426:
+ 1427: #[cfg(test)]
+ 1428: mod tests {
+ 1429:     use std::path::{Path, PathBuf};
+ 1430:     use std::sync::atomic::Ordering;
+ 1431:
+ 1432:     use super::*;
+ 1433:
+ 1434:     #[test]
+ 1435:     fn root_view_bias_is_specific_to_the_srv_and_its_title_slot() {
+ 1436:         use darner_shader::emit::USER_VIEW_ADDRESS;
+ 1437:
+ 1438:         let word = |slot, root| UserData { index: 0, slot, root, dword: 0 };
+ 1439:         let bias = RootType::Other(USER_VIEW_BIAS);
+ 1440:         let words = [
+ 1441:             word(2, RootType::Constants),
+ 1442:             word(64, RootType::Other(USER_VIEW_ADDRESS)),
+ 1443:             word(2, bias),
+ 1444:             word(255, bias),
+ 1445:             word(2, bias),
+ 1446:         ];
+ 1447:         for kind in [
+ 1448:             D3D12_ROOT_PARAMETER_TYPE_CBV,
+ 1449:             D3D12_ROOT_PARAMETER_TYPE_SRV,
+ 1450:             D3D12_ROOT_PARAMETER_TYPE_UAV,
+ 1451:         ] {
+ 1452:             for slot in 0..=u8::MAX {
+ 1453:                 let view = RootViewBinding::new(slot, 17, kind, &words);
+ 1454:                 assert_eq!((view.slot, view.param), (slot, 17));
+ 1455:                 let expected = kind == D3D12_ROOT_PARAMETER_TYPE_SRV && matches!(slot, 2 | 255);
+ 1456:                 assert_eq!(view.biased, expected);
+ 1457:             }
+ 1458:         }
+ 1459:         assert!(!RootViewBinding::new(2, 17, D3D12_ROOT_PARAMETER_TYPE_SRV, &[]).biased);
+ 1460:     }
+ 1461:
+ 1462:     /// A triangle mesh shader of our own and a pixel shader for it.
+ 1463:     const MS: &str = "struct V { float4 p : SV_Position; };
+ 1464:         [outputtopology(\"triangle\")] [numthreads(1, 1, 1)]
+ 1465:         void main(out vertices V v[3], out indices uint3 t[1]) {
+ 1466:             SetMeshOutputCounts(3, 1);
+ 1467:             v[0].p = float4(0, 0, 0, 1);
+ 1468:             v[1].p = float4(1, 0, 0, 1);
+ 1469:             v[2].p = float4(0, 1, 0, 1);
+ 1470:             t[0] = uint3(0, 1, 2);
+ 1471:         }";
+ 1472:     const PS: &str = "float4 main() : SV_Target { return 1; }";
+ 1473:
+ 1474:     /// The PC `dxc.exe` (`DARNER_PC_DXC`, else the newest Windows SDK's).
+ 1475:     fn dxc() -> Option<PathBuf> {
+ 1476:         let dxc = match std::env::var_os("DARNER_PC_DXC") {
+ 1477:             Some(p) => PathBuf::from(p),
+ 1478:             None => darner_shader::emit::validator::Validator::default_path()?
+ 1479:                 .with_file_name("dxc.exe"),
+ 1480:         };
+ 1481:         dxc.exists().then_some(dxc)
+ 1482:     }
+ 1483:
+ 1484:     /// The empty graphics root signature. Windows 10's own D3D12 refuses its
+ 1485:     /// directly indexed heap flags (`E_INVALIDARG`) and only darner.exe
+ 1486:     /// loads the Agility SDK, so there the test is skipped.
+ 1487:     fn empty_root(device: &ID3D12Device) -> Option<(ID3D12RootSignature, Arc<[u8]>)> {
+ 1488:         match root_signature(device, &[], &[], false) {
+ 1489:             Ok(r) => Some(r),
+ 1490:             Err(e) if e.code() == windows::Win32::Foundation::E_INVALIDARG => {
+ 1491:                 eprintln!("this D3D12 refuses directly indexed heaps (no Agility SDK); skipped");
+ 1492:                 None
+ 1493:             }
+ 1494:             Err(e) => panic!("{e}"),
+ 1495:         }
+ 1496:     }
+ 1497:
+ 1498:     fn compile(dxc: &Path, dir: &Path, src: &str, profile: &str) -> Vec<u8> {
+ 1499:         let (hlsl, out) = (
+ 1500:             dir.join(format!("{profile}.hlsl")),
+ 1501:             dir.join(format!("{profile}.dxil")),
+ 1502:         );
+ 1503:         std::fs::write(&hlsl, src).unwrap();
+ 1504:         let status = std::process::Command::new(dxc)
+ 1505:             .args(["-nologo", "-T", profile, "-E", "main", "-Fo"])
+ 1506:             .arg(&out)
+ 1507:             .arg(&hlsl)
+ 1508:             .status()
+ 1509:             .unwrap();
+ 1510:         assert!(status.success(), "dxc failed for {profile}");
+ 1511:         std::fs::read(out).unwrap()
+ 1512:     }
+ 1513:
+ 1514:     fn code(bytes: &[u8]) -> D3D12_SHADER_BYTECODE {
+ 1515:         D3D12_SHADER_BYTECODE {
+ 1516:             pShaderBytecode: bytes.as_ptr().cast(),
+ 1517:             BytecodeLength: bytes.len(),
+ 1518:         }
+ 1519:     }
+ 1520:
+ 1521:     /// A mesh pipeline made once is loaded from the library the next time,
+ 1522:     /// not compiled again (a stream without a topology never loads).
+ 1523:     #[test]
+ 1524:     fn a_mesh_pipeline_loads_from_the_library() {
+ 1525:         let Some(host) = host() else {
+ 1526:             return; // no host GPU here
+ 1527:         };
+ 1528:         if !host.mesh_shaders() {
+ 1529:             eprintln!("no host mesh shader support; skipped");
+ 1530:             return;
+ 1531:         }
+ 1532:         let Some(dxc) = dxc() else {
+ 1533:             eprintln!("no PC dxc.exe; skipped");
+ 1534:             return;
+ 1535:         };
+
+========== TITLE BUFFER BARRIER CONVERSION ==========
+
+--- list.rs:1080-1255 ---
+ 1080:             })
+ 1081:         }
+ 1082:         1 => Some(Barrier {
+ 1083:             first: if b.first.is_null() {
+ 1084:                 b.first
+ 1085:             } else {
+ 1086:                 host(b.first)?
+ 1087:             },
+ 1088:             second: if b.second == 0 {
+ 1089:                 0
+ 1090:             } else {
+ 1091:                 host(b.second as This)? as u64
+ 1092:             },
+ 1093:             ..*b
+ 1094:         }),
+ 1095:         2 => Some(Barrier {
+ 1096:             first: if b.first.is_null() {
+ 1097:                 b.first
+ 1098:             } else {
+ 1099:                 // A depth texture's unordered access is its colour twin's
+ 1100:                 // (the host gives the depth texture none): the barrier is
+ 1101:                 // on the texture shaders write.
+ 1102:                 match crate::resource::twin_resource(b.first) {
+ 1103:                     Some(twin) => twin.as_raw().cast_const().cast(),
+ 1104:                     None => host(b.first)?,
+ 1105:                 }
+ 1106:             },
+ 1107:             ..*b
+ 1108:         }),
+ 1109:         _ => None,
+ 1110:     }
+ 1111: }
+ 1112:
+ 1113: /// An unordered access barrier on every resource: earlier shader writes
+ 1114: /// finish before later work reads or writes.
+ 1115: const UAV_BARRIER: Barrier = Barrier {
+ 1116:     kind: 2,
+ 1117:     flags: 0,
+ 1118:     first: std::ptr::null(),
+ 1119:     second: 0,
+ 1120:     last: 0,
+ 1121: };
+ 1122:
+ 1123: /// Whether a full wait recorded now in the title list `this` has anything
+ 1124: /// to wait for (`crate::draw::State::wait_needed`).
+ 1125: #[cfg(windows)]
+ 1126: fn wait_needed(this: This) -> bool {
+ 1127:     let mut needed = true;
+ 1128:     with_state(this, |list, state| needed = state.wait_needed(list));
+ 1129:     needed
+ 1130: }
+ 1131:
+ 1132: /// `DARNER_BARRIER_STATS`: the title's wait for shader writes just recorded on `this`
+ 1133: /// (`global`: for every resource).
+ 1134: #[cfg(windows)]
+ 1135: fn title_wait(this: This, global: bool) {
+ 1136:     if crate::barstat::on() {
+ 1137:         with_state(this, |_, state| state.bar.wait(global));
+ 1138:     }
+ 1139: }
+ 1140:
+ 1141: /// `DARNER_WAIT_SHARE=1`: a full wait of the title is left out when the
+ 1142: /// call recorded before it on the same host list was a full wait too, with
+ 1143: /// only bindings since (pipeline, tables, views, constants, fixed function
+ 1144: /// state): no shader ran that a second wait could order. Only in lists whose
+ 1145: /// calls are written down ([`thin`]), where every call between the two is
+ 1146: /// seen ([`thin::binds_only`]).
+ 1147: fn wait_share() -> bool {
+ 1148:     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+ 1149:     *ON.get_or_init(|| std::env::var("DARNER_WAIT_SHARE").as_deref() == Ok("1"))
+ 1150: }
+ 1151:
+ 1152: thread_local! {
+ 1153:     /// While a written-down list is made ([`thin`]) with `wait_share`: the
+ 1154:     /// host list whose last recorded call was a full wait, 0 if the last
+ 1155:     /// was other work. `None` otherwise.
+ 1156:     static QUIET: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
+ 1157: }
+ 1158:
+ 1159: /// Whether a full wait on `list` can be left out (`wait_share`). If not,
+ 1160: /// the one about to be recorded is noted.
+ 1161: #[cfg(windows)]
+ 1162: fn wait_shared(list: &crate::host::HostList) -> bool {
+ 1163:     use windows::core::Interface;
+ 1164:     let at = list.list.as_raw() as usize;
+ 1165:     match QUIET.get() {
+ 1166:         Some(q) if q == at => {
+ 1167:             #[cfg(feature = "diagnostics")]
+ 1168:             crate::copystat::add(crate::copystat::C::WaitsLeftOut, 1);
+ 1169:             true
+ 1170:         }
+ 1171:         Some(_) => {
+ 1172:             QUIET.set(Some(at));
+ 1173:             false
+ 1174:         }
+ 1175:         None => false,
+ 1176:     }
+ 1177: }
+ 1178:
+ 1179: /// `DARNER_UAV_FOLD=1`: the unordered access barriers of one title call
+ 1180: /// fold into one on every resource when it has one (or names a buffer,
+ 1181: /// [`barrier`]), and none is kept when nothing that writes was recorded in
+ 1182: /// the list since our last full wait (as `DARNER_QUIET_WAITS` for the
+ 1183: /// title's own). Off by default; the census is counted either way.
+ 1184: pub(crate) fn uav_fold() -> bool {
+ 1185:     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+ 1186:     *ON.get_or_init(|| std::env::var("DARNER_UAV_FOLD").as_deref() == Ok("1"))
+ 1187: }
+ 1188:
+ 1189: /// Leaves out the unordered access barriers of `host` that `wrote` (a
+ 1190: /// shader, copy or clear since the last full wait) and `all` (a wait for
+ 1191: /// every resource asked for besides) make needless, keeping the rest in
+ 1192: /// order at the front. How many stay, and whether one on every resource
+ 1193: /// goes after them.
+ 1194: fn fold_uavs(host: &mut [Barrier], wrote: bool, all: bool) -> (usize, bool) {
+ 1195:     let all = wrote && (all || host.iter().any(|b| b.kind == 2 && b.first.is_null()));
+ 1196:     let mut n = 0;
+ 1197:     for i in 0..host.len() {
+ 1198:         if host[i].kind == 2 && (all || !wrote) {
+ 1199:             continue;
+ 1200:         }
+ 1201:         host[n] = host[i];
+ 1202:         n += 1;
+ 1203:     }
+ 1204:     (n, all)
+ 1205: }
+ 1206:
+ 1207: /// The census of [`uav_fold`] for a call's host barriers, with a wait for
+ 1208: /// buffers asked for or not.
+ 1209: #[cfg(feature = "diagnostics")]
+ 1210: fn uav_census(host: &[Barrier], buffers: bool, wrote: bool) {
+ 1211:     use crate::copystat::{C, add};
+ 1212:     let globals = host.iter().filter(|b| b.kind == 2 && b.first.is_null()).count() as u64;
+ 1213:     let named = host.iter().filter(|b| b.kind == 2 && !b.first.is_null()).count() as u64;
+ 1214:     add(C::UavGlobals, globals);
+ 1215:     add(C::UavOnResources, named);
+ 1216:     let waits = globals + named + u64::from(buffers);
+ 1217:     if !wrote {
+ 1218:         add(C::UavQuiet, waits);
+ 1219:     } else if globals > 0 || buffers {
+ 1220:         add(C::UavFolded, waits - 1);
+ 1221:     }
+ 1222: }
+ 1223:
+ 1224: /// How many of a call's host barriers stay, and whether a wait for every
+ 1225: /// resource goes after them: for buffers as before, or as [`uav_fold`] says.
+ 1226: #[cfg(windows)]
+ 1227: fn uav_waits(this: This, list: &crate::host::HostList, host: &mut [Barrier], on_buffers: bool) -> (usize, bool) { 1228:     let named = on_buffers || host.iter().any(|b| b.kind == 2);
+ 1229:     let mut wrote = true;
+ 1230:     if named && (uav_fold() || cfg!(feature = "diagnostics")) {
+ 1231:         with_state(this, |list, state| wrote = state.wrote_since_wait(list));
+ 1232:     }
+ 1233:     #[cfg(feature = "diagnostics")]
+ 1234:     if named {
+ 1235:         uav_census(host, on_buffers, wrote);
+ 1236:     }
+ 1237:     if !uav_fold() {
+ 1238:         let all = on_buffers && wait_needed(this) && (!host.is_empty() || !wait_shared(list));
+ 1239:         #[cfg(feature = "diagnostics")]
+ 1240:         if all {
+ 1241:             crate::copystat::add(crate::copystat::C::WaitsForBuffers, 1);
+ 1242:         }
+ 1243:         return (host.len(), all);
+ 1244:     }
+ 1245:     let (n, all) = fold_uavs(host, wrote, on_buffers);
+ 1246:     let all = all && (n > 0 || !wait_shared(list));
+ 1247:     if all {
+ 1248:         with_state(this, |_, state| state.waited());
+ 1249:         #[cfg(feature = "diagnostics")]
+ 1250:         if on_buffers {
+ 1251:             crate::copystat::add(crate::copystat::C::WaitsForBuffers, 1);
+ 1252:         }
+ 1253:     }
+ 1254:     (n, all)
+ 1255: }
+
+--- list.rs:1290-1412 ---
+ 1290:             // SAFETY: an open list and live resources.
+ 1291:             unsafe { crate::barstat::rb(&list.list, host) };
+ 1292:         };
+ 1293:         // With `DARNER_NARROW_BARRIERS` (`legacy`), skip read-only buffer
+ 1294:         // transitions and split-barrier begins, and scope write-involving
+ 1295:         // buffer barriers to all overlapping host buffer copies.
+ 1296:         if crate::host::place::narrow_legacy() {
+ 1297:             let mut host: Vec<Barrier> = barriers
+ 1298:                 .iter()
+ 1299:                 .filter_map(|b| host_barrier(list, b))
+ 1300:                 .collect();
+ 1301:             use std::sync::atomic::Ordering::Relaxed;
+ 1302:             use windows::Win32::Graphics::Direct3D12::*;
+ 1303:             use windows::core::Interface;
+ 1304:             const BEGIN_ONLY: u32 = 1;
+ 1305:             let enhanced = crate::host::host().is_some_and(crate::host::place::enhanced_barriers);
+ 1306:             let (mut skipped, mut narrowed, mut need_global) = (0u64, 0u64, false);
+ 1307:             let mut enhanced_bufs: Vec<D3D12_BUFFER_BARRIER> = Vec::new();
+ 1308:             let mut seen_bufs: Vec<This> = Vec::new();
+ 1309:             for b in barriers {
+ 1310:                 if b.kind == 1 || b.first.is_null() {
+ 1311:                     continue;
+ 1312:                 }
+ 1313:                 let Some((data, size)) = crate::resource::buffer_bytes(b.first) else {
+ 1314:                     continue;
+ 1315:                 };
+ 1316:                 if b.kind == 0
+ 1317:                     && (b.flags & BEGIN_ONLY != 0
+ 1318:                         || !buffer_transition_needs_uav((b.second >> 32) as u32, b.last as u32))
+ 1319:                 {
+ 1320:                     skipped += 1;
+ 1321:                     continue;
+ 1322:                 }
+ 1323:                 let shadows = crate::shadow::peek_overlapping(data as u64, size);
+ 1324:                 if !shadows.is_empty() {
+ 1325:                     for shadow in shadows {
+ 1326:                         let raw = shadow.buffer.as_raw().cast_const().cast();
+ 1327:                         if enhanced {
+ 1328:                             if !seen_bufs.contains(&raw) {
+ 1329:                                 seen_bufs.push(raw);
+ 1330:                                 list.keep(&shadow.buffer);
+ 1331:                                 enhanced_bufs.push(D3D12_BUFFER_BARRIER {
+ 1332:                                     SyncBefore: D3D12_BARRIER_SYNC_ALL,
+ 1333:                                     SyncAfter: D3D12_BARRIER_SYNC_ALL,
+ 1334:                                     AccessBefore: D3D12_BARRIER_ACCESS_COMMON,
+ 1335:                                     AccessAfter: D3D12_BARRIER_ACCESS_COMMON,
+ 1336:                                     pResource: std::mem::ManuallyDrop::new(Some(shadow.buffer.clone())),
+ 1337:                                     Offset: 0,
+ 1338:                                     Size: u64::MAX,
+ 1339:                                 });
+ 1340:                             }
+ 1341:                         } else if !host.iter().any(|h| h.kind == 2 && h.first == raw) {
+ 1342:                             list.keep(&shadow.buffer);
+ 1343:                             host.push(Barrier {
+ 1344:                                 kind: 2,
+ 1345:                                 flags: 0,
+ 1346:                                 first: raw,
+ 1347:                                 second: 0,
+ 1348:                                 last: 0,
+ 1349:                             });
+ 1350:                         }
+ 1351:                     }
+ 1352:                     narrowed += 1;
+ 1353:                 } else {
+ 1354:                     need_global = true;
+ 1355:                 }
+ 1356:             }
+ 1357:             if skipped > 0 {
+ 1358:                 crate::host::place::NARROW_STATS[4].fetch_add(skipped, Relaxed);
+ 1359:             }
+ 1360:             if narrowed > 0 {
+ 1361:                 crate::host::place::NARROW_STATS[5].fetch_add(narrowed, Relaxed);
+ 1362:             }
+ 1363:             if !enhanced_bufs.is_empty() {
+ 1364:                 let emitted = if let Some(list7) = list.list7() {
+ 1365:                     let group = [D3D12_BARRIER_GROUP {
+ 1366:                         Type: D3D12_BARRIER_TYPE_BUFFER,
+ 1367:                         NumBarriers: enhanced_bufs.len() as u32,
+ 1368:                         Anonymous: D3D12_BARRIER_GROUP_0 {
+ 1369:                             pBufferBarriers: enhanced_bufs.as_ptr(),
+ 1370:                         },
+ 1371:                     }];
+ 1372:                     // SAFETY: open list; buffer resources are kept alive on `list` and in `enhanced_bufs`.
+ 1373:                     unsafe { list7.Barrier(&group) };
+ 1374:                     true
+ 1375:                 } else {
+ 1376:                     false
+ 1377:                 };
+ 1378:                 for b in &mut enhanced_bufs {
+ 1379:                     // SAFETY: each entry was created with `ManuallyDrop::new(Some(clone))` once.
+ 1380:                     unsafe { std::mem::ManuallyDrop::drop(&mut b.pResource) };
+ 1381:                 }
+ 1382:                 if !emitted {
+ 1383:                     need_global = true;
+ 1384:                 }
+ 1385:             }
+ 1386:             if need_global {
+ 1387:                 host.push(UAV_BARRIER);
+ 1388:                 crate::host::place::NARROW_STATS[6].fetch_add(1, Relaxed);
+ 1389:                 #[cfg(feature = "diagnostics")]
+ 1390:                 crate::copystat::add(crate::copystat::C::WaitsForBuffers, 1);
+ 1391:             }
+ 1392:             submit(&host);
+ 1393:         } else {
+ 1394:             // Every other batch goes through one list, short ones too: with
+ 1395:             // the second wave, a stack array for short batches made foliage
+ 1396:             // vanish. Seen in play, not yet understood.
+ 1397:             let mut host: Vec<Barrier> = barriers
+ 1398:                 .iter()
+ 1399:                 .filter_map(|b| host_barrier(list, b))
+ 1400:                 .collect();
+ 1401:             let (kept, all) = uav_waits(this, list, &mut host, on_buffers);
+ 1402:             host.truncate(kept);
+ 1403:             if all {
+ 1404:                 host.push(UAV_BARRIER);
+ 1405:             }
+ 1406:             submit(&host);
+ 1407:         }
+ 1408:         // Mode 2: activations of aliased textures after the batch's own
+ 1409:         // transitions (`crate::alias_rt::strict`).
+ 1410:         list.flush_activations();
+ 1411:     }
+ 1412:     0
