@@ -1,0 +1,135 @@
+﻿=== GRAPHICS RUNTIME AUDIT ===
+
+=== WINDOWS ===
+
+
+Caption        : Microsoft Windows 10 Pro
+Version        : 10.0.19045
+BuildNumber    : 19045
+OSArchitecture : 64 bit
+
+
+
+
+
+=== AMD GPU DRIVER ===
+
+
+Name          : AMD Radeon RX 9070 XT
+DriverVersion : 32.0.32029.2010
+DriverDate    : 18.11.2026 03:00:00
+PNPDeviceID   : PCI\VEN_1002&DEV_7550&SUBSYS_24241458&REV_C0\6&20F0FB64&0&00000008
+
+
+
+
+
+
+DeviceName         : AMD Radeon RX 9070 XT
+DriverVersion      : 32.0.32029.2010
+DriverDate         : 18.11.2026 03:00:00
+InfName            : oem131.inf
+DriverProviderName : Advanced Micro Devices, Inc.
+IsSigned           : True
+Signer             : Microsoft Windows Hardware Compatibility Publisher
+
+
+
+
+
+=== AGILITY SDK DIRECTORY ===
+
+Name                         Length LastWriteTime       FileVersion          ProductVersion      
+----                         ------ -------------       -----------          --------------      
+D3D12Core.dll               3328032 17.07.2024 04:48:52 1.614.1.0.20240716.3 1.614.1.0.20240716.3
+D3D12SDKLayers.dll          5774368 17.07.2024 04:48:52 1.614.1.0.20240716.3 1.614.1.0.20240716.3
+microsoft-d3d12-license.txt   13147 17.07.2024 04:46:18                                          
+
+
+
+
+=== DLL VERSION / SIGNATURE / SHA256 ===
+
+
+Path           : C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\D3D12\D3D12Core.dll
+Size           : 3328032
+FileVersion    : 1.614.1.0.20240716.3
+ProductVersion : 1.614.1.0.20240716.3
+Signature      : Valid
+Signer         : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+SHA256         : 8A23D826B25B4329522FF451CB52B7F2B34D7F2913CFEB878371CE8BD765FE2D
+
+
+
+
+
+
+Path           : C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\D3D12\D3D12SDKLayers.dll
+Size           : 5774368
+FileVersion    : 1.614.1.0.20240716.3
+ProductVersion : 1.614.1.0.20240716.3
+Signature      : Valid
+Signer         : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+SHA256         : 10A1BB05C914FF8DCEA45B50166759EDB970677E9458C34A1A99F7E0AEE7BE87
+
+
+
+
+
+
+Path           : C:\Windows\System32\d3d12.dll
+Size           : 135408
+FileVersion    : 10.0.19041.5794 (WinBuild.160101.0800)
+ProductVersion : 10.0.19041.5794
+Signature      : Valid
+Signer         : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+SHA256         : 978791504F40E96AE85570C0E45E24A6E79AA003087A45C45A7545F8321A4F8F
+
+
+
+
+
+
+Path           : C:\Windows\System32\dxgi.dll
+Size           : 993304
+FileVersion    : 10.0.19041.5794 (WinBuild.160101.0800)
+ProductVersion : 10.0.19041.5794
+Signature      : Valid
+Signer         : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+SHA256         : D33765793E32EFF65F9103EFE2419184AB0B6289E69E69CE85AA7568F678C3B5
+
+
+
+
+
+
+Path           : C:\Windows\System32\amdxc64.dll
+Size           : 140752
+FileVersion    : 8.18.10.0514
+ProductVersion : 8.18.10.0514
+Signature      : Valid
+Signer         : CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washingto
+                 n, C=US
+SHA256         : EF70BD34D70AAE8D3C815CEE1044D7D75FFC7D10FB64B80CBF6F6F322461348C
+
+
+
+
+NOT FOUND: C:\Windows\System32\amdxx64.dll
+
+
+Path           : C:\Windows\System32\atidxx64.dll
+Size           : 129432
+FileVersion    : 9.17.11.0095
+ProductVersion : 9.17.11.0095
+Signature      : Valid
+Signer         : CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washingto
+                 n, C=US
+SHA256         : 7042D81CC1549FF9339A07427DB8F9A7BD0B8294F7F381D1C352E40211B48661
+
+
+
+
+
+=== LOADED GRAPHICS MODULES (IF GAME RUNNING) ===
+Darner is not running; loaded module paths not sampled.
