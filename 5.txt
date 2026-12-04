@@ -1,0 +1,1598 @@
+
+LOG: C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log
+
+========== SETTINGS ==========
+
+# console=series-x build=release version=unknown switches: DARNER_ADAPTER=AMD Radeon RX 9070 XT DARNER_ADVISOR=0 DARNER
+_ALLOCATOR_TRIM=1 DARNER_AMBIENT=0.8 DARNER_AMBIENT_AIR=1 DARNER_AMBIENT_SPECULAR=1 DARNER_ASK_JOIN_COST=1 DARNER_BUDGE
+T_PACK=1 DARNER_BVH_MISS=1 DARNER_CARD_ALL=1 DARNER_CARD_BUFFERS_MIN_KB=64 DARNER_CARD_CPU_FILE=1 DARNER_CARD_REHASH_RU
+NS=1 DARNER_CARD_STEPS=2 DARNER_CBV_ALIGN=1 DARNER_D3D12_DEBUG=1 DARNER_D3D12_DRED=light DARNER_D3D12_GBV=0 DARNER_DLSS
+_MODE=quality DARNER_DLSS_NR=1 DARNER_DLSS_PRESET=auto DARNER_DLSS_RR=0 DARNER_DLSS_WINDOW_HOLD=1 DARNER_EARLY_DEPTH=1
+DARNER_EXACT64=71883e40620a567a+7168dd781ca7efb9 DARNER_FIDELITYFX_DIR=C:\Users\yigit\AppData\Local\victory\amd-fidelit
+yfx DARNER_FPS_LINE=1 DARNER_FRAMEGEN_ROOM_RESERVE=1 DARNER_FRAMEGEN_X=2 DARNER_FRAME_INTERVAL_US=16667 DARNER_FSR_FRAM
+EGEN=4 DARNER_FULLSCREEN=1 DARNER_HEAP_SYNC_AT_SUBMIT=1 DARNER_HEAP_SYNC_FIRST=1 DARNER_HEAP_TWIN=1 DARNER_HELPER_PRIOR
+ITY=1 DARNER_INDIRECT_BATCH=2 DARNER_INDIRECT_WINDOW=1 DARNER_JOIN_COPIES=1 DARNER_JOIN_PARTS=8 DARNER_KEEP_SHOWN=2 DAR
+NER_LAZY_COMPARE_MB=64 DARNER_LAZY_NARROW=1 DARNER_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298 DARNER_LEVELS_ON_DEMAND=
+0 DARNER_MAP_THREADS=1 DARNER_MENU_ARGS=play $env:DARNER_MENU_EXE --res '1440' --dlss 'quality' --fg-type 'auto' --fps
+1000 DARNER_MENU_CONSOLE=series-x DARNER_MENU_CWD=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK DARNER_MENU_DLS
+S=performance DARNER_MENU_EXE=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\game_scarlett_master.exe DARNER_MEN
+U_FG_TYPE=fsr4 DARNER_MENU_FILE=C:\Users\yigit\AppData\Local\darner\darner-settings.txt DARNER_MENU_FPS=60 DARNER_MENU_
+FRAMEGEN=2 DARNER_MENU_PLAY=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\darner.exe DARNER_MENU_PRESET=custom
+DARNER_MENU_RES=1080to1440 DARNER_MENU_RT=off DARNER_MENU_S_RES=720 DARNER_MENU_ULTRA=0 DARNER_MNK=1 DARNER_MNK_BINDING
+S=C:\Users\yigit\AppData\Local\darner\bindings.ini DARNER_MOUSE_CAPTURE=1 DARNER_NAN_SCRUB=1 DARNER_NARROW_BARRIERS=pla
+ce DARNER_NONCOHERENT_NO_BACK=1 DARNER_PAGE_BUFFERS=3 DARNER_PAINTED_EVERY=4 DARNER_PANEL=1 DARNER_PASSES_HOT=1 DARNER_
+PC_FSR=1 DARNER_PIPELINE_BOOK=1 DARNER_PLACED_CONSTANTS=0 DARNER_POOL_SMALL=0 DARNER_PRELOAD_JOBS=0 DARNER_PRELUDE_UPLO
+ADS=1 DARNER_PROBE_NEUTRAL=0 DARNER_QUEUE_HOST_TEXTURES=0 DARNER_QUIET_WAITS=1 DARNER_RELAY=1 DARNER_RELAY_COPY=1 DARNE
+R_RENDER_1080P=1 DARNER_RIPE_BLOCKS=0 DARNER_RR_PRESET=f DARNER_SAMPLED_EVICT=0 DARNER_SAMPLED_MARKS=0 DARNER_SHADOW_LI
+FT=0 DARNER_SHARPEN=0 DARNER_SHOW_AFTER=1 DARNER_SHOW_NEW_LATER=1 DARNER_SLOT_EVICT=1 DARNER_SOFT_VIEWS=copies DARNER_S
+PANS_QUICK=1 DARNER_SYNC_FINE=1 DARNER_SYNC_IN_PLACE=1 DARNER_TABLED_REREAD=1 DARNER_TABLE_SAME=1 DARNER_TEXSPK_PASS_MS
+=8 DARNER_TEXTURE_CATCHUP=1 DARNER_TEXTURE_NO_WAIT=1 DARNER_TEXTURE_POOL=1 DARNER_TEXTURE_ROOM_PERCENT=80 DARNER_TEXTUR
+E_SOFT_MB=3000 DARNER_TEXTURE_STAGE_MS=24 DARNER_TEX_PARK=1 DARNER_THIN=1 DARNER_TITLE_AFFINITY=free DARNER_TITLE_PRIOR
+ITY_MAX=0 DARNER_UPLOAD_AHEAD=1 DARNER_VEHICLE_AUTO_CENTER=1 DARNER_VIEW_START_REMAINDER=0 DARNER_WAIT_SHARE=1 DARNER_W
+C_NO_BACK=1 DARNER_WC_NO_BACK_MIN_KB=1024 DARNER_WIDE_BACK=1 DARNER_WRITE_SITES=auto
+
+========== BARRIER COUNTERS ==========
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:2225:2026-12-04T04:14:29.538926Z  INFO da
+rner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 skip
+ped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:8409:2026-12-04T04:14:30.548763Z  INFO da
+rner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 skip
+ped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:10729:2026-12-04T04:14:31.965291Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:10841:2026-12-04T04:14:32.978241Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:10958:2026-12-04T04:14:33.980387Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11140:2026-12-04T04:14:34.996859Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11247:2026-12-04T04:14:35.998517Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11345:2026-12-04T04:14:36.998780Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11442:2026-12-04T04:14:38.014717Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11546:2026-12-04T04:14:39.015092Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11717:2026-12-04T04:14:40.015654Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11820:2026-12-04T04:14:41.030512Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:11918:2026-12-04T04:14:42.047066Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12015:2026-12-04T04:14:43.048328Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12115:2026-12-04T04:14:44.064579Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12285:2026-12-04T04:14:45.065722Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12381:2026-12-04T04:14:46.081114Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12476:2026-12-04T04:14:47.082350Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12577:2026-12-04T04:14:48.083628Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12679:2026-12-04T04:14:49.093984Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12860:2026-12-04T04:14:50.109465Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:12971:2026-12-04T04:14:51.112859Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:13083:2026-12-04T04:14:52.127547Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:13218:2026-12-04T04:14:53.133316Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:13331:2026-12-04T04:14:54.134210Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:13517:2026-12-04T04:14:55.149477Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:13646:2026-12-04T04:14:56.165537Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 0.0 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:19796:2026-12-04T04:14:59.778460Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 1.5 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:20026:2026-12-04T04:15:00.940603Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 60.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:20183:2026-12-04T04:15:01.962252Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 112.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:20327:2026-12-04T04:15:03.049169Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 83.1 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:20457:2026-12-04T04:15:04.103117Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:20681:2026-12-04T04:15:05.162636Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:20891:2026-12-04T04:15:06.247909Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 63.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21007:2026-12-04T04:15:07.295372Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 86.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21134:2026-12-04T04:15:08.382261Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.9 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21268:2026-12-04T04:15:09.463150Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 72.9 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21428:2026-12-04T04:15:10.519310Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 97.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21640:2026-12-04T04:15:11.569556Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 85.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21716:2026-12-04T04:15:12.628144Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 67.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21792:2026-12-04T04:15:13.644944Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 149.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:21868:2026-12-04T04:15:14.707585Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 169.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:22030:2026-12-04T04:15:15.715761Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 28.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:22524:2026-12-04T04:15:16.776640Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 4.7 narrowed; groups 0.0 ski
+pped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:22617:2026-12-04T04:15:17.793227Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 72.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:22764:2026-12-04T04:15:18.799443Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 74.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:22885:2026-12-04T04:15:19.846204Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23095:2026-12-04T04:15:20.904521Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23276:2026-12-04T04:15:21.946407Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 95.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23375:2026-12-04T04:15:22.955918Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23475:2026-12-04T04:15:23.965528Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.9 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23554:2026-12-04T04:15:25.025764Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 86.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23636:2026-12-04T04:15:26.046419Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 79.1 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23807:2026-12-04T04:15:27.139145Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23887:2026-12-04T04:15:28.208092Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 86.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:23959:2026-12-04T04:15:29.260925Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24044:2026-12-04T04:15:30.356616Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 85.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24129:2026-12-04T04:15:31.446044Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 87.1 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24307:2026-12-04T04:15:32.559515Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24416:2026-12-04T04:15:33.661124Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 103.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24499:2026-12-04T04:15:34.757432Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 83.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24577:2026-12-04T04:15:35.805196Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24653:2026-12-04T04:15:36.809516Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24819:2026-12-04T04:15:37.926498Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24902:2026-12-04T04:15:38.950814Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:24985:2026-12-04T04:15:39.969341Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.9 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25086:2026-12-04T04:15:40.981647Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25193:2026-12-04T04:15:41.997750Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 82.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25363:2026-12-04T04:15:43.070122Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25455:2026-12-04T04:15:44.098942Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25538:2026-12-04T04:15:45.146081Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 78.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25612:2026-12-04T04:15:46.148553Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 81.1 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25721:2026-12-04T04:15:47.187843Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 91.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25894:2026-12-04T04:15:48.237616Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:25976:2026-12-04T04:15:49.254338Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 86.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26059:2026-12-04T04:15:50.288525Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 77.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26146:2026-12-04T04:15:51.303925Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.9 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26225:2026-12-04T04:15:52.360020Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 81.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26383:2026-12-04T04:15:53.396982Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26477:2026-12-04T04:15:54.492211Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 82.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26551:2026-12-04T04:15:55.598040Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 90.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26624:2026-12-04T04:15:56.689632Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 82.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26730:2026-12-04T04:15:57.787969Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 83.1 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26893:2026-12-04T04:15:58.853141Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 82.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:26963:2026-12-04T04:15:59.932535Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 79.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27031:2026-12-04T04:16:00.951820Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 86.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27104:2026-12-04T04:16:02.041604Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 90.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27174:2026-12-04T04:16:03.086485Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 81.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27342:2026-12-04T04:16:04.161263Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 78.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27424:2026-12-04T04:16:05.202863Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 91.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27536:2026-12-04T04:16:06.281258Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27631:2026-12-04T04:16:07.323005Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27756:2026-12-04T04:16:08.410039Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 103.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:27933:2026-12-04T04:16:09.488210Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 105.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28021:2026-12-04T04:16:10.492645Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 110.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28109:2026-12-04T04:16:11.589873Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 107.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28225:2026-12-04T04:16:12.651710Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 128.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28323:2026-12-04T04:16:13.718390Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 134.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28497:2026-12-04T04:16:14.771927Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28583:2026-12-04T04:16:15.851720Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 113.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28670:2026-12-04T04:16:16.897754Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 132.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28741:2026-12-04T04:16:17.917755Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 110.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:28873:2026-12-04T04:16:19.014704Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 141.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29089:2026-12-04T04:16:20.058027Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 176.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29214:2026-12-04T04:16:21.143863Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 123.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29319:2026-12-04T04:16:22.245226Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 118.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29421:2026-12-04T04:16:23.252896Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29499:2026-12-04T04:16:24.300803Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 103.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29692:2026-12-04T04:16:25.396689Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 110.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29777:2026-12-04T04:16:26.401217Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 127.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29884:2026-12-04T04:16:27.408640Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 112.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:29959:2026-12-04T04:16:28.438343Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 110.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30056:2026-12-04T04:16:29.530852Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 142.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30234:2026-12-04T04:16:30.608651Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 148.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30306:2026-12-04T04:16:31.611939Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 109.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30386:2026-12-04T04:16:32.626516Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 114.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30465:2026-12-04T04:16:33.633035Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 117.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30549:2026-12-04T04:16:34.680380Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 112.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30749:2026-12-04T04:16:35.706240Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 114.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30833:2026-12-04T04:16:36.763917Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 128.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30909:2026-12-04T04:16:37.789729Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:30996:2026-12-04T04:16:38.868220Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 121.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31076:2026-12-04T04:16:39.903311Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 152.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31243:2026-12-04T04:16:40.972617Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 153.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31327:2026-12-04T04:16:41.989692Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 154.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31403:2026-12-04T04:16:43.021166Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 128.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31494:2026-12-04T04:16:44.047475Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31571:2026-12-04T04:16:45.074765Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 119.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31763:2026-12-04T04:16:46.136653Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31849:2026-12-04T04:16:47.224762Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 111.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:31970:2026-12-04T04:16:48.264646Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 101.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32078:2026-12-04T04:16:49.324457Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 105.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32187:2026-12-04T04:16:50.404500Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 104.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32369:2026-12-04T04:16:51.502898Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 99.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32460:2026-12-04T04:16:52.557932Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 117.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32542:2026-12-04T04:16:53.595528Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 117.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32632:2026-12-04T04:16:54.614268Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 87.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32709:2026-12-04T04:16:55.695402Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 90.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32878:2026-12-04T04:16:56.751767Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 121.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:32962:2026-12-04T04:16:57.773403Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 86.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33041:2026-12-04T04:16:58.798030Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 81.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33132:2026-12-04T04:16:59.847966Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 85.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33239:2026-12-04T04:17:00.873891Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33404:2026-12-04T04:17:01.882761Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 87.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33477:2026-12-04T04:17:02.920187Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 90.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33549:2026-12-04T04:17:03.985908Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33629:2026-12-04T04:17:04.992480Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 128.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33705:2026-12-04T04:17:06.015653Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 126.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33874:2026-12-04T04:17:07.037654Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 100.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:33959:2026-12-04T04:17:08.108153Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 95.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34042:2026-12-04T04:17:09.175249Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 72.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34127:2026-12-04T04:17:10.269650Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34214:2026-12-04T04:17:11.299365Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 97.5 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34384:2026-12-04T04:17:12.324820Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 81.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34464:2026-12-04T04:17:13.338425Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 87.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34558:2026-12-04T04:17:14.350067Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 91.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34693:2026-12-04T04:17:15.431931Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34786:2026-12-04T04:17:16.528684Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 77.5 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:34958:2026-12-04T04:17:17.596196Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 75.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35039:2026-12-04T04:17:18.641650Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 79.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35113:2026-12-04T04:17:19.666103Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 112.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35183:2026-12-04T04:17:20.695363Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 82.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35256:2026-12-04T04:17:21.704476Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 75.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35432:2026-12-04T04:17:22.739507Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 83.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35510:2026-12-04T04:17:23.832257Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 79.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35585:2026-12-04T04:17:24.849609Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 88.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35684:2026-12-04T04:17:25.901124Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 101.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35763:2026-12-04T04:17:26.973795Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 78.9 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35927:2026-12-04T04:17:28.004087Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 77.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:35997:2026-12-04T04:17:29.054419Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36066:2026-12-04T04:17:30.103927Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36139:2026-12-04T04:17:31.172557Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 81.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36212:2026-12-04T04:17:32.255151Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 90.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36379:2026-12-04T04:17:33.322253Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 165.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36455:2026-12-04T04:17:34.452150Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36527:2026-12-04T04:17:35.486189Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 140.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36599:2026-12-04T04:17:36.494325Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.2 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36680:2026-12-04T04:17:37.586640Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 105.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:36876:2026-12-04T04:17:38.614526Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37003:2026-12-04T04:17:39.626484Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37101:2026-12-04T04:17:40.681419Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37188:2026-12-04T04:17:41.728529Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37263:2026-12-04T04:17:42.749888Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37446:2026-12-04T04:17:43.754411Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 105.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37529:2026-12-04T04:17:44.758275Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37603:2026-12-04T04:17:45.821716Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 109.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37677:2026-12-04T04:17:46.844485Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 121.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37746:2026-12-04T04:17:47.941937Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 138.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37910:2026-12-04T04:17:48.954546Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:37987:2026-12-04T04:17:50.006405Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 134.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38064:2026-12-04T04:17:51.034236Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 115.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38145:2026-12-04T04:17:52.078987Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38243:2026-12-04T04:17:53.131700Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 162.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38408:2026-12-04T04:17:54.163324Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 113.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38481:2026-12-04T04:17:55.206986Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38555:2026-12-04T04:17:56.288063Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 149.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38636:2026-12-04T04:17:57.376258Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:38771:2026-12-04T04:17:58.384382Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 48.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39002:2026-12-04T04:17:59.385748Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39111:2026-12-04T04:18:00.402315Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39237:2026-12-04T04:18:01.419196Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39347:2026-12-04T04:18:02.435599Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39449:2026-12-04T04:18:03.452367Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39641:2026-12-04T04:18:04.468765Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39741:2026-12-04T04:18:05.469309Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39863:2026-12-04T04:18:06.486126Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:39963:2026-12-04T04:18:07.503020Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40065:2026-12-04T04:18:08.518979Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40258:2026-12-04T04:18:09.534953Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40379:2026-12-04T04:18:10.552497Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40481:2026-12-04T04:18:11.553085Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40591:2026-12-04T04:18:12.569482Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40691:2026-12-04T04:18:13.585631Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:40898:2026-12-04T04:18:14.603105Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41001:2026-12-04T04:18:15.620414Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41102:2026-12-04T04:18:16.636241Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41204:2026-12-04T04:18:17.652134Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41322:2026-12-04T04:18:18.652875Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41500:2026-12-04T04:18:19.656495Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 41.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41643:2026-12-04T04:18:20.669223Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 29.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41752:2026-12-04T04:18:21.685668Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41863:2026-12-04T04:18:22.685957Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 23.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:41990:2026-12-04T04:18:23.702347Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42181:2026-12-04T04:18:24.719068Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42285:2026-12-04T04:18:25.735662Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42388:2026-12-04T04:18:26.752208Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42510:2026-12-04T04:18:27.752784Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42611:2026-12-04T04:18:28.769246Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42799:2026-12-04T04:18:29.785757Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:42903:2026-12-04T04:18:30.802620Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43006:2026-12-04T04:18:31.819817Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43135:2026-12-04T04:18:32.835572Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43238:2026-12-04T04:18:33.852406Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43424:2026-12-04T04:18:34.852573Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43527:2026-12-04T04:18:35.853022Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43649:2026-12-04T04:18:36.868818Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43750:2026-12-04T04:18:37.869864Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:43852:2026-12-04T04:18:38.886336Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44045:2026-12-04T04:18:39.903650Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44165:2026-12-04T04:18:40.919348Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44269:2026-12-04T04:18:41.935529Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44380:2026-12-04T04:18:42.936248Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44480:2026-12-04T04:18:43.936450Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44686:2026-12-04T04:18:44.952917Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44791:2026-12-04T04:18:45.968527Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44892:2026-12-04T04:18:46.969594Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:44995:2026-12-04T04:18:47.986257Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45098:2026-12-04T04:18:49.002645Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45302:2026-12-04T04:18:50.003046Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45404:2026-12-04T04:18:51.019879Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45509:2026-12-04T04:18:52.037014Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45619:2026-12-04T04:18:53.053448Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45739:2026-12-04T04:18:54.069286Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:45927:2026-12-04T04:18:55.085805Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46029:2026-12-04T04:18:56.086134Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 24.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46139:2026-12-04T04:18:57.217548Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 27.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46203:2026-12-04T04:18:58.249913Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 134.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46268:2026-12-04T04:18:59.354660Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 133.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46492:2026-12-04T04:19:00.458650Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 156.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46585:2026-12-04T04:19:01.565798Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 161.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46738:2026-12-04T04:19:02.658660Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 141.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46854:2026-12-04T04:19:03.691454Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 143.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:46930:2026-12-04T04:19:04.708727Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 139.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47101:2026-12-04T04:19:05.731167Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47182:2026-12-04T04:19:06.734874Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 160.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47284:2026-12-04T04:19:07.845573Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 147.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47365:2026-12-04T04:19:08.876643Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 154.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47428:2026-12-04T04:19:09.923712Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 103.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47596:2026-12-04T04:19:11.031817Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 117.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47670:2026-12-04T04:19:12.098152Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 90.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47736:2026-12-04T04:19:13.104403Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 100.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47801:2026-12-04T04:19:14.170062Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 123.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:47866:2026-12-04T04:19:15.214007Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 107.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48036:2026-12-04T04:19:16.249751Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48106:2026-12-04T04:19:17.309436Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48178:2026-12-04T04:19:18.372226Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 87.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48245:2026-12-04T04:19:19.463908Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48312:2026-12-04T04:19:20.499972Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 88.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48468:2026-12-04T04:19:21.570933Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 106.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48538:2026-12-04T04:19:22.652400Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 119.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48615:2026-12-04T04:19:23.723818Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 99.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48686:2026-12-04T04:19:24.805227Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 120.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48753:2026-12-04T04:19:25.882922Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 98.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48905:2026-12-04T04:19:26.955217Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 106.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:48979:2026-12-04T04:19:27.958534Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 100.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49073:2026-12-04T04:19:29.041481Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49157:2026-12-04T04:19:30.127656Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 112.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49233:2026-12-04T04:19:31.181269Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 121.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49416:2026-12-04T04:19:32.193041Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 114.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49493:2026-12-04T04:19:33.195263Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 138.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49567:2026-12-04T04:19:34.271926Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 132.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49654:2026-12-04T04:19:35.310993Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 107.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49724:2026-12-04T04:19:36.327003Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49900:2026-12-04T04:19:37.409729Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:49979:2026-12-04T04:19:38.416601Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 88.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50053:2026-12-04T04:19:39.480511Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 108.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50142:2026-12-04T04:19:40.498756Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 106.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50245:2026-12-04T04:19:41.504583Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 97.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50435:2026-12-04T04:19:42.512755Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 88.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50543:2026-12-04T04:19:43.607893Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 143.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50670:2026-12-04T04:19:44.635713Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 166.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50785:2026-12-04T04:19:45.642399Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 112.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:50928:2026-12-04T04:19:46.648955Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 125.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51135:2026-12-04T04:19:47.654919Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 141.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51242:2026-12-04T04:19:48.711260Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 150.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51327:2026-12-04T04:19:49.723889Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 158.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51401:2026-12-04T04:19:50.811712Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51477:2026-12-04T04:19:51.834503Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 137.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51645:2026-12-04T04:19:52.975485Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51721:2026-12-04T04:19:54.006262Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51796:2026-12-04T04:19:55.067949Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 137.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51894:2026-12-04T04:19:56.090863Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:51971:2026-12-04T04:19:57.096286Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 126.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52154:2026-12-04T04:19:58.107679Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 144.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52237:2026-12-04T04:19:59.165968Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 144.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52314:2026-12-04T04:20:00.217076Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 161.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52404:2026-12-04T04:20:01.256863Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 165.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52493:2026-12-04T04:20:02.345567Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 145.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52660:2026-12-04T04:20:03.406766Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 134.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52758:2026-12-04T04:20:04.426123Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 163.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52852:2026-12-04T04:20:05.442221Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 123.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:52945:2026-12-04T04:20:06.553257Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53036:2026-12-04T04:20:07.661255Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 143.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53211:2026-12-04T04:20:08.672265Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53293:2026-12-04T04:20:09.754146Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 144.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53373:2026-12-04T04:20:10.761749Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 137.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53447:2026-12-04T04:20:11.803707Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53534:2026-12-04T04:20:12.858610Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 131.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53720:2026-12-04T04:20:13.941034Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 138.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53798:2026-12-04T04:20:15.035692Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 147.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53872:2026-12-04T04:20:16.060805Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 134.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:53949:2026-12-04T04:20:17.064540Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 134.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54028:2026-12-04T04:20:18.132448Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 138.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54198:2026-12-04T04:20:19.163512Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 163.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54293:2026-12-04T04:20:20.192644Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 172.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54399:2026-12-04T04:20:21.267714Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 186.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54505:2026-12-04T04:20:22.273269Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 194.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54636:2026-12-04T04:20:23.330175Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 185.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54874:2026-12-04T04:20:24.414842Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 203.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:54949:2026-12-04T04:20:25.446237Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 180.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55033:2026-12-04T04:20:26.537612Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 164.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55114:2026-12-04T04:20:27.599740Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 133.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55192:2026-12-04T04:20:28.687089Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 106.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55359:2026-12-04T04:20:29.704745Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 109.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55430:2026-12-04T04:20:30.722803Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 114.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55519:2026-12-04T04:20:31.797755Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 116.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55610:2026-12-04T04:20:32.872156Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 104.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55713:2026-12-04T04:20:33.945017Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 99.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55885:2026-12-04T04:20:34.989707Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:55956:2026-12-04T04:20:36.024462Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 98.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56030:2026-12-04T04:20:37.042706Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 88.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56117:2026-12-04T04:20:38.108162Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56186:2026-12-04T04:20:39.183982Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 91.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56357:2026-12-04T04:20:40.208548Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.3 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56429:2026-12-04T04:20:41.228932Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 98.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56503:2026-12-04T04:20:42.292272Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56587:2026-12-04T04:20:43.299245Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56668:2026-12-04T04:20:44.383786Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 107.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56838:2026-12-04T04:20:45.458098Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.1 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:56926:2026-12-04T04:20:46.541183Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 89.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57032:2026-12-04T04:20:47.598102Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 109.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57102:2026-12-04T04:20:48.694519Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 108.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57176:2026-12-04T04:20:49.758616Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 106.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57336:2026-12-04T04:20:50.814085Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 110.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57426:2026-12-04T04:20:51.846520Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 140.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57510:2026-12-04T04:20:52.928017Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 122.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57601:2026-12-04T04:20:54.010819Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 152.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57688:2026-12-04T04:20:55.042406Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 137.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:57908:2026-12-04T04:20:56.126838Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58030:2026-12-04T04:20:57.128328Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 138.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58153:2026-12-04T04:20:58.150263Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 171.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58275:2026-12-04T04:20:59.196553Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58410:2026-12-04T04:21:00.237113Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 159.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58638:2026-12-04T04:21:01.262577Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 156.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58759:2026-12-04T04:21:02.278716Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 156.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58836:2026-12-04T04:21:03.366438Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 137.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:58922:2026-12-04T04:21:04.401765Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 125.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59023:2026-12-04T04:21:05.455783Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 140.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59201:2026-12-04T04:21:06.456402Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 159.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59283:2026-12-04T04:21:07.493204Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59384:2026-12-04T04:21:08.584818Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 159.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59469:2026-12-04T04:21:09.613124Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 156.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59572:2026-12-04T04:21:10.657427Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 153.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59759:2026-12-04T04:21:11.677712Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 168.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59827:2026-12-04T04:21:12.787234Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 140.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:59938:2026-12-04T04:21:13.827212Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 162.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60035:2026-12-04T04:21:14.831565Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 159.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60131:2026-12-04T04:21:15.932186Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 150.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60342:2026-12-04T04:21:17.044286Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 169.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60453:2026-12-04T04:21:18.151391Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 169.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60534:2026-12-04T04:21:19.215328Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 130.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60605:2026-12-04T04:21:20.256667Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 117.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60684:2026-12-04T04:21:21.281640Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 138.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60869:2026-12-04T04:21:22.394367Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 166.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:60974:2026-12-04T04:21:23.437039Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 172.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61053:2026-12-04T04:21:24.538863Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 159.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61132:2026-12-04T04:21:25.579840Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 114.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61221:2026-12-04T04:21:26.630567Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 114.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61391:2026-12-04T04:21:27.690039Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61476:2026-12-04T04:21:28.769887Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 107.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61548:2026-12-04T04:21:29.784011Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61636:2026-12-04T04:21:30.860080Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 161.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61705:2026-12-04T04:21:31.879199Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 160.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61893:2026-12-04T04:21:32.923038Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 155.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:61981:2026-12-04T04:21:33.947213Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 120.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62061:2026-12-04T04:21:34.993671Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 113.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62157:2026-12-04T04:21:36.004768Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 117.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62245:2026-12-04T04:21:37.081423Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 136.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62430:2026-12-04T04:21:38.170054Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62511:2026-12-04T04:21:39.252410Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62590:2026-12-04T04:21:40.272890Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 149.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62690:2026-12-04T04:21:41.284203Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62763:2026-12-04T04:21:42.323334Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 145.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:62947:2026-12-04T04:21:43.323491Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63019:2026-12-04T04:21:44.391798Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 164.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63115:2026-12-04T04:21:45.468330Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 148.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63202:2026-12-04T04:21:46.488890Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 105.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63292:2026-12-04T04:21:47.560453Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 93.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63471:2026-12-04T04:21:48.570535Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63552:2026-12-04T04:21:49.637166Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 83.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63621:2026-12-04T04:21:50.650669Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63699:2026-12-04T04:21:51.695910Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:63824:2026-12-04T04:21:52.731129Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 130.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64010:2026-12-04T04:21:53.804417Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 102.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64103:2026-12-04T04:21:54.891892Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 118.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64172:2026-12-04T04:21:55.984957Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 100.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64239:2026-12-04T04:21:57.074856Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 101.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64326:2026-12-04T04:21:58.103611Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 124.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64505:2026-12-04T04:21:59.199377Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 116.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64605:2026-12-04T04:22:00.241232Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 149.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64689:2026-12-04T04:22:01.290210Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 92.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64768:2026-12-04T04:22:02.404272Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:64852:2026-12-04T04:22:03.425187Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 113.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65021:2026-12-04T04:22:04.453591Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 106.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65099:2026-12-04T04:22:05.539929Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.7 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65192:2026-12-04T04:22:06.577530Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 80.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65283:2026-12-04T04:22:07.626243Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65372:2026-12-04T04:22:08.657094Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 104.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65573:2026-12-04T04:22:09.750543Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 121.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65655:2026-12-04T04:22:10.822511Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 111.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65738:2026-12-04T04:22:11.910779Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65831:2026-12-04T04:22:13.007020Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 94.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65908:2026-12-04T04:22:14.009369Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.0 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66084:2026-12-04T04:22:15.086785Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 96.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66159:2026-12-04T04:22:16.188981Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 78.8 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66238:2026-12-04T04:22:17.196315Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 84.4 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66318:2026-12-04T04:22:18.223434Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 87.6 narrowed; groups 0.0 sk
+ipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66403:2026-12-04T04:22:19.245123Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 132.9 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66571:2026-12-04T04:22:20.297770Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.1 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66644:2026-12-04T04:22:21.375554Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 123.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66737:2026-12-04T04:22:22.483728Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 127.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66826:2026-12-04T04:22:23.497547Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 108.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66900:2026-12-04T04:22:24.559517Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 131.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67074:2026-12-04T04:22:25.565629Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 167.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67162:2026-12-04T04:22:26.629852Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 157.8 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67248:2026-12-04T04:22:27.662933Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 108.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67341:2026-12-04T04:22:28.722466Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 160.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67447:2026-12-04T04:22:29.807780Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 161.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67634:2026-12-04T04:22:30.872134Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 145.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67725:2026-12-04T04:22:31.962087Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 156.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67795:2026-12-04T04:22:33.005816Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 148.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67877:2026-12-04T04:22:34.041456Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 148.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67967:2026-12-04T04:22:35.133091Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 156.4 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68135:2026-12-04T04:22:36.166008Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 151.6 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68214:2026-12-04T04:22:37.178445Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 146.2 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68328:2026-12-04T04:22:38.217839Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 172.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68411:2026-12-04T04:22:39.218097Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 185.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68503:2026-12-04T04:22:40.259976Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 153.3 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68700:2026-12-04T04:22:41.318188Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 154.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68806:2026-12-04T04:22:42.330173Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 183.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68901:2026-12-04T04:22:43.415136Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 166.7 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69010:2026-12-04T04:22:44.452332Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 182.5 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69104:2026-12-04T04:22:45.502583Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 183.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69309:2026-12-04T04:22:46.520535Z  INFO d
+arner_gpu::host::place: narrow barriers per frame (DARNER_NARROW_BARRIERS mask=0x1): place 165.0 narrowed; groups 0.0 s
+kipped, 0.0 narrowed, 0.0 global; legacy_buf 0.0 skipped, 0.0 narrowed, 0.0 global; sync 0.0 skipped, 0.0 global
+
+========== RESOURCE STATE WARNINGS ==========
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:65799:2026-12-04T04:22:12.769964Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015EC3
+FB8330:'darner host list 2514'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66039:2026-12-04T04:22:14.548177Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using SetComputeRootShaderResourceView on Command List
+ (0x0000015EB236CD20:'darner host list 1740'): Resource state (0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER) of
+ resource (0x00000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a
+root shader resource.  Expected State Bits (all): 0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, Actual State: 0
+x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Missing State: 0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURC
+E. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66053:2026-12-04T04:22:14.750595Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015D98
+C5A050:'darner host list 1274'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66123:2026-12-04T04:22:15.501377Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015DE2
+AB3A20:'darner host list 1034'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66683:2026-12-04T04:22:21.787237Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015D09
+AB7B50:'darner host list 867'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x00
+000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+ Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_ST
+ATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66870:2026-12-04T04:22:23.970377Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015D09
+DC6660:'darner host list 2086'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67377:2026-12-04T04:22:28.841951Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015823
+8BFF30:'darner host list 733'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x00
+000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+ Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_ST
+ATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67856:2026-12-04T04:22:34.025664Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015D98
+9D90F0:'darner host list 1264'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68679:2026-12-04T04:22:41.304133Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015DDF
+2E1F70:'darner host list 1505'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68875:2026-12-04T04:22:43.283590Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015D35
+E62040:'darner host list 964'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x00
+000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+ Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_ST
+ATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69070:2026-12-04T04:22:45.111993Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x000001558E
+513D00:'darner host list 2095'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69254:2026-12-04T04:22:45.973064Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015EDF
+B5DA40:'darner host list 2030'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69255:2026-12-04T04:22:45.973071Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using SetComputeRootShaderResourceView on Command List
+ (0x0000015D0A5A3050:'darner host list 2687'): Resource state (0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER) of
+ resource (0x00000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a
+root shader resource.  Expected State Bits (all): 0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, Actual State: 0
+x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Missing State: 0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURC
+E. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69276:2026-12-04T04:22:46.236890Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x000001603A
+1E5250:'darner host list 2359'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69364:2026-12-04T04:22:46.793600Z  WARN d
+arner_gpu::host: D3D12: ID3D12CommandQueue::ExecuteCommandLists: Using IASetVertexBuffers on Command List (0x0000015EC4
+235230:'darner host list 2520'): Resource state (0x40: D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE) of resource (0x0
+0000155BFF2D300:'title buffer 0x29a0000+0xae00000 on the card') (subresource: 0) is invalid for use as a vertex buffer.
+  Expected State Bits (all): 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, Actual State: 0x40: D3D12_RESOURCE_S
+TATE_NON_PIXEL_SHADER_RESOURCE, Missing State: 0x1: D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER. id=538 severity=1
+
+========== GPU / MEMORY ==========
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:66872:2026-12-04T04:22:24.099382Z  INFO d
+arner_gpu::host: memory now: committed 35858 MB, the card's own 13802 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9106 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67108:2026-12-04T04:22:25.607743Z  INFO d
+arner_gpu::host: memory now: committed 35890 MB, the card's own 13808 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9094 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67209:2026-12-04T04:22:27.144285Z  INFO d
+arner_gpu::host: memory now: committed 35865 MB, the card's own 13816 MB in use of a budget of 14336 MB, the PC's share
+d with the card 9088 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67320:2026-12-04T04:22:28.666343Z  INFO d
+arner_gpu::host: memory now: committed 35945 MB, the card's own 13827 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9162 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67586:2026-12-04T04:22:30.191335Z  INFO d
+arner_gpu::host: memory now: committed 35941 MB, the card's own 13815 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9139 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67695:2026-12-04T04:22:31.701987Z  INFO d
+arner_gpu::host: memory now: committed 35991 MB, the card's own 13819 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9166 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67831:2026-12-04T04:22:33.214880Z  INFO d
+arner_gpu::host: memory now: committed 36134 MB, the card's own 13827 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9260 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:67933:2026-12-04T04:22:34.723589Z  INFO d
+arner_gpu::host: memory now: committed 36113 MB, the card's own 13803 MB in use of a budget of 14336 MB, the PC's share
+d with the card 9199 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68166:2026-12-04T04:22:36.233819Z  INFO d
+arner_gpu::host: memory now: committed 36098 MB, the card's own 13807 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9163 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68269:2026-12-04T04:22:37.749953Z  INFO d
+arner_gpu::host: memory now: committed 36021 MB, the card's own 13830 MB in use of a budget of 14336 MB, the PC's share
+d with the card 9172 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68450:2026-12-04T04:22:39.259495Z  INFO d
+arner_gpu::host: memory now: committed 35982 MB, the card's own 13851 MB in use of a budget of 14337 MB, the PC's share
+d with the card 9185 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68650:2026-12-04T04:22:40.762861Z  INFO d
+arner_gpu::host: memory now: committed 35993 MB, the card's own 13861 MB in use of a budget of 14336 MB, the PC's share
+d with the card 9173 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68785:2026-12-04T04:22:42.277464Z  INFO d
+arner_gpu::host: memory now: committed 36025 MB, the card's own 13896 MB in use of a budget of 14336 MB, the PC's share
+d with the card 9154 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:68942:2026-12-04T04:22:43.788915Z  INFO d
+arner_gpu::host: memory now: committed 36006 MB, the card's own 13901 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9151 MB in use
+C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-041426-1444.log:69081:2026-12-04T04:22:45.313492Z  INFO d
+arner_gpu::host: memory now: committed 36097 MB, the card's own 13902 MB in use of a budget of 14355 MB, the PC's share
+d with the card 9216 MB in use
+
