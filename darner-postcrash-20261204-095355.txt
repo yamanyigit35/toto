@@ -1,0 +1,252 @@
+﻿=== POST CRASH DIAGNOSTIC ===
+
+=== EXECUTABLES ===
+
+
+Path     : C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\darner.exe
+Size     : 21150720
+Modified : 4.12.2026 07:54:40
+SHA256   : 907CE3EACEF1598FFE90F0634E7BAE85832A5193A38DC83ABC8B79356EAED973
+
+
+
+
+
+
+Path     : C:\Users\yigit\Desktop\codefloe.com--trustno1--darner\target\diag\darner.exe
+Size     : 25116160
+Modified : 4.12.2026 05:13:33
+SHA256   : CB8C0F2FCB7103C403DE8A575A2259619C2C2ECBFE52185286C29E90B7E28F7D
+
+
+
+
+
+=== DEBUG SETTINGS ===
+DARNER_D3D12_DEBUG=0
+DARNER_D3D12_DRED=light
+DARNER_D3D12_GBV=0
+
+=== DAR​​NER CRASH SUMMARY ===
+  #23 amdxc64.dll+0x1c1ee4
+  #24 amdxc64.dll+0x1c1897
+  #25 amdxc64.dll+0x1bdba3
+  #26 amdxc64.dll+0x25b037
+  #27 amdxc64.dll+0x236490
+  #28 amdxc64.dll+0x2660d7
+  #29 D3D12Core.dll+0x4edd9
+  #30 D3D12Core.dll+0x2232a
+  #31 D3D12Core.dll+0x2324e
+  #32 D3D12Core.dll+0x21e5c
+  #33 D3D12Core.dll+0x247b0
+  #34 D3D12Core.dll+0x5e635
+  #35 d3d12.dll+0x5537
+  #36 D3D12Core.dll+0x609fa
+  #37 D3D12Core.dll+0x5f210
+  #38 darner.exe+0x237f9d
+  #39 darner.exe+0x22e4f9
+
+unix time 1796308377, process 8912
+Darner: unhandled exception 0xc0000005 at amdxc64.dll+0x861b9f (read 0x8: nothing mapped there)
+  rax 0x2227d05d340 rbx 0x2227b50f460 rcx 0x0 rdx 0x2227cc041c8 rsi 0x2227b6d1880 rdi 0x2227b6dd248 rsp 0xf3b89f9580 rbp 0x1
+  r8 0x2227b50f460 r9 0x2227b6dd280 r10 0x6007840000c00 r11 0xf3b89f95c8 r12 0x6907000000000 r13 0x2227b6f41e0 r14 0x2227b6dd248 r15 0x0
+  #0  amdxc64.dll+0x861b9f
+  #1  amdxc64.dll+0x957eba
+  #2  amdxc64.dll+0x959456
+  #3  amdxc64.dll+0x957814
+  #4  amdxc64.dll+0x864d5d
+  #5  amdxc64.dll+0x955d16
+  #6  amdxc64.dll+0x676605
+  #7  amdxc64.dll+0x6779d1
+  #8  amdxc64.dll+0x68e6a9
+  #9  amdxc64.dll+0x67fbf1
+  #10 amdxc64.dll+0x5de4b7
+  #11 amdxc64.dll+0x64e489
+  #12 amdxc64.dll+0x6501a7
+  #13 amdxc64.dll+0x6323a5
+  #14 amdxc64.dll+0x64e36d
+  #15 amdxc64.dll+0x61ac8a
+  #16 amdxc64.dll+0x61a044
+  #17 amdxc64.dll+0x62d167
+  #18 amdxc64.dll+0x62ba44
+  #19 amdxc64.dll+0x5dfa24
+  #20 amdxc64.dll+0x5e1757
+  #21 amdxc64.dll+0x63114d
+  #22 amdxc64.dll+0x5df577
+  #23 amdxc64.dll+0x1c1ee4
+  #24 amdxc64.dll+0x1c1897
+  #25 amdxc64.dll+0x1bdba3
+  #26 amdxc64.dll+0x25b037
+  #27 amdxc64.dll+0x236490
+  #28 amdxc64.dll+0x2660d7
+  #29 D3D12Core.dll+0x4edd9
+  #30 D3D12Core.dll+0x2232a
+  #31 D3D12Core.dll+0x2324e
+  #32 D3D12Core.dll+0x21e5c
+  #33 D3D12Core.dll+0x247b0
+  #34 D3D12Core.dll+0x5e635
+  #35 d3d12.dll+0x5537
+  #36 D3D12Core.dll+0x609fa
+  #37 D3D12Core.dll+0x5f210
+  #38 darner.exe+0x237f9d
+  #39 darner.exe+0x22e4f9
+  title said: WER - Saving t:\darner-20261203-173257-8912.crash.log - 2202 bytes
+
+unix time 1796348783, process 19576
+Darner: host GPU failure: relay: the device was lost before fence value 7116 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796348867, process 22808
+Darner: host GPU failure: relay: the device was lost before fence value 11346 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796349185, process 23088
+Darner: host GPU failure: relay: the device was lost before fence value 31535 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796349481, process 19552
+Darner: host GPU failure: relay: the device was lost before fence value 25401 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796349680, process 15704
+Darner: host GPU failure: relay: the device was lost before fence value 10638 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796349869, process 19316
+Darner: host GPU failure: relay: the device was lost before fence value 10818 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796350511, process 9592
+Darner: host GPU failure: relay: the device was lost before fence value 11093 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796350948, process 9356
+Darner: host GPU failure: relay: the device was lost before fence value 11642 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796353087, process 22812
+Darner: host GPU failure: relay: the device was lost before fence value 86809 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796354188, process 2792
+Darner: host GPU failure: relay: the device was lost before fence value 7093 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796355565, process 12628
+Darner: host GPU failure: relay: the device was lost before fence value 28822 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+unix time 1796366870, process 11428
+Darner: host GPU failure: relay: the device was lost before fence value 7893 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+
+
+=== LATEST CRASH FILE ===
+File: C:\Users\yigit\AppData\Local\darner\data\7952987A\temp\darner-20261203-173257-8912.crash.log
+
+###### DEBUG INFO ######
+
+========= SYSTEM INFO =========
+Game Running Time: 0h:0m:0s
+Game Timestamp: [T:9373745]
+Game State: System Init [T:9373190]
+Frame: 0
+Paused: No
+Streaming Requests: 0
+TileHeap: used (420Mb) - total (3977Mb)
+
+========= MEMORYINFO =========
+Game Virtual: 0/0
+Resource Virtual: 0/0
+Game Physical: 0/0
+Resource Physical: 0/0
+Unused: 0/0
+Pool: 0/0
+OS: 0/0
+Game External: 0/0
+OS External: 0/0
+
+========= MISC INFO =========
+SharedId: 30aed3a7833311dd8ef608d201de487d
+Game Environment: unknown
+Game Locale: EU
+Game SKU: ROW
+TitleID: 7952987a
+Conole Type: Lockhart
+Sandbox: RETAIL
+Version: 930.048.020-vb_sub_story
+Camera Position: <262144.000000, 262144.000000, 21600.000000>
+Camera Front: <0.000000, 1.000000, 0.000000>
+Game Time: (0:0)
+System Language: English
+
+========= MISSION =========
+Current Mission Name: 0x00000000 [F:0]
+Current Mission Stage: 0x00000000 [F:0]
+Last Mission Name: 0x00000000
+Current SRL Name:  [T:0]
+Current SRL State:  [T:0]
+
+========= ANIMSCENE =========
+Current AnimScene: 0x0 [T:0]
+
+========= SCRIPT =========
+Current script program: 0x0 [T:0]
+Currently running script threads: 0
+
+========= PLAYER =========
+Position: <0.000000, 0.000000, 0.000000> [T:0]
+Wanted Level: 0 [T:0]
+Arrest State: None [T:0]
+Player Health: 0.00/0.00 [T:0]
+Health State: Healthy [T:0]
+Current Vehicle:  [T:0]
+
+========= POOLS =========
+ - NOTHING: 0/0
+ - BUILDING: 0/0
+ - VEHICLE: 0/0
+ - PED: 0/0
+ - OBJECT: 0/0
+ - PORTAL: 0/0
+ - MLO: 0/0
+ - NOTINPOOLS: 0/0
+ - PARTICLESYSTEM: 0/0
+ - LIGHT: 0/0
+ - LIGHTEMITTER: 0/0
+ - COMPOSITE: 0/0
+ - INSTANCE_LIST: 0/0
+ - GRASS_INSTANCE_LIST: 0/0
+ - VEHICLEGLASSCOMPONENT: 0/0
+
+========= PEDS =========
+Peds: 0/0 (real: 0, dummy: 0)
+ - mission: 0
+ - scenario: 0
+ - wander: 0
+ - perschar: 0
+ - other: 0
+
+========= VEHICLES =========
+Cars: 0/0 (real: 0(0 traffic), dummy: 0, superdummy: 0) - clones: 0
+ - ambient: 0
+ - mission: 0
+ - parked: 0
+ - reusePool: 0
+ - scriptExtensions: 0
+ - scriptHandlers: 0
+
+========= NETWORK =========
+Telemetry PlSesId: 0
+
+========= ANIMMISC =========
+Misc Pool Usages:
+ - CObjects: 0
+ - CMoveObjects: 0
+ - CObjectAnimationComponents: 0
+ - CWeapons: 0
+ - CPedEquippedWeapons: 0
+
+###### END OF DEBUG INFO ######
+
+=== WINDOWS EVENTS: 09:47:30-09:50:30 ===
+
+
+TimeCreated      : 4.12.2026 09:47:51
+LogName          : System
+Id               : 4101
+ProviderName     : Display
+LevelDisplayName : Uyarı
+Message          : amduw23g-206168-19ec2a11 görüntü sürücüsü yanıt vermeyi kesti ve başarıyla bu durumdan kurtuldu.
+
+
+
+
