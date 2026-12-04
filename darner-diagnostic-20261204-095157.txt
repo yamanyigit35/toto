@@ -1,0 +1,193 @@
+﻿=== DARNER DIAGNOSTIC ===
+Log: C:\Users\yigit\AppData\Local\darner\logs\darner-play-20261204-064709-11428.log
+Modified: 12/04/2026 09:47:50
+Size: 3164771 bytes
+
+=== SESSION HEADER ===
+# console=series-x build=release version=v2026.12.03.02 switches: DARNER_ADAPTER=AMD Radeon RX 9070 XT DARNER_ADVISOR=0 DARNER_ALLOCATOR_TRIM=1 DARNER_AMBIENT=0.8 DARNER_AMBIENT_AIR=0.5 DARNER_AMBIENT_SPECULAR=1 DARNER_ASK_JOIN_COST=1 DARNER_BUDGET_PACK=1 DARNER_BVH_MISS=1 DARNER_CARD_ALL=1 DARNER_CARD_BUFFERS_MIN_KB=64 DARNER_CARD_CPU_FILE=1 DARNER_CARD_REHASH_RUNS=1 DARNER_CARD_STEPS=2 DARNER_CBV_ALIGN=1 DARNER_D3D12_DEBUG=0 DARNER_D3D12_DRED=light DARNER_D3D12_GBV=0 DARNER_DLSS_MODE=quality DARNER_DLSS_NR=1 DARNER_DLSS_PRESET=auto DARNER_DLSS_RR=0 DARNER_DLSS_WINDOW_HOLD=1 DARNER_EARLY_DEPTH=1 DARNER_EXACT64=71883e40620a567a+7168dd781ca7efb9 DARNER_FIDELITYFX_DIR=C:\Users\yigit\AppData\Local\victory\amd-fidelityfx DARNER_FPS_LINE=1 DARNER_FRAMEGEN_ROOM_RESERVE=1 DARNER_FRAMEGEN_X=2 DARNER_FRAME_INTERVAL_US=8333 DARNER_FSR_FRAMEGEN=4 DARNER_FULLSCREEN=1 DARNER_HEAP_SYNC_AT_SUBMIT=1 DARNER_HEAP_SYNC_FIRST=1 DARNER_HEAP_TWIN=1 DARNER_HELPER_PRIORITY=1 DARNER_INDIRECT_BATCH=2 DARNER_INDIRECT_WINDOW=1 DARNER_JOIN_COPIES=1 DARNER_JOIN_PARTS=8 DARNER_KEEP_SHOWN=2 DARNER_LAZY_COMPARE_MB=64 DARNER_LAZY_NARROW=1 DARNER_LEAVE_OUT=02384a60fda6f2d0,731a39171b568298,cad3ecfdcdcf2a7d DARNER_LEVELS_ON_DEMAND=0 DARNER_MAP_THREADS=1 DARNER_MENU_ARGS=play $env:DARNER_MENU_EXE --res '1440' --dlss 'quality' --fg-type 'auto' --fps 1000 DARNER_MENU_CONSOLE=series-x DARNER_MENU_CWD=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK DARNER_MENU_DLSS=quality DARNER_MENU_EXE=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\game_scarlett_master.exe DARNER_MENU_FG_TYPE=fsr4 DARNER_MENU_FILE=C:\Users\yigit\AppData\Local\darner\darner-settings.txt DARNER_MENU_FPS=120 DARNER_MENU_FRAMEGEN=2 DARNER_MENU_PLAY=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK\darner.exe DARNER_MENU_PRESET=custom DARNER_MENU_RES=1440 DARNER_MENU_RT=off DARNER_MENU_S_OUT= DARNER_MENU_S_RES=720 DARNER_MENU_ULTRA=0 DARNER_MNK=1 DARNER_MNK_BINDINGS=C:\Users\yigit\AppData\Local\darner\bindings.ini DARNER_MOUSE_CAPTURE=1 DARNER_NAN_SCRUB=1 DARNER_NARROW_BARRIERS=place DARNER_NATIVE_1440P=1 DARNER_NONCOHERENT_NO_BACK=1 DARNER_PAGE_BUFFERS=3 DARNER_PAINTED_EVERY=4 DARNER_PANEL=1 DARNER_PASSES_HOT=1 DARNER_PC_FSR=1 DARNER_PIPELINE_BOOK=1 DARNER_PLACED_CONSTANTS=0 DARNER_POOL_SMALL=auto DARNER_PRELOAD_JOBS=0 DARNER_PRELUDE_UPLOADS=1 DARNER_PROBE_NEUTRAL=0 DARNER_QUEUE_HOST_TEXTURES=0 DARNER_QUIET_WAITS=1 DARNER_RELAY=2 DARNER_RELAY_COPY=1 DARNER_RIPE_BLOCKS=0 DARNER_RR_PRESET=f DARNER_SAMPLED_EVICT=0 DARNER_SAMPLED_MARKS=0 DARNER_SHADOW_LIFT=0 DARNER_SHARPEN=0 DARNER_SHOW_AFTER=1 DARNER_SHOW_NEW_LATER=1 DARNER_SLOT_EVICT=1 DARNER_SOFT_VIEWS=copies DARNER_SPANS_QUICK=1 DARNER_SYNC_FINE=1 DARNER_SYNC_IN_PLACE=1 DARNER_TABLED_REREAD=1 DARNER_TABLE_SAME=1 DARNER_TEXSPK_PASS_MS=8 DARNER_TEXTURE_CATCHUP=1 DARNER_TEXTURE_NO_WAIT=1 DARNER_TEXTURE_POOL=1 DARNER_TEXTURE_QUALITY=high DARNER_TEXTURE_ROOM_PERCENT=80 DARNER_TEXTURE_SOFT_MB=3000 DARNER_TEXTURE_STAGE_MS=24 DARNER_TEX_PARK=1 DARNER_THIN=1 DARNER_TITLE_AFFINITY=free DARNER_TITLE_PRIORITY_MAX=0 DARNER_UPLOAD_AHEAD=1 DARNER_VEHICLE_AUTO_CENTER=1 DARNER_VIEW_START_REMAINDER=0 DARNER_WAIT_SHARE=1 DARNER_WC_NO_BACK=1 DARNER_WC_NO_BACK_MIN_KB=1024 DARNER_WIDE_BACK=1 DARNER_WRITE_SITES=auto
+2026-12-04T06:47:09.911026Z  INFO darner_gpu::host: crash tracing on (device-removed data; DARNER_D3D12_DRED=0: off) faults=true breadcrumbs=false markers=false
+2026-12-04T06:47:10.125776Z  INFO darner_gpu::host: host device on the card the monitor is on, else the one with the most memory of its own (DARNER_ADAPTER names another) adapter=AMD Radeon RX 9070 XT own_memory_mb=16191
+2026-12-04T06:47:10.125834Z  INFO darner_gpu::tdr: GPU timeout detection (TdrLevel, TdrDelay, TdrDdiDelay) level=default delay=default ddi_delay=default
+2026-12-04T06:47:10.125891Z  INFO darner_gpu::pipeline::samplers: static samplers made in the order of the cache's list samplers=0
+2026-12-04T06:47:10.125902Z  INFO darner_gpu::host: host wave lanes min=32 max=64
+2026-12-04T06:47:10.126017Z  INFO darner_gpu::host: host shader model model=6.8 runtime=Some("C:\\Users\\yigit\\Downloads\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\D3D12\\D3D12Core.dll")
+2026-12-04T06:47:10.126037Z  INFO darner_gpu::pipeline::refused: host shader caps shader_model=6.8 wave_min=32 wave_max=64 wave_ops=true native16=true int64=true doubles=true rovs=true barycentrics=true typed_uav_loads=true no_typed_load="" binding_tier=3 mesh_tier=10 atomic64_typed=true atomic64_heap=true
+2026-12-04T06:47:10.130068Z  INFO darner_gpu::host: host D3D12 device ready
+2026-12-04T06:47:10.130161Z  INFO darner_gpu::host: memory separation: placement switches set: DARNER_CARD_BUFFERS_MIN_KB=64, DARNER_CARD_ALL=1, DARNER_WC_NO_BACK=1, DARNER_RELAY_COPY=1, DARNER_CARD_STEPS=2
+2026-12-04T06:47:10.130190Z  WARN darner_gpu::host: memory separation: DARNER_CARD_ALL gives refused copies a second system-memory side, counted with the card copies; it does not make them device-local
+2026-12-04T06:47:10.249182Z  INFO darner_hle::modules::fidelityfx::pc: PC FidelityFX upscaling available count=3 offered=["4.1.2", "3.1.6", "2.3.4"] selected="4.1.2" dll=C:\Users\yigit\AppData\Local\victory\amd-fidelityfx\amd_fidelityfx_upscaler_dx12.dll
+2026-12-04T06:47:10.270669Z  INFO darner_gpu::streamline::fsr: FidelityFX frame generation: signed SDK libraries loaded folder=C:\Users\yigit\AppData\Local\victory\amd-fidelityfx ml=true
+2026-12-04T06:47:10.610550Z  INFO darner_loader::tls: static TLS redirected index=24 patched=53246
+2026-12-04T06:47:10.610556Z  INFO darner_loader::windows: image mapped base=0x7ffb88440000 preferred=0x140000000 path=C:\Users\yigit\AppData\Local\darner\cache\images/native-2560x1440-upscaler-quality-sdr\darner-image-b99f876b74d4a77f.dll
+2026-12-04T06:47:10.616402Z  INFO darner_hle::modules::files: virtual drive drive=G root=C:\Users\yigit\Downloads\GTA6.Xbox.v1.0.2.1-CYBERLEEK hides_host_drive=false
+2026-12-04T06:47:10.616574Z  INFO darner_hle::modules::files: virtual drive drive=T root=C:\Users\yigit\AppData\Local\darner\data\7952987A/temp hides_host_drive=false
+2026-12-04T06:47:11.187606Z  INFO darner_loader::windows: image mapped base=0x7ffc615e0000 preferred=0x180000000 path=C:\Users\yigit\AppData\Local\darner\cache\images/native-2560x1440-upscaler-quality-sdr\darner-image-2d3fbea0ca5034e7.dll
+
+=== LAST 80 WARNINGS / ERRORS ===
+2026-12-04T06:47:44.172962Z  WARN darner_gpu::draw: reflections' miss program left out for opaque surfaces: ray tracing off or DARNER_RAYMISS_KEEP=0 (=1 runs it)
+2026-12-04T06:47:50.643362Z ERROR darner_gpu::host: relay: the device was lost before fence value 7893 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+2026-12-04T06:47:50.643427Z ERROR darner_gpu::host: when the host device went: the submitting thread was preparing a submission (3 submissions of ours were still on the card), of 28 lists, for 6327.0 ms; pipeline library: no call running; its file is mapped (1940896 bytes), the handle kept open; this run has not replaced the file; 0 of the 474 pages looked at read as zeros now; objects let go at once 0 and after a running submission 179728; submissions started 7896 finished 7892; host lists alive 1096 (1 never used), preludes alive 46; the last 96 things done, newest last:
+2026-12-04T06:47:50.643474Z ERROR darner_gpu::host: device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); device-removed data (faulting address kept true, breadcrumbs kept false); no page fault (a hang or a reset, not a bad address); breadcrumbs not kept in this run
+
+=== FAILURE CONTEXT ===
+2026-12-04T06:47:44.280457Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4880a7980 frame=3380 stage="pixel" size=10296 hash=15c34c906ac8b908
+2026-12-04T06:47:44.280635Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486185080 frame=3380 stage="compute" size=2468 hash=b7de1a805fbbac3c
+2026-12-04T06:47:44.281252Z  INFO darner_gpu::draw: buffer views of the heap made ready for shaders that pick them by index slots=83128 views=82490 copies=4183 mb=2456 ms=921
+2026-12-04T06:47:44.296935Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c749518800 frame=3380 stage="vertex" size=1408 hash=3c5c65da75c5a0ad
+2026-12-04T06:47:44.296941Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c749518800 frame=3380 stage="pixel" size=1396 hash=1d4d2029c33ad76f
+2026-12-04T06:47:44.300965Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4880a3f80 frame=3380 stage="compute" size=7132 hash=00167d58cc5a78d7
+2026-12-04T06:47:44.301838Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xd68da4580 len=0x2ae068
+2026-12-04T06:47:44.303687Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486166a00 frame=3380 stage="compute" size=908 hash=19e215b47ff9112a
+2026-12-04T06:47:44.303703Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c480bfc280 frame=3380 stage="compute" size=916 hash=ec4528c014a996ca
+2026-12-04T06:47:44.303714Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486278c80 frame=3380 stage="compute" size=992 hash=058b0f6379a8e312
+2026-12-04T06:47:44.303724Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486185900 frame=3380 stage="compute" size=1120 hash=4115dd63f99a09d7
+2026-12-04T06:47:44.303725Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486189000 frame=3380 stage="compute" size=948 hash=eccf008b413ba7b1
+2026-12-04T06:47:44.303739Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486235c80 frame=3380 stage="compute" size=5692 hash=251d57fa0adf0b53
+2026-12-04T06:47:44.303752Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486275a00 frame=3380 stage="compute" size=2268 hash=5da83868971acee9
+2026-12-04T06:47:44.329615Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486274b00 frame=3380 stage="compute" size=7744 hash=a64f464c720ebaed
+2026-12-04T06:47:44.342385Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ebc00 frame=3380 stage="vertex" size=1084 hash=afad629131a4d329
+2026-12-04T06:47:44.343352Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4afb8f280 frame=3380 stage="compute" size=2796 hash=da2fdff4709c3189
+2026-12-04T06:47:44.343460Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486182c00 frame=3380 stage="compute" size=2284 hash=4fcf26015f70eecf
+2026-12-04T06:47:44.344547Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xdb1d39d00 len=0x117500
+2026-12-04T06:47:44.347066Z  INFO darner_gpu::resource: depth texture with unordered access: lazy twin made resource=0x1c74882c900 desc=ResourceDesc { dimension: 3, alignment: 0, width: 256, height: 256, depth_or_array_size: 3, mip_levels: 1, format: 53, sample_count: 1, sample_quality: 0, layout: 0, flags: 2150629382 } twin=true
+2026-12-04T06:47:44.371629Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ebd80 frame=3380 stage="vertex" size=7480 hash=8157a974717876a9
+2026-12-04T06:47:44.371636Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ebd80 frame=3380 stage="pixel" size=3940 hash=3ded230430ee2590
+2026-12-04T06:47:44.381042Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4865a0c00 frame=3380 stage="compute" size=4716 hash=c42a31951201f9a0
+2026-12-04T06:47:44.381070Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4865a1800 frame=3380 stage="compute" size=45540 hash=5062bc7a48e842f8
+2026-12-04T06:47:44.381088Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4865a1c00 frame=3380 stage="compute" size=34020 hash=5279ae36796c31fc
+2026-12-04T06:47:44.381700Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xd5d4edd00 len=0x200000
+2026-12-04T06:47:44.381720Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xd5d8edd00 len=0x200000
+2026-12-04T06:47:44.395697Z  INFO darner_gpu::descriptor::host: unordered access view of a depth texture resource=0x1c99bfb2500 view=Some([41, 4, 0, 0, 13, 0, 0, 53, 992999680, 53])
+2026-12-04T06:47:44.396055Z  INFO darner_gpu::descriptor::host: unordered access view of a depth texture resource=0x1c99bce1d00 view=Some([56, 4, 0, 0, 0, 0, 0, 53, 992999680, 53])
+2026-12-04T06:47:44.396069Z  INFO darner_gpu::descriptor::host: unordered access view of a depth texture resource=0x1c99bce1d00 view=Some([62, 4, 0, 1, 0, 0, 0, 53, 992999680, 53])
+2026-12-04T06:47:44.396637Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ec000 frame=3380 stage="vertex" size=1252 hash=ca5fa787aecf4e22
+2026-12-04T06:47:44.396641Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ec000 frame=3380 stage="pixel" size=1072 hash=1092022f53279ee7
+2026-12-04T06:47:44.396842Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xd89050d00 len=0x600000
+2026-12-04T06:47:44.399754Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xd8ba77000 len=0xc00000
+2026-12-04T06:47:44.400673Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486254580 frame=3380 stage="compute" size=2668 hash=bf59ac28a62312e6
+2026-12-04T06:47:44.406575Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ebf00 frame=3380 stage="vertex" size=992 hash=dfafaf385b2f94e8
+2026-12-04T06:47:44.406581Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c9b69ebf00 frame=3380 stage="pixel" size=932 hash=3fcf2e878b000017
+2026-12-04T06:47:44.407079Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486161a80 frame=3380 stage="compute" size=1996 hash=93fb87bdc7295d2b
+2026-12-04T06:47:44.407115Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4b1e4a800 frame=3380 stage="compute" size=2428 hash=3a3c2b3f2364d207
+2026-12-04T06:47:44.407175Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4afbffd00 frame=3380 stage="compute" size=1704 hash=ca7946cd9fb13845
+2026-12-04T06:47:44.407735Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4b1e4fe80 frame=3380 stage="compute" size=3996 hash=7d165f4398252728
+2026-12-04T06:47:44.409276Z  INFO darner_gpu::list: a texture to buffer copy (a read back) copies=3 made=Ok(()) source=Some("5x1 f2 mips 1") source_kind=0 destination_kind=1 destination_offset=0 destination_bytes=Some(80)
+2026-12-04T06:47:44.423914Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c48627a800 frame=3380 stage="compute" size=4568 hash=2c21eabe9e9c0bd4
+2026-12-04T06:47:44.423991Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486259480 frame=3380 stage="compute" size=1820 hash=433cc979eb566e2f
+2026-12-04T06:47:44.424007Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486259380 frame=3380 stage="compute" size=1460 hash=5ee34f7a7bdae85b
+2026-12-04T06:47:44.424024Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486167e00 frame=3380 stage="compute" size=1784 hash=5b7af3b2c2cfe892
+2026-12-04T06:47:44.424032Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486259500 frame=3380 stage="compute" size=1768 hash=3e828912260f63e1
+2026-12-04T06:47:44.424051Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4880a4000 frame=3380 stage="compute" size=3232 hash=9e096a1111c6faaa
+2026-12-04T06:47:44.424094Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c48618ae80 frame=3380 stage="compute" size=1528 hash=00bcbbf278ee3d9d
+2026-12-04T06:47:44.424278Z  INFO darner_gpu::list: a texture to buffer copy (a read back) copies=4 made=Ok(()) source=Some("1x1 f2 mips 1") source_kind=0 destination_kind=1 destination_offset=0 destination_bytes=Some(16)
+2026-12-04T06:47:44.462581Z  INFO darner_gpu::ambient: a stand-in for the indirect light role=Alpha size=[32, 16] level=0.800000011920929 constant=0.0
+2026-12-04T06:47:44.462596Z  INFO darner_gpu::ambient: a stand-in for the indirect light role=Alpha size=[32, 16] level=0.800000011920929 constant=0.0
+2026-12-04T06:47:44.462610Z  INFO darner_gpu::ambient: a stand-in for the indirect light role=Resolve size=[1706, 960] level=0.800000011920929 constant=0.0
+2026-12-04T06:47:44.462625Z  INFO darner_gpu::ambient: a stand-in for the indirect light role=Resolve size=[1706, 960] level=0.800000011920929 constant=0.0
+2026-12-04T06:47:44.462646Z  INFO darner_gpu::ambient: a stand-in for the indirect light role=Air size=[107, 60] level=0.800000011920929 constant=0.0
+2026-12-04T06:47:44.462680Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486254680 frame=3380 stage="compute" size=1800 hash=57618bcd8cc9101e
+2026-12-04T06:47:44.462862Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486163600 frame=3380 stage="compute" size=14532 hash=d9978c76c746d809
+2026-12-04T06:47:44.463130Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c486274d80 frame=3380 stage="compute" size=13184 hash=982f3cccd5c04294
+2026-12-04T06:47:44.463171Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4861f4980 frame=3380 stage="compute" size=2856 hash=e10bafd88a7467ad
+2026-12-04T06:47:44.463206Z  INFO darner_gpu::pipeline: first bind pipeline=0x1c4b1e4ef80 frame=3380 stage="compute" size=2336 hash=e6d8226a6870f577
+2026-12-04T06:47:44.463269Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xfdf230000 len=0xb585ac
+2026-12-04T06:47:44.463273Z  INFO darner_gpu::shadow: write-combined title memory: what shaders write in its copy is not copied back (DARNER_WC_NO_BACK) start=0xfdfd90000 len=0xb585ac
+2026-12-04T06:47:50.643362Z ERROR darner_gpu::host: relay: the device was lost before fence value 7893 was reached (once it is, every fence reads u64::MAX); device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); a diagnostics build with DARNER_D3D12_DEBUG=1 names the command
+2026-12-04T06:47:50.643427Z ERROR darner_gpu::host: when the host device went: the submitting thread was preparing a submission (3 submissions of ours were still on the card), of 28 lists, for 6327.0 ms; pipeline library: no call running; its file is mapped (1940896 bytes), the handle kept open; this run has not replaced the file; 0 of the 474 pages looked at read as zeros now; objects let go at once 0 and after a running submission 179728; submissions started 7896 finished 7892; host lists alive 1096 (1 never used), preludes alive 46; the last 96 things done, newest last:
+  6364.9 ms before, thread 12420: first bind, frame 3380: [compute 776d835da5ffa646]
+  6364.9 ms before, thread 12420: first bind, frame 3380: [compute 8a7b68076089f7a8]
+  6364.8 ms before, thread 12420: first bind, frame 3380: [compute 84eafa50504bc9ef]
+  6364.8 ms before, thread 12420: first bind, frame 3380: [compute 037ba4fa5aecbf89]
+  6364.8 ms before, thread 12420: first bind, frame 3380: [compute b3077d23eaff71b8]
+  6364.8 ms before, thread 12420: first bind, frame 3380: [compute 9c6637ef8c1f1d96]
+  6364.8 ms before, thread 12420: first bind, frame 3380: [compute b4939788e50c1ed7]
+  6364.7 ms before, thread 12420: first bind, frame 3380: [compute 919bafe017d59512]
+  6364.7 ms before, thread 12420: first bind, frame 3380: [compute ce30cb330ef34306]
+  6364.7 ms before, thread 12420: first bind, frame 3380: [compute bba90b2f0ff2eada]
+  6364.7 ms before, thread 12420: first bind, frame 3380: [compute 0184869d6e47e5fa]
+  6364.7 ms before, thread 12420: first bind, frame 3380: [compute 90f66a7ce8cd6085]
+  6364.7 ms before, thread 12420: first bind, frame 3380: [compute df3aef23e6df0b24]
+  6364.6 ms before, thread 12420: first bind, frame 3380: [compute 2862e80ae0bfbd1f]
+  6364.6 ms before, thread 12420: first bind, frame 3380: [compute 7c1419b5888b6d38]
+  6364.6 ms before, thread 12420: first bind, frame 3380: [compute 915ed81ea580a276]
+  6364.6 ms before, thread 12420: first bind, frame 3380: [compute 8bbcbda6008eaa37]
+  6364.6 ms before, thread 12420: first bind, frame 3380: [compute bc6ca78d5425c179]
+  6364.5 ms before, thread 12420: first bind, frame 3380: [compute c7feccae4e01e454]
+  6364.5 ms before, thread 12420: first bind, frame 3380: [compute 5aaa5696da08522b]
+  6364.5 ms before, thread 12420: first bind, frame 3380: [compute 136986812880cead]
+  6364.5 ms before, thread 12420: first bind, frame 3380: [compute 348e1e8c414c7eca]
+  6364.4 ms before, thread 12420: first bind, frame 3380: [vertex d91fdb5004fdadf1, pixel 3ae25b11290cadde]
+  6364.3 ms before, thread 12420: first bind, frame 3380: [vertex 67af147c69986fd1, pixel 758649b5598455c8]
+  6364.3 ms before, thread 12420: first bind, frame 3380: [vertex 6e750a37b1da6949, pixel d7b97830ede61511]
+  6364.3 ms before, thread 12420: first bind, frame 3380: [compute 914e86141fa3b37f]
+  6363.4 ms before, thread 12420: first bind, frame 3380: [compute 95233550c259a69e]
+  6363.3 ms before, thread 12420: first bind, frame 3380: [compute 1ac5f63486c4698b]
+  6363.3 ms before, thread 12420: first bind, frame 3380: [compute 4fed4bf6248dbea2]
+  6363.3 ms before, thread 12420: first bind, frame 3380: [compute 13f18b271bfdaca6]
+  6363.3 ms before, thread 12420: first bind, frame 3380: [compute c5c4a7e31b5aa399]
+  6363.3 ms before, thread 12420: first bind, frame 3380: [compute b90ad53ea8b086b0]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute fb251bdc3c450bd3]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute e71c92f2a86c8760]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute e510f34f4e2abadb]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute 5e197ce95da2d6ad]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute 542917a7b1af4dcd]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute 7a071f906f98311b]
+  6363.2 ms before, thread 12420: first bind, frame 3380: [compute 5b919f378a79b1a1]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute b461734931c923ed]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute d1934235b4c1a802]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute 6697dff15287e544]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute 4c9cd93d98b9347f]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute a9983f75e1e974a1]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute 06796b9a23b4a7b1]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute 782e8e19cfa21ce1]
+  6363.1 ms before, thread 12420: first bind, frame 3380: [compute 2d1a812e23c2b70f]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 4a88a9732b2f30c4]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 8d0899ce5fcf72a7]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 2dc1a06791036e46]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 962a7cfc5520cf4f]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 0d6e8ac93ccea91b]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 4c97c2ac777ebc3c]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 7398df71d31fc190]
+  6363.0 ms before, thread 12420: first bind, frame 3380: [compute 20ab5ea44cad8dca]
+  6362.9 ms before, thread 12420: first bind, frame 3380: [compute ab8bd5a9904baf76]
+  6362.9 ms before, thread 12420: first bind, frame 3380: [compute dafaedf3b3cf3c09]
+  6362.9 ms before, thread 12420: first bind, frame 3380: [compute 9c15f00bc28065f6]
+  6362.9 ms before, thread 12420: first bind, frame 3380: [vertex 4d4a2a8c824cceae, pixel 15c34c906ac8b908]
+  6362.7 ms before, thread 12420: first bind, frame 3380: [compute b7de1a805fbbac3c]
+  6346.4 ms before, thread 3448: first bind, frame 3380: [vertex 3c5c65da75c5a0ad, pixel 1d4d2029c33ad76f]
+  6342.4 ms before, thread 16448: first bind, frame 3380: [compute 00167d58cc5a78d7]
+  6339.7 ms before, thread 16448: first bind, frame 3380: [compute 19e215b47ff9112a]
+  6339.7 ms before, thread 16448: first bind, frame 3380: [compute ec4528c014a996ca]
+  6339.6 ms before, thread 16448: first bind, frame 3380: [compute 058b0f6379a8e312]
+  6339.6 ms before, thread 16448: first bind, frame 3380: [compute eccf008b413ba7b1]
+  6339.6 ms before, thread 12372: first bind, frame 3380: [compute 4115dd63f99a09d7]
+  6339.6 ms before, thread 12372: first bind, frame 3380: [compute 251d57fa0adf0b53]
+  6339.6 ms before, thread 12372: first bind, frame 3380: [compute 5da83868971acee9]
+  6313.7 ms before, thread 12372: first bind, frame 3380: [compute a64f464c720ebaed]
+  6301.0 ms before, thread 8756: first bind, frame 3380: [vertex afad629131a4d329]
+  6300.0 ms before, thread 8756: first bind, frame 3380: [compute da2fdff4709c3189]
+  6299.9 ms before, thread 8756: first bind, frame 3380: [compute 4fcf26015f70eecf]
+  6271.7 ms before, thread 8756: first bind, frame 3380: [vertex 8157a974717876a9, pixel 3ded230430ee2590]
+  6262.3 ms before, thread 14840: first bind, frame 3380: [compute c42a31951201f9a0]
+  6262.3 ms before, thread 14840: first bind, frame 3380: [compute 5062bc7a48e842f8]
+  6262.3 ms before, thread 14840: first bind, frame 3380: [compute 5279ae36796c31fc]
+  6246.7 ms before, thread 3448: first bind, frame 3380: [vertex ca5fa787aecf4e22, pixel 1092022f53279ee7]
+  6242.7 ms before, thread 14840: first bind, frame 3380: [compute bf59ac28a62312e6]
+  6236.8 ms before, thread 12372: first bind, frame 3380: [vertex dfafaf385b2f94e8, pixel 3fcf2e878b000017]
+  6236.3 ms before, thread 8756: first bind, frame 3380: [compute 93fb87bdc7295d2b]
+  6236.2 ms before, thread 8756: first bind, frame 3380: [compute 3a3c2b3f2364d207]
+  6236.2 ms before, thread 8756: first bind, frame 3380: [compute ca7946cd9fb13845]
+  6235.6 ms before, thread 3448: first bind, frame 3380: [compute 7d165f4398252728]
+  6219.4 ms before, thread 3448: first bind, frame 3380: [compute 2c21eabe9e9c0bd4]
+  6219.4 ms before, thread 3448: first bind, frame 3380: [compute 433cc979eb566e2f]
+  6219.4 ms before, thread 3448: first bind, frame 3380: [compute 5ee34f7a7bdae85b]
+  6219.3 ms before, thread 3448: first bind, frame 3380: [compute 5b7af3b2c2cfe892]
+  6219.3 ms before, thread 3448: first bind, frame 3380: [compute 3e828912260f63e1]
+  6219.3 ms before, thread 3448: first bind, frame 3380: [compute 9e096a1111c6faaa]
+  6219.3 ms before, thread 3448: first bind, frame 3380: [compute 00bcbbf278ee3d9d]
+  6180.7 ms before, thread 14840: first bind, frame 3380: [compute 57618bcd8cc9101e]
+  6180.5 ms before, thread 14840: first bind, frame 3380: [compute d9978c76c746d809]
+  6180.2 ms before, thread 12420: first bind, frame 3380: [compute 982f3cccd5c04294]
+  6180.2 ms before, thread 12420: first bind, frame 3380: [compute e10bafd88a7467ad]
+  6180.2 ms before, thread 12420: first bind, frame 3380: [compute e6d8226a6870f577]
+2026-12-04T06:47:50.643474Z ERROR darner_gpu::host: device removed: BÃ¼yÃ¼k olasÄ±lÄ±kla Ã§aÄŸÄ±ran uygulama tarafÄ±ndan geÃ§irilen geÃ§ersiz bir komut nedeniyle GPU baÅŸka komutlara yanÄ±t vermeyecek. (0x887A0006); device-removed data (faulting address kept true, breadcrumbs kept false); no page fault (a hang or a reset, not a bad address); breadcrumbs not kept in this run
